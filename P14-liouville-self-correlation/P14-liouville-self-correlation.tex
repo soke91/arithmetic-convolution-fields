@@ -134,6 +134,13 @@ Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. There are
 for every $N\ge N_0$. One may take $B=r+4$ and $c=1/(130r(r!)^2)$, where $r=\lceil1060/\eps\rceil$ and $\eps$ is the constant of Section~\ref{sec:constants}. In particular, for every $\delta>0$, $|R(N)|\le(1-(\log N)^{-2-\delta})N$ for $N\ge N_0(\delta)$.
 \end{theorem}
 
+\begin{corollary}\label{cor:signsgrh}
+Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions, and let $c,B$ be as in Theorem~\ref{thm:grhall}. Then $A_{\sigma,\tau}(N)\ge(c/4-o(1))N(\log N)^{-2}(\log\log N)^{-B}$ for each $(\sigma,\tau)\in\{\pm1\}^2$ as $N\to\infty$.
+\end{corollary}
+\begin{proof}
+By the identity in the proof of Corollary~\ref{cor:signs}, $4A_{\sigma,\tau}(N)\ge N-1-2|\sum_{n<N}\lambda(n)|-|R(N)|$. The prime number theorem gives $\sum_{n<N}\lambda(n)\ll N\exp(-c'\sqrt{\log N})$ for some $c'>0$, and Theorem~\ref{thm:grhall} bounds $|R(N)|$.
+\end{proof}
+
 The proof (Section~\ref{sec:grhall}) splits according to the condition $\Lambda_s(m)\le\eta_0$ at the largest power of two $s_*\le(\log N)^{1/502}$. If it holds, Theorem~\ref{thm:graded} applies, because $\cE'_x$ is empty under GRH. Otherwise the odd part of $N$ has prime factors in $[s_*^{\eps},s_*]$ with reciprocal sum greater than $3$, and the products of $r$ of them supply many pairs of divisors $d<d'$ of $N$ with $d'/(d'-d)>s\asymp(\log N)^2(\log\log N)^3$. At each pair, Lemma~\ref{lem:ref} turns a small $B_N(\pm1)$ into near-periodicity of $\lambda$ modulo $N/d-N/d'$ at ratio $s$. Under GRH this is excluded by a bound for the class sums of $\lambda$ modulo every $K\in[N^{1/3},N]$ at ratio $s$ (Proposition~\ref{prop:Vprime}), and a multiplicity bound (Lemma~\ref{lem:Mr}) adds up the pairs. The saving obtained is of order $s^{-1}$ up to powers of $\log\log N$, so the exponent $2$ is the exponent of the least ratio at which Proposition~\ref{prop:Vprime} is proved. Unlike \cite[Proposition~1.4]{Man24b} and Theorem~\ref{thm:grh}, which concern prime $N$ or $N$ with a large prime factor, Theorem~\ref{thm:grhall} applies to every large $N$.
 
 \subsection{Almost all multiples of a fixed modulus}

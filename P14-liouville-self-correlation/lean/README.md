@@ -10,7 +10,7 @@ lake env lean Axioms.lean
 ```
 
 The first command fetches mathlib's prebuilt library, the second elaborates `LiouvilleCK/Basic.lean`,
-`LiouvilleCK/Family.lean` and `LiouvilleCK/Multiplicity.lean`, and the third prints the `#print axioms` block
+`LiouvilleCK/Family.lean`, `LiouvilleCK/Multiplicity.lean` and `LiouvilleCK/SignPairs.lean`, and the third prints the `#print axioms` block
 that `axioms.txt` stores. No `sorry`; only the standard axioms `propext`, `Classical.choice`, `Quot.sound` occur.
 Statement numbers below are those of the paper.
 
@@ -41,3 +41,4 @@ an explicit hypothesis of the theorem.
 | `choose_split`, `sum_choose_split` | Lemma 11.2, the bound `C(ω, r) ≤ C(r + i − 1, r) + C(r + i, r) C(ω, r + i)`, pointwise and summed over a finite set `E` | full |
 | `choose_factorials` | Lemma 11.2, `C(r + i, r) r! i! = (r + i)!` | full |
 | `omegaS`, `sum_choose_omegaS` | Lemma 11.2, counting step: `Σ_{1 ≤ n ≤ M} C(ω_S(n), j) = Σ_{T ⊆ S, \|T\| = j} ⌊M / ∏_{p ∈ T} p⌋` for a finite set `S` of primes | full (the bound `Σ_T ∏_{p ∈ T} 1/p ≤ ℓ^j / j!` is not formalized) |
+| `sum_reflect`, `pair_term`, `sign_pair_count` | Corollaries 1.2 and 1.8, the identity `4A_{σ,τ}(N) = (N − 1) + (σ + τ) Σ_{0<n<N} f(n) + στ R_f(N)` | full (the prime number theorem and Theorems 1.1, 1.7 are not formalized) |

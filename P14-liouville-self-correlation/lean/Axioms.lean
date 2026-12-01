@@ -1,6 +1,7 @@
 import LiouvilleCK.Basic
 import LiouvilleCK.Family
 import LiouvilleCK.Multiplicity
+import LiouvilleCK.SignPairs
 
 #print axioms LiouvilleCK.R_eq
 #print axioms LiouvilleCK.tower_term
@@ -39,3 +40,6 @@ import LiouvilleCK.Multiplicity
 #print axioms LiouvilleCK.sum_choose_split
 #print axioms LiouvilleCK.choose_factorials
 #print axioms LiouvilleCK.sum_choose_omegaS
+#print axioms LiouvilleCK.sum_reflect
+#print axioms LiouvilleCK.pair_term
+#print axioms LiouvilleCK.sign_pair_count

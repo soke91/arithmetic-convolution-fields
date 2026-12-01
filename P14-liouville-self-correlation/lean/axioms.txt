@@ -35,3 +35,6 @@
 'LiouvilleCK.sum_choose_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiouvilleCK.choose_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiouvilleCK.sum_choose_omegaS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleCK.sum_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleCK.pair_term' depends on axioms: [propext, Quot.sound]
+'LiouvilleCK.sign_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
