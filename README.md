@@ -19,6 +19,7 @@ run, or moved on its own.
 | [`P2-no-go-divisor-switch/`](P2-no-go-divisor-switch/) | No weight that Bombieri–Vinogradov reaches extracts the Möbius-twisted von Mangoldt correlation: a no-go for the divisor-switch route | not submitted |
 | [`P7-parity-separation-tends-to-zero/`](P7-parity-separation-tends-to-zero/) | The parity-separation constant of level-$Q$ divisor weights tends to zero | not submitted; release tag `P7-v1` |
 | [`P10-short-variable-mobius/`](P10-short-variable-mobius/) | A ternary Möbius sum with one short variable | not submitted; release tag `P10-v1` |
+| [`P14-liouville-self-correlation/`](P14-liouville-self-correlation/) | A constant saving in the binary additive problem for the Liouville function | not submitted; release tag `P14-v1` |
 
 **Why one paper has an `-r1` directory and the others do not.** The cell-mean
 paper is with a journal, and a paper under review has to stay citable as the

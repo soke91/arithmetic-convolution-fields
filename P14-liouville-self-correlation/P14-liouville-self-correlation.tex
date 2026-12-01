@@ -1,0 +1,1279 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ghat}{\widehat{g}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\cond}{cond}
+
+\title{A constant saving in the binary additive problem for the Liouville function}
+
+\author{Youngrok Lee}
+\address{Independent researcher, Republic of Korea. ORCID: \href{https://orcid.org/0009-0005-0409-5267}{0009-0005-0409-5267}}
+
+\subjclass[2020]{11N37 (primary); 11N64, 11L40, 11A25}
+\keywords{Liouville function, multiplicative functions, additive convolution, arithmetic progressions, Corr\'adi--K\'atai conjecture}
+
+\begin{document}
+\begin{abstract}
+Let $\lambda$ be the Liouville function and $R(N)=\sum_{n<N}\lambda(n)\lambda(N-n)$, so that $|R(N)|\le N-1$. Corr\'adi and K\'atai conjectured that $R(N)=o(N)$. For every fixed $P$ there is $c_P>0$ such that $|R(N)|\le(1-c_P)N$ for all sufficiently large $P$-smooth $N$. Assuming the Generalized Riemann Hypothesis for Dirichlet $L$-functions, every large $N$ satisfies $|R(N)|\le(1-c(\log N)^{-2}(\log\log N)^{-B})N$ with absolute $c,B>0$, and $|R(N)|\le N-1-c(p-1)$ whenever $N$ is divisible by a prime $p\ge N_0$; in particular every large prime $N$ and every $N=2p$ has a saving proportional to $N$. Unconditionally, $|R(N)|\le(1-c)N$ for every large $N$ outside two explicitly described sets, one of small density and one of density zero. A separate argument, based on a bound for the variance of $\lambda$ in residue classes modulo $Q$ twisted by additive characters, gives $|R(mQ)|\le\varepsilon mQ$ for all but $\frac32\varepsilon M$ of the $m\le M$, for large $M$, uniformly in sufficiently large $Q$ composed of primes from a fixed finite set. The proofs combine elementary identities for $f(n)f(N-n)$, valid for every completely multiplicative $f\colon\N\to\{\pm1\}$, with the variance bounds of Klurman, Mangerel and Ter\"av\"ainen for multiplicative functions in progressions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Let $\lambda(n)=(-1)^{\Omega(n)}$ be the Liouville function and, for $N\ge 2$,
+\[
+R(N)=\sum_{1\le n<N}\lambda(n)\lambda(N-n).
+\]
+Corr\'adi and K\'atai \cite{CK} conjectured that $R(N)=o(N)$. Davenport's bound \cite{Dav37}
+\[
+\sup_\alpha\Big|\sum_{n\le X}\lambda(n)e(n\alpha)\Big|\ll_A X(\log X)^{-A}
+\]
+and Parseval give $R(N)=o(N)$ for all $N$ outside a set of density zero; Krishnamoorthy \cite[Theorem~2]{Kri} shows that for every $\delta>0$ the number of $N\le x$ with $|R(N)|>\delta N$ is $\ll_A\delta^{-2}x(\log x)^{-A}$. For individual $N$ much less is known. Mangerel \cite{Man24} proved $|R(N)|<N-1$ for every $N\ge 11$. De Koninck, Germ\'an and K\'atai \cite{DGK} proved that if $L(s,\chi_\nu)$, with $\chi_\nu$ a primitive real character modulo $q_\nu$, has a zero $1-1/(\eta_\nu\log q_\nu)$ with $\eta_\nu>\exp e^{30}$, then $|R(N)|/N\le c/\log\log\eta_\nu+o(1)$, with a constant $c>0$, for all $N\in[q_\nu^{10},q_\nu^{(\log\log\eta_\nu)/3}]$ with $(N,q_\nu)=1$; in particular, along any such sequence with $\eta_\nu\to\infty$, this gives $R(N)=o(N)$ uniformly in the indicated ranges. Assuming the Generalized Riemann Hypothesis (GRH), Mangerel \cite[Proposition~1.4]{Man24b} proved $|R(N)|\le N-N\exp(-C(\log\log N)^6)$ for every prime $N$. Meng \cite{Men} proved that for every $N\ge11$ all four sign pairs $(\lambda(n),\lambda(N-n))\in\{\pm1\}^2$ occur. A related rigidity property of quadratic Gauss sums under dilations is studied in \cite{Man26}.
+
+Theorems~\ref{thm:smooth}--\ref{thm:graded} below give a saving proportional to $N$; outside the smooth case and the GRH case they hold only off exceptional sets.
+
+\subsection{Main results}
+\begin{theorem}\label{thm:smooth}
+For every $P\ge2$ there are $c_P>0$ and $N_0(P)$ such that $|R(N)|\le(1-c_P)N$ for every $P$-smooth $N\ge N_0(P)$.
+\end{theorem}
+
+In particular $|R(2^k)|\le(1-c)2^k$ for all large $k$, and the same holds for $3^b$, $2^a3^b5^c$ and $2^am$ with $m$ fixed. The proof uses a combinatorial lemma on the values of a completely multiplicative function on the digits of $n$ in base $L$ (Theorem~\ref{thm:digit}), valid for every integer $L\ge2$, together with \cite[Theorem~1.3]{KMT} for smooth moduli and the mean value of $\lambda$ twisted by real characters to the fixed modulus $8\prod_{p\le P}p$.
+
+\begin{corollary}\label{cor:signs}
+Let $P\ge2$ and $A_{\sigma,\tau}(N)=\#\{n<N:\ \lambda(n)=\sigma,\ \lambda(N-n)=\tau\}$. As $N\to\infty$ through the $P$-smooth integers, $A_{\sigma,\tau}(N)\ge(c_P/4-o(1))N$ for each $(\sigma,\tau)\in\{\pm1\}^2$, with $c_P$ as in Theorem~\ref{thm:smooth}.
+\end{corollary}
+\begin{proof}
+Summing $(1+\sigma\lambda(n))(1+\tau\lambda(N-n))$ over $n<N$ gives $4A_{\sigma,\tau}(N)=N-1+(\sigma+\tau)\sum_{n<N}\lambda(n)+\sigma\tau R(N)$; use the prime number theorem in the form $\sum_{n<N}\lambda(n)=o(N)$ and Theorem~\ref{thm:smooth}.
+\end{proof}
+
+Pouly \cite{Pou} states, for every fixed $\delta>0$, the bound $A_{\sigma,\tau}(N)\ge c_\delta N^{1-\delta}$ for all large $N$; Corollary~\ref{cor:signs} gives a linear lower bound, but only for $P$-smooth $N$ with $P$ fixed.
+
+\begin{theorem}\label{thm:grh}
+Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. There are absolute constants $c>0$ and $N_0$ such that
+\[
+|R(N)|\le N-1-c(p-1)
+\]
+for every $N$ divisible by a prime $p\ge N_0$.
+\end{theorem}
+
+This is a saving proportional to $N$ whenever $N/p$ is bounded, for instance $|R(p)|\le(1-c)p$ and $|R(2p)|\le(1-c/2)\,2p$ for large primes $p$; for prime $N$ it replaces the factor $\exp(-C(\log\log N)^6)$ of \cite[Proposition~1.4]{Man24b} by a constant. The variance bound of \cite[Proposition~9.2]{KMT} enters the proof only at prime moduli, where it applies as stated; the other analytic inputs are the prime number theorem and a bound for $\sum_{n<p}\lambda(n)(\frac np)$ under GRH (Lemma~\ref{lem:grhsum}). Unconditionally the same bound holds for every $N$ divisible by a prime $p\in(x/2,x]$ outside a set of at most $(\log x)^A+1$ primes (Corollary~\ref{cor:primes}).
+
+\subsection{General \texorpdfstring{$N$}{N}}
+Write $N=2^am$ with $m$ odd. We use a fixed sequence of ranges of primes, determined by absolute constants $\eps\in(0,1)$ and $s_0$ chosen in Section~\ref{sec:constants}. For a power of two $s$ with $\log s\ge\eps^{-220}$ put
+\begin{equation}\label{eq:ranges}
+I_j(s)=[P_j,Q_j],\qquad P_j=\exp\big(\eps j^{4j}(\log s)^{j}\big),\quad Q_j=\exp\big(j^{4j+2}(\log s)^{j}\big)\qquad(j\ge1),
+\end{equation}
+so that $I_1(s)=[s^{\eps},s]$, and for an integer $m$
+\begin{equation}\label{eq:Lambda}
+\sigma_j(m;s)=\prod_{\substack{p\in I_j(s)\\ p\nmid m}}\Big(1-\frac1p\Big),\qquad \Lambda_s(m)=\sum_{j\ge1}\sigma_j(m;s).
+\end{equation}
+These are the sieve factors of the ranges used in \cite[\S9.4]{KMT}. For $m=1$, $\sigma_j(1;s)=(1+o(1))\eps/j^2$. The sum $\Lambda_s(m)$ is at most $5\eps$ when $\omega(m)\le s^\eps$, and it exceeds the threshold $\eta_0\ge100\eps$ of Theorem~\ref{thm:main} only if, for some $j$, the primes of $I_j(s)$ dividing $m$ have reciprocal sum at least $\log(0.4\eta_0/\eps)$ (Lemma~\ref{lem:light}).
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c>0$, $\eta_0\in(0,1)$, $\theta_0>0$, $A\ge1$ and a power of two $s_0$ with the following property. For every $A'>0$ there is $x_0(A')$ such that for every $x\ge x_0(A')$ there is a set $\cE_x$ of positive integers, defined in terms of the zeros of Dirichlet $L$-functions alone, with
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $|\cE_x|\le(\log x)^{A}+1$; every element of $\cE_x$ except possibly one is $\ge x^{\theta_0}$, and the possible exception exceeds $(\log x)^{A'}$;
+\item every $N\in(x/2,x]$ whose odd part $m$ satisfies $\Lambda_{s_0}(m)\le\eta_0$ and which is divisible by no element of $\cE_x$ satisfies
+\[
+|R(N)|\le(1-c)N.
+\]
+\end{enumerate}
+The number of $N\le x$ divisible by an element of $\cE_x$ is $\ll x(\log x)^{-A'}$. The number of $N\le x$ whose odd part has $\Lambda_{s_0}(m)>\eta_0$ is at most $4x\exp(-s_0^{\eta_0/6})$, and each such $N$ has $\omega(N)\ge s_0^{\eta_0/6}$.
+\end{theorem}
+
+The set $\cE_x$ is described in Section~\ref{sec:good}: it consists of the conductors of primitive characters having a zero in a region $\operatorname{Re}s\ge1-M\log\log X/\log X$ at a dyadic level $X\in[x^{1/3}/8,8s_0x]$, and of the conductor of the possible exceptional character of Lemma~\ref{lem:LP} for $Z=x^{\eps_1^{20}}$. Both exceptional sets are described by arithmetic conditions; this does not make them effectively computable. The lower bound $(\log x)^{A'}$ for the possible exceptional element rests on Siegel's theorem, so $x_0(A')$ is ineffective. The constants $c,\eta_0,\theta_0,A,s_0$ depend on the implied constants of the estimates of \cite{KMT} used in Lemma~\ref{lem:K} and of \cite[Theorem~7]{Gal}, which are not given numerically there. Assuming GRH, $\cE_x$ is empty for large $x$ (Corollary~\ref{cor:grhmain}).
+
+Since $\Lambda_{s}(m)\le\eta_0$ whenever $\omega(m)\le s^{\eps}$ (Lemma~\ref{lem:light}), Theorem~\ref{thm:main} applies to every large $N$ with $\omega(N)\le s_0^{\eps}$ that is divisible by no element of $\cE_x$; for instance to $N=2p_1p_2$, $N=2^ap$ and $N=4p_1p_2p_3$ with primes $p_i$, under that divisibility condition.
+
+Letting the parameter $s$ grow with $x$ gives a saving that depends on $N$ through an arithmetic quantity.
+
+\begin{theorem}\label{thm:graded}
+Let $S_x=(\log x)^{1/502}$. For $x\ge x_0(A')$ there is a set $\cE_x'\supset\cE_x$ with the properties \textup{(i)} of Theorem~\ref{thm:main} such that every $N\in(x/2,x]$ divisible by no element of $\cE'_x$, and every power of two $s\in[s_0,S_x]$ with $\Lambda_s(m)\le\eta_0$, satisfy
+\[
+|R(N)|\le(1-s^{-1003})N.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:graded}
+\begin{enumerate}[label=\upshape(\alph*)]
+\item There is $c_1>0$ such that $|R(N)|\le\big(1-c_1\max(1,\omega(N))^{-1003/\eps}\big)N$ for every $N\in(x/2,x]$ with $\omega(N)\le(\log x)^{\eps/503}$ that is divisible by no element of $\cE'_x$.
+\item For $x=2^k\ge x_0(A')$ let $\mathcal X_x$ be the set of $N\in(x/2,x]$ that are divisible by an element of $\cE'_x$ or whose odd part has $\Lambda_s(m)>\eta_0$ at every power of two $s\in[s_0,S_x]$, and let $\mathcal X$ be the union of the sets $\mathcal X_{2^k}$ over all $k$ with $2^k\ge x_0(A')$, together with the integers below $x_0(A')$. Then $|\mathcal X_x|\le x\exp(-(\log x)^{\eta_0/3100})+O(x(\log x)^{-A'})$, so $\mathcal X$ has density zero, and every $N\notin\mathcal X$ satisfies $|R(N)|\le\big(1-(\log N)^{-2}\big)N$. The set $\mathcal X$ does not depend on $\lambda$.
+\end{enumerate}
+\end{corollary}
+
+As an almost-all statement, Corollary~\ref{cor:graded}(b) is weaker than \cite[Theorem~2]{Kri}. The difference is that its exceptional set is described by arithmetic conditions that do not involve $\lambda$.
+
+\begin{theorem}\label{thm:grhall}
+Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. There are absolute constants $c,B>0$ and $N_0$ such that
+\[
+|R(N)|\le\big(1-c(\log N)^{-2}(\log\log N)^{-B}\big)N
+\]
+for every $N\ge N_0$. One may take $B=r+4$ and $c=1/(130r(r!)^2)$, where $r=\lceil1060/\eps\rceil$ and $\eps$ is the constant of Section~\ref{sec:constants}. In particular, for every $\delta>0$, $|R(N)|\le(1-(\log N)^{-2-\delta})N$ for $N\ge N_0(\delta)$.
+\end{theorem}
+
+The proof (Section~\ref{sec:grhall}) splits according to the condition $\Lambda_s(m)\le\eta_0$ at the largest power of two $s_*\le(\log N)^{1/502}$. If it holds, Theorem~\ref{thm:graded} applies, because $\cE'_x$ is empty under GRH. Otherwise the odd part of $N$ has prime factors in $[s_*^{\eps},s_*]$ with reciprocal sum greater than $3$, and the products of $r$ of them supply many pairs of divisors $d<d'$ of $N$ with $d'/(d'-d)>s\asymp(\log N)^2(\log\log N)^3$. At each pair, Lemma~\ref{lem:ref} turns a small $B_N(\pm1)$ into near-periodicity of $\lambda$ modulo $N/d-N/d'$ at ratio $s$. Under GRH this is excluded by a bound for the class sums of $\lambda$ modulo every $K\in[N^{1/3},N]$ at ratio $s$ (Proposition~\ref{prop:Vprime}), and a multiplicity bound (Lemma~\ref{lem:Mr}) adds up the pairs. The saving obtained is of order $s^{-1}$ up to powers of $\log\log N$, so the exponent $2$ is the exponent of the least ratio at which Proposition~\ref{prop:Vprime} is proved. Unlike \cite[Proposition~1.4]{Man24b} and Theorem~\ref{thm:grh}, which concern prime $N$ or $N$ with a large prime factor, Theorem~\ref{thm:grhall} applies to every large $N$.
+
+\subsection{Almost all multiples of a fixed modulus}
+A second argument gives $|R(N)|\le\eps N$ for most $N$ in the family $\{mQ:\ m\le M\}$ attached to one large modulus $Q$. Let $S$ be a finite set of primes and $\eps\in(0,1/3)$. There are $M_0$ and $Q_0$, depending on $\eps$ and $S$, such that
+\[
+\#\{m\le M:\ |R(mQ)|>\eps mQ\}\le\tfrac32\eps M
+\]
+for every $Q\ge Q_0$ whose prime factors lie in $S$ and every $M\ge M_0$ (Corollary~\ref{cor:fam}). For instance, with $S=\{2\}$: for every $M\ge M_0$ and every $j$ with $2^j\ge Q_0$, all but $\frac32\eps M$ of the $m\le M$ satisfy $|R(m2^j)|\le\eps m2^j$. The same holds, for $X\ge X_0$, for all but at most $(\log X)^{A_3}$ primes $Q\in(X/2,X]$ when $M_0\le M\le Q$, and, assuming GRH, for every large prime $Q$ and every $M\ge M_0$. These statements do not follow from almost-all results such as \cite[Theorem~2]{Kri}: $M$ may stay fixed while $Q\to\infty$, so that the family has bounded size, and in the prime case only $(\log X)^{A_3}$ primes are excluded, whereas a bound $x(\log x)^{-A'}$ for the number of exceptional $N\le x$ leaves room for about $X(\log X)^{-A'}$ exceptional primes $Q\in(X/2,X]$. The input is a bound, uniform in $\theta$, for the variance of $\lambda$ in the residue classes modulo $Q$ twisted by $e(n\theta/Q)$ (Theorems~\ref{thm:TS}--\ref{thm:TGRH}); it controls $\sum_{m\le M}|R(mQ)-R(m)|^2$ (Lemma~\ref{lem:P}). This does not prove the conjecture $R(N)=o(N)$, and the estimate does not guarantee cancellation at any prescribed multiplier $m$: if $\lambda$ is changed on $[1,Q)$ so that $R(Q)$ becomes $Q-1$, a bound $\delta(MQ)^2/Q$ for the twisted variance at $Q$ remains true with $\delta$ replaced by $(\delta^{1/2}+2/M)^2$ (Proposition~\ref{prop:O}), so the method cannot reach $m=1$.
+
+\subsection{Limits}
+The exceptional moduli of Theorem~\ref{thm:main} cannot simply be removed by the method. Let $D$ be a fundamental discriminant, $d=|D|$, $\chi_D$ the Kronecker symbol, and let $F_D$ be the completely multiplicative function with $F_D(p)=\chi_D(p)$ for $p\nmid d$ and $F_D(p)=-1$ for $p\mid d$. If $d\mid N$ then $F_D(n)F_D(N-n)=\chi_D(-1)$ for every $n<N$ coprime to $d$, so $|R_{F_D}(N)|\ge(2\varphi(d)/d-1)N$. Proposition~\ref{prop:fake} shows that $|R(N)|\le(1-\eta)N$ at such $N$ forces
+\[
+\sum_{\substack{\ell<N\ \text{prime}\\ \chi_D(\ell)=1}}\frac1\ell\ \ge\ \frac{\eta}{4}-\frac{1-\varphi(d)/d}{2}-\frac1{4N}.
+\]
+For $N=2p$ and $D=\pm p$ this says that a uniform positive proportional saving at all $N=2p$ would give a positive lower bound, uniform in $p$, for the reciprocal sum of the primes $\ell<2p$ that are quadratic residues modulo $p$. Such a bound holds under GRH. Unconditionally no positive lower bound uniform in $p$ is known: a real zero of $L(s,(\cdot/p))$ very close to $1$ would make the primes up to a large power of $p$ predominantly non-residues.
+
+The first exceptional set of Theorem~\ref{thm:main} is of a different nature. It is where our form of the variance bound of \cite{KMT} loses its saving, and we state the missing input as Problem~\ref{prob:RV}.
+
+\subsection{Method}
+For a completely multiplicative $f\colon\N\to\{\pm1\}$ and a sign $\epsilon$ let $B_N(\epsilon)=\{1\le n<N: f(n)f(N-n)\ne\epsilon\}$. Then $|R_f(N)|=N-1-2\min_\epsilon|B_N(\epsilon)|$, so a saving at $N$ is a lower bound for both sets $B_N(\pm1)$. The argument has four steps.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Divisors.} $B_N(\epsilon)$ is the disjoint union of the dilates $(N/K)\,B^*_K(\epsilon)$ over the divisors $K>1$ of $N$, where $B^*_K$ is the part of $B_K$ coprime to $K$ (Lemma~\ref{lem:divisor}). It suffices to bound $|B^*_K(\epsilon)|$ from below by a constant times $\varphi(K)$ for divisors $K$ carrying most of the mass $\sum_{K\mid N}\varphi(K)=N$.
+\item \emph{Near-periodicity.} A small $B^*_K$ forces $f$ to commute with dilation by $2$ on the units modulo $K$ (Lemma~\ref{lem:refl}), hence with dilation by every small prime (Lemma~\ref{lem:chains}). Dilation symmetries of this kind go back to Mangerel: exact ones for extremal $N$ in \cite{Man24}, and approximate ones, for the Fourier coefficients of $\lambda\mathbf 1_{(0,N)}$ at prime $N$, in \cite[\S2.1]{Man24b}. We use these dilation identities to show that $f$ is nearly $K$-periodic on $[1,sK)$ for a fixed ratio $s$ (Lemma~\ref{lem:boost}). When $N$ has two close divisors, two reflections give a translation directly (Lemma~\ref{lem:ref}). When $N$ is smooth, the digit lemma gives the near-periodicity.
+\item \emph{Variance.} Near-periodicity at ratio $s$ means that the class sums of $f$ modulo $K$ over $[1,sK)$ have nearly maximal variance. In the form of Lemma~\ref{lem:K}, the variance bound of \cite{KMT} forbids this unless $f$ correlates with one character modulo $K$ (Lemma~\ref{lem:classsum}). Lemma~\ref{lem:K} is the proof of \cite[Proposition~9.2]{KMT} with the sieve factors of the prime ranges kept instead of being bounded through the typicality of $K$.
+\item \emph{Main term.} For $f=\lambda$, Parseval excludes non-real characters, and a Hal\'asz argument with the prime-sum estimates of \cite{KMT} excludes every real character modulo a good $K$ (Lemma~\ref{lem:R}). For smooth $N$, and at prime moduli under GRH, classical mean value estimates do this directly (Lemmas~\ref{lem:wirsing} and~\ref{lem:grhsum}).
+\end{enumerate}
+Steps (1) and (2) are elementary and hold for every completely multiplicative $f$; the functions $F_D$ show that step (4) cannot be dropped.
+
+\subsection{Notation}
+$p$ and $\ell$ denote primes, and $e(t)=e^{2\pi it}$. $\omega(n)$ is the number of distinct prime factors, $\tau(n)$ the number of divisors, $P^+(n)$ the largest prime factor. For a modulus $K$ and $n\in\Z$ coprime to $K$ we write $\tilde n\in[1,K)$ for the least positive residue. $\D_q(f,g;x)^2=\sum_{p\le x,\,p\nmid q}(1-\operatorname{Re}f(p)\overline{g(p)})/p$ is the pretentious distance. All constants are absolute unless indicated.
+
+\section{Elementary identities}\label{sec:elementary}
+
+Throughout this section $f\colon\N\to\{\pm1\}$ is completely multiplicative and $\epsilon\in\{\pm1\}$. For $K\ge2$ put
+\[
+B_K(\epsilon)=\{1\le n<K:\ f(n)f(K-n)\ne\epsilon\},\qquad B^*_K(\epsilon)=\{n\in B_K(\epsilon):\ (n,K)=1\},
+\]
+and $R_f(K)=\sum_{n<K}f(n)f(K-n)$.
+
+\begin{lemma}\label{lem:Rformula}
+$R_f(N)=\epsilon(N-1-2|B_N(\epsilon)|)$ for each $\epsilon$, and $|R_f(N)|=N-1-2\min_\epsilon|B_N(\epsilon)|$.
+\end{lemma}
+\begin{proof}
+Each term equals $\epsilon$ off $B_N(\epsilon)$ and $-\epsilon$ on it. The second claim follows since $|R_f(N)|=\max_\epsilon\epsilon R_f(N)$.
+\end{proof}
+
+\begin{lemma}[Divisor decomposition]\label{lem:divisor}
+For every $N\ge2$,
+\[
+B_N(\epsilon)=\bigsqcup_{K\mid N,\ K>1}\frac NK\cdot B^*_K(\epsilon).
+\]
+In particular $|B_N(\epsilon)|=\sum_{K\mid N,K>1}|B^*_K(\epsilon)|$, and $B_N(\epsilon)\cap e\Z=e\cdot B_{N/e}(\epsilon)$ for every divisor $e<N$ of $N$. If $N=2^am$ with $m$ odd, then also
+\[
+B_N(\epsilon)=\bigsqcup_{d\mid m}d\cdot\{n'\in B_{N/d}(\epsilon):\ (n',m/d)=1\}.
+\]
+\end{lemma}
+\begin{proof}
+For $1\le n<N$ let $d=(n,N)$, $K=N/d$ and $n=dn'$. Then $1\le n'<K$, $(n',K)=1$, and $f(n)f(N-n)=f(d)^2f(n')f(K-n')=f(n')f(K-n')$. The map $n\mapsto(K,n')$ is a bijection onto $\{(K,n'):K\mid N,\,K>1,\,1\le n'<K,\,(n',K)=1\}$. For the statement about $e\Z$ apply the same computation with $n=en'$. For the last form group $n$ according to $d=(n,m)$ instead.
+\end{proof}
+
+\subsection{Reflections and dilations on units}
+For odd $M\ge3$ and a prime $q\nmid M$ put
+\[
+E^*_q(M)=\{x\in(\Z/M\Z)^\times:\ f(\widetilde{qx})\ne f(q)f(\tilde x)\},\qquad e^*_q=|E^*_q(M)|/\varphi(M).
+\]
+
+\begin{lemma}\label{lem:refl}
+For odd $M\ge3$ and each $\epsilon$, $|E^*_2(M)|\le2|B^*_M(\epsilon)|$.
+\end{lemma}
+\begin{proof}
+If $\tilde x<M/2$ then $\widetilde{2x}=2\tilde x$ and $x\notin E^*_2$. Let $\tilde x>M/2$ and put $m=2\tilde x-M$ and $k=M-\tilde x$; both are units in $[1,M)$, $\widetilde{2x}=m$, $M-m=2k$ and $2\tilde x=2(M-k)$. If $k\notin B^*_M(\epsilon)$ and $m\notin B^*_M(\epsilon)$ then
+\[
+f(2)f(\tilde x)=f(2)f(M-k)=\epsilon f(2)f(k)=\epsilon f(2k)=\epsilon f(M-m)=f(m)=f(\widetilde{2x}).
+\]
+The maps $x\mapsto k$ and $x\mapsto m$ are injective.
+\end{proof}
+
+\begin{lemma}[2-chains]\label{lem:chains}
+Let $M\ge3$ be odd, $q\nmid 2M$ a prime, $k=\lceil\log_2q\rceil$ and $A\ge1$. Then
+\[
+|E^*_q(M)|\le 2A|E^*_2(M)|+\big(\varphi(M)+2^{A+\omega(M)}\big)(1-2^{-k})^{\lfloor A/k\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+For a unit $x$ and $0\le a\le A$ let $y_a=2^{-a}x$ in $(\Z/M\Z)^\times$, and let $c_a\in[0,2^a)$ satisfy $\tilde x+c_aM\equiv0\pmod{2^a}$. Then $\tilde y_a=(\tilde x+c_aM)/2^a$, and $c_a\equiv c_A\pmod{2^a}$. Suppose that for some $a\le A$ we have $\tilde y_a<M/q$ and that none of $y_1,\dots,y_a,qy_1,\dots,qy_a$ lies in $E^*_2(M)$. Since $\widetilde{2y_i}=\tilde y_{i-1}$ and $2(qy_i)=qy_{i-1}$, this gives $f(\tilde x)=f(2)^af(\tilde y_a)$ and $f(\widetilde{qx})=f(2)^af(\widetilde{qy_a})$. As $\tilde y_a<M/q$ we have $\widetilde{qy_a}=q\tilde y_a$, so $f(\widetilde{qx})=f(q)f(\tilde x)$ and $x\notin E^*_q$. Since $x\mapsto y_i$ and $x\mapsto qy_i$ are bijections, the $x$ for which one of the $2A$ conditions fails number at most $2A|E^*_2|$.
+
+If the binary digits of $c_A$ in positions $a-1,\dots,a-k$ vanish for some $a\le A$, then $c_a<2^{a-k}$, so $\tilde y_a\le(M-1+(2^{a-k}-1)M)/2^a<2^{-k}M\le M/q$. Among the residues $c\bmod 2^A$, those whose digit windows ending at $a=k,2k,\dots,\lfloor A/k\rfloor k$ are all nonzero number $2^A(1-2^{-k})^{\lfloor A/k\rfloor}$. The map $\tilde x\mapsto c_A\equiv-\tilde xM^{-1}\pmod{2^A}$ depends only on $\tilde x\bmod 2^A$ and is a bijection on residues; by inclusion--exclusion over $e\mid\rad M$, each residue class modulo $2^A$ contains $\varphi(M)/2^A+\vartheta 2^{\omega(M)}$ units $\tilde x<M$, $|\vartheta|\le1$. This bounds the remaining $x$.
+\end{proof}
+
+\begin{lemma}[Ratio boosting]\label{lem:boost}
+Let $M\ge3$ be odd, $s\ge2$ an integer and $y\ge2$. Put $E^*(s)=\{n<sM:(n,M)=1,\ f(n)\ne f(\tilde n)\}$. Then
+\[
+|E^*(s)|\le\sum_{q\le y,\ q\nmid M}|E^*_q(M)|+s\,\gamma(M;s,y)\varphi(M)+s\,2^{\pi(y)+\omega(M)},\qquad \gamma(M;s,y)=\prod_{\substack{s<q\le y\\ q\nmid M}}\Big(1-\frac1q\Big).
+\]
+\end{lemma}
+\begin{proof}
+For a prime $q\nmid M$, the map $x\mapsto q\tilde x$ is a bijection from $E^*_q(M)$ onto $\{n<qM:\ q\mid n,\ (n,M)=1,\ f(n)\ne f(\tilde n)\}$, since $\tilde n=\widetilde{qx}$ and $f(n)=f(q)f(\tilde x)$. Let $n\in E^*(s)$ with $jM\le n<(j+1)M$; then $1\le j\le s-1$. If a prime $q\in(j,y]$ divides $n$, then $q\nmid M$ and $n<(j+1)M\le qM$, so $n$ is the image of an element of $E^*_q$. Otherwise $n$ lies in the set $U_j$ of units in $[jM,(j+1)M)$ with no prime factor in $(j,y]$. By inclusion--exclusion over the divisors of $\rad(M)\prod_{j<q\le y,\,q\nmid M}q$, $|U_j|\le\varphi(M)\prod_{j<q\le y,q\nmid M}(1-1/q)+2^{\pi(y)+\omega(M)}$, and the product is at most $\gamma(M;s,y)$ because $(j,y]\supseteq(s,y]$.
+\end{proof}
+
+\subsection{Two reflections give a translation}
+\begin{lemma}\label{lem:ref}
+Let $d<d'$ be divisors of $N$ and $t=N/d-N/d'$. Then
+\[
+\#\{1\le n<N/d':\ f(n+t)\ne f(n)\}\le|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|.
+\]
+\end{lemma}
+\begin{proof}
+Put $M'=N/d'<M=N/d$, so $t=M-M'$. For $1\le n<M'$ let $u=M'-n\in[1,M')$. If $n\notin B_{M'}(\epsilon)$ then $f(u)=\epsilon f(n)$. Since $1\le u<M$ and $M-u=n+t$, if $u\notin B_M(\epsilon)$ then $f(n+t)=\epsilon f(u)=f(n)$. The maps $n\mapsto n$ and $n\mapsto u$ are injective, so the exceptional $n$ number at most $|B_{M'}(\epsilon)|+|B_M(\epsilon)|$, which equals the right side by Lemma~\ref{lem:divisor}.
+\end{proof}
+
+\subsection{The 2-adic tower}
+\begin{lemma}\label{lem:tower}
+Let $N'=2^{a'}m'$ with $m'$ odd, $J\ge1$, $a'\ge J$, $Q'=N'/2^J>1$, and $\mathcal C=\{n:(n,m')=1\}$. Put $D^*=|B_{N'}(\epsilon)\cap\mathcal C|$ and $E^*(Q')=\{n<N':(n,Q')=1,\ f(n)\ne f(\tilde n)\}$, with $\tilde n$ the residue modulo $Q'$. Then $|E^*(Q')|\le(3D^*/2+1)2^J$.
+\end{lemma}
+\begin{proof}
+Let $N_j=2^jm'$ and $B_j=B_{N_j}(\epsilon)\cap\mathcal C$. Since $m'$ is odd, $2n'\in\mathcal C$ if and only if $n'\in\mathcal C$, and Lemma~\ref{lem:divisor} gives $B_j\cap2\Z=2B_{j-1}$; hence $|B_{j-1}|\le|B_j|\le D^*$ for $j\le a'$. Let $E_j=\{u\in\mathcal C:\ 1\le u<N_{j-1},\ f(u+N_{j-1})\ne f(u)\}$. For $u\in E_j$ put $n=N_{j-1}-u\in\mathcal C$. If $n\notin B_j$ and $u\notin B_{j-1}$ then $f(N_{j-1}+u)=f(N_j-n)=\epsilon f(n)=\epsilon f(N_{j-1}-u)=f(u)$. The set $B_j$ is symmetric under $n\mapsto N_j-n$, so $|B_j\cap[1,N_{j-1})|\le|B_j|/2$. Hence $|E_j|\le3D^*/2$.
+
+Let $n<N'$ with $(n,Q')=1$. For $a'-J<j\le a'$ write $n\bmod N_j=b_jN_{j-1}+(n\bmod N_{j-1})$ with $b_j\in\{0,1\}$. Since $Q'\mid N_{j-1}$ and $Q'\nmid n$, $u=n\bmod N_{j-1}\ge1$, and $u\in\mathcal C$. Passing from $n\bmod N_j$ to $n\bmod N_{j-1}$ changes the value of $f$ only if $b_j=1$ and $u\in E_j$. Each $u\in E_j$ arises from $2^{a'-j}$ values of $n$. Summing over $j$ gives $|E^*(Q')|\le\sum_{j=a'-J+1}^{a'}(3D^*/2)2^{a'-j}<(3D^*/2)2^J$.
+\end{proof}
+
+\subsection{Class sums}
+Let $K\ge2$ and $s\ge1$ be integers. For a unit $b\in[1,K)$ put $A_b=\sum_{0\le k<s}f(b+kK)$; the sets $\{b+kK:0\le k<s\}$ are exactly the units in $[1,sK)$. For a character $\chi$ modulo $K$ put
+\[
+S(\chi)=\sum_{\substack{n<sK\\(n,K)=1}}f(n)\overline\chi(n),\qquad \ghat(\chi)=\frac1{\varphi(K)}\sum_{\substack{b<K\\(b,K)=1}}f(b)\overline\chi(b),\qquad V(\chi)=\sum_b\Big|A_b-\frac{S(\chi)\chi(b)}{\varphi(K)}\Big|^2,
+\]
+and $E^*_K(s)=\{n<sK:(n,K)=1,\ f(n)\ne f(\tilde n)\}$, $\delta=|E^*_K(s)|/(\varphi(K)s)$.
+
+\begin{lemma}\label{lem:classsum}
+For every character $\chi$ modulo $K$:
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $\sum_bA_b^2=V(\chi)+|S(\chi)|^2/\varphi(K)$, and $\varphi(K)V(\chi)=\sum_{\psi\ne\chi}|S(\psi)|^2$;
+\item $(1-2\delta)_+^2\le V(\chi)/(\varphi(K)s^2)+(|\ghat(\chi)|+2\delta)^2$;
+\item $\sum_\psi|\ghat(\psi)|^2=1$ and $\ghat(\overline\psi)=\overline{\ghat(\psi)}$; hence $|\ghat(\psi)|\le2^{-1/2}$ for non-real $\psi$;
+\item if $V(\chi)\le0.025\,\varphi(K)s^2$ and $|\ghat(\psi)|\le0.71$ for every real $\psi$ modulo $K$, then $\delta>0.0688$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Since $A_b$ is real and $\sum_bA_b\overline\chi(b)=S(\chi)$, expanding the square gives the first identity. Orthogonality gives $\sum_\psi|S(\psi)|^2=\varphi(K)\sum_bA_b^2$, and the second identity follows.
+(ii) Off $E^*_K(s)$ we have $f(b+kK)=f(b)$, so $|A_b-sf(b)|\le2\#(E^*_K(s)\cap\{b+kK\})$. Hence $\sum_b|A_b|\ge\varphi(K)s(1-2\delta)$ and, by Cauchy--Schwarz, $\sum_bA_b^2\ge\varphi(K)s^2(1-2\delta)_+^2$. Also $|S(\chi)-s\varphi(K)\ghat(\chi)|\le\sum_b|A_b-sf(b)|\le2|E^*_K(s)|$, so $|S(\chi)|\le\varphi(K)s(|\ghat(\chi)|+2\delta)$. Insert both bounds in (i).
+(iii) Orthogonality, and $f$ real.
+(iv) By (iii) the bound $|\ghat(\chi)|\le0.71$ holds whether $\chi$ is real or not. If $\delta\le1/2$, (ii) gives $1-4\delta+4\delta^2\le0.025+0.5041+2.84\delta+4\delta^2$, that is $6.84\delta\ge0.4709$, and $0.4709/6.84>0.06884$.
+\end{proof}
+
+\begin{proposition}\label{prop:H}
+Let $d<d'$ be divisors of $N$, $t=N/d-N/d'$, and let $s$ be an integer with $2\le s\le\lfloor d'/(d'-d)\rfloor$. Let $\cG$ be a set of divisors $g$ of $t$ such that each $K=t/g$ satisfies $K>1$ and
+\begin{enumerate}[label=\upshape(\Roman*)]
+\item[\textup{(V)}] $V(\chi)\le0.025\,\varphi(K)s^2$ for some character $\chi$ modulo $K$;
+\item[\textup{(M)}] $|\ghat(\psi)|\le0.71$ for every real character $\psi$ modulo $K$,
+\end{enumerate}
+with $V,\ghat$ formed with $f$ at modulus $K$ and ratio $s$. Then $|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|\ge0.0688\sum_{g\in\cG}\varphi(t/g)$ for each $\epsilon$. In particular $|R_f(N)|\le N-1-0.0688\sum_{g\in\cG}\varphi(t/g)$.
+\end{proposition}
+\begin{proof}
+For $g\in\cG$, $K=t/g$ and a unit $b\in[1,K)$ put $C_{g,b}=\{gb+kt:0\le k<s\}=\{g(b+kK):0\le k<s\}$. Since $(gb+kt,t)=g(b,K)=g$ and $gb\bmod t$ determines $b$, these classes are pairwise disjoint. Call $C_{g,b}$ broken if $f(n+t)\ne f(n)$ for some $n=gb+kt$ with $0\le k\le s-2$. Such $n$ satisfy $n<(s-1)t\le N/d'$, because $(s-1)(d'-d)\le d$. By Lemma~\ref{lem:ref} the number of broken classes is at most $\beta=|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|$. Since $f(g(b+kK))=f(g)f(b+kK)$, the class $\{b+kK\}$ contains an element of $E^*_K(s)$ only if $C_{g,b}$ is broken, and then at most $s-1$ of them. So $|E^*_K(s)|\le(s-1)\#\{b: C_{g,b}\text{ broken}\}$. By Lemma~\ref{lem:classsum}(iv), $|E^*_K(s)|>0.0688\varphi(K)s$, so at least $0.0688\varphi(K)$ classes with this $g$ are broken. Sum over $g\in\cG$. The last claim follows from Lemma~\ref{lem:Rformula}, since $\beta\le2|B_N(\epsilon)|$.
+\end{proof}
+
+\section{The digit lemma}\label{sec:digit}
+
+Let $L\ge2$ and $X\ge1$ be integers, $Y=LX$, and $B_Y=B_Y(\epsilon)$ for a completely multiplicative $f\colon\N\to\{\pm1\}$.
+
+\begin{theorem}\label{thm:digit}
+Let $M_L=L!$. Then
+\[
+\#\{(d,u):\ 1\le d\le L-1,\ 0<u<X,\ f(u+dX)\ne f(u)\}\le\frac{M_L(M_L+1)}2|B_Y|+\frac{M_L^2}2.
+\]
+\end{theorem}
+
+The proof uses a graph on rationals. For a real $\alpha$ and $m\ge1$ with $m\alpha\notin\Z$ put $L_m(\alpha)=\lfloor m\alpha\rfloor/m$ and $U_m(\alpha)=(\lfloor m\alpha\rfloor+1)/m$, as rational numbers. Let $G_\alpha$ be the multigraph whose vertices are these numbers and which has, for each such $m$, one edge of index $m$ joining $L_m(\alpha)$ and $U_m(\alpha)$. A rational $\zeta=p/q$ in lowest terms is \emph{near} $\alpha$ if $0<|\alpha-\zeta|<1/q$. If $\zeta<\alpha$ is near then $\zeta=L_q(\alpha)$, and if $\zeta>\alpha$ is near then $\zeta=U_q(\alpha)$; so near rationals are vertices.
+
+\begin{lemma}[Path lemma]\label{lem:path}
+Let $n=u+dX$ with $1\le d\le L-1$, $0<u<X$, and $\alpha=n/Y$. Let $\zeta_0=d/L,\zeta_1,\dots,\zeta_r=0$ be a walk in $G_\alpha$ along edges of indices $m_1,\dots,m_r$, and suppose that none of the integers $m_in-\lfloor m_i\alpha\rfloor Y$ lies in $B_Y$. Then $f(n)=f(u)$.
+\end{lemma}
+\begin{proof}
+For a rational $\zeta=p/q\ne\alpha$ in lowest terms put $F_\zeta=|qn-pY|\in\N$, and $v(\zeta)=(q,-p)$ if $\zeta<\alpha$, $v(\zeta)=(-q,p)$ if $\zeta>\alpha$, so that $F_\zeta=v(\zeta)\cdot(n,Y)$. For an edge of index $m$ with $a=\lfloor m\alpha\rfloor$, write $L_m=p_L/q_L$, $U_m=p_U/q_U$ in lowest terms and $k=m/q_L$, $h=m/q_U$. Then $mn-aY=kF_{L_m}\in(0,Y)$ and $(a+1)Y-mn=hF_{U_m}=Y-(mn-aY)$. If $mn-aY\notin B_Y$, then $f(k)f(h)f(F_{L_m})f(F_{U_m})=\epsilon$. Also $kv(L_m)+hv(U_m)=(m,-a)+(-m,a+1)=(0,1)$.
+
+Let $k_i,h_i$ be the multipliers of $\zeta_{i-1},\zeta_i$ on the $i$-th edge. Multiplying the $r$ relations, the interior factors $f(F_{\zeta_i})$ occur twice and cancel, and
+$f(F_{\zeta_0})f(F_{\zeta_r})=\epsilon^r\prod_if(k_ih_i)$. Let $c_i$ be the first coordinate of $v(\zeta_i)$. The vector identity gives $k_ic_{i-1}+h_ic_i=0$. Write $d/L=d'/L'$ in lowest terms; then $c_0=L'$ and $c_r=1$, so $\prod_ih_i=(-1)^rL'\prod_ik_i$, and since all terms are positive, $r$ is even and $\prod h_i=L'\prod k_i$. Hence $\prod f(k_ih_i)=f(L')$. Finally $F_0=n$ and $F_{d/L}=|L'n-d'Y|=L'u$, so $f(L')f(u)f(n)=f(L')$, i.e.\ $f(n)=f(u)$.
+\end{proof}
+
+\begin{lemma}[Zoom]\label{lem:zoom}
+Let $\alpha$ be irrational and $x=a/b<\alpha$ near $\alpha$. Put $v=b(\alpha-x)\in(0,1)$ and $\phi(\zeta)=x+\zeta/b$. Then $\phi(L_j(v))=L_{jb}(\alpha)$ and $\phi(U_j(v))=U_{jb}(\alpha)$ for every $j\ge1$. Hence $\phi$ maps every walk in $G_v$ to a walk in $G_\alpha$, multiplying indices by $b$.
+\end{lemma}
+\begin{proof}
+$jb\alpha=ja+jv$, so $\lfloor jb\alpha\rfloor=ja+\lfloor jv\rfloor$ and $\lfloor jb\alpha\rfloor/(jb)=x+\lfloor jv\rfloor/(jb)$; similarly for $U$.
+\end{proof}
+
+\begin{lemma}\label{lem:connect}
+Let $\alpha$ be irrational and let $x$ be a vertex of $G_\alpha$ near $\alpha$ with denominator $b$. Then $x$ is joined to $\lfloor\alpha\rfloor$ by a walk in $G_\alpha$ whose indices are at most $b!$.
+\end{lemma}
+\begin{proof}
+Two rationals $\mu<\alpha<\rho$ are the ends of an edge if and only if $(\rho-\mu)\operatorname{lcm}(\operatorname{den}\mu,\operatorname{den}\rho)=1$, the index being the lcm. The map $\zeta\mapsto-\zeta$ maps $G_\alpha$ onto $G_{-\alpha}$ preserving indices, since $\lfloor-m\alpha\rfloor=-\lfloor m\alpha\rfloor-1$.
+
+We prove the claim by induction on $b$, for $x<\alpha$ and for $x>\alpha$ together. If $b=1$, then $x\in\{\lfloor\alpha\rfloor,\lceil\alpha\rceil\}$, and these are joined by the edge of index $1$. Let $b\ge2$ and suppose first $x<\alpha$. The $b$ points $0,\{\alpha\},\dots,\{(b-1)\alpha\}$ on the circle $\mathbb{R}/\Z$ are distinct; the $b$ gaps between neighbours sum to $1$ and are not all equal to $1/b$, since $\alpha$ is irrational, so two of the points are at distance less than $1/b$. Hence there are integers $p,q$ with $1\le q\le b-1$ and $|q\alpha-p|<1/b$. Let $w=p'/q'$ be $p/q$ in lowest terms. Then $q'\le q\le b-1$ and $|\alpha-w|<1/(qb)\le1/q'$, so $w$ is near $\alpha$, and by the induction hypothesis $w$ is joined to $\lfloor\alpha\rfloor$ by a walk with indices at most $q'!\le b!$.
+
+Put $v=b(\alpha-x)$ and $z=b(w-x)$. Since $x$ is near $\alpha$, $v\in(0,1)$, so $v$ is irrational and $\lfloor v\rfloor=0$. The denominator $b'$ of $z$ divides $q'$, so $b'\le q\le b-1$, and $|z-v|=b|w-\alpha|<1/q\le1/b'$; thus $z$ is a vertex of $G_v$ near $v$ (on either side of $v$). By the induction hypothesis, $z$ is joined to $0$ in $G_v$ by a walk with indices at most $b'!\le(b-1)!$. By Lemma~\ref{lem:zoom} this walk maps to a walk from $\phi(z)=w$ to $\phi(0)=x$ in $G_\alpha$ with indices at most $b\cdot(b-1)!=b!$. Concatenating $x\to w\to\lfloor\alpha\rfloor$ proves the claim for $x<\alpha$.
+
+If $x>\alpha$, the case just proved, applied to $-x$ and $-\alpha$, joins $-x$ to $\lfloor-\alpha\rfloor=-\lceil\alpha\rceil$ in $G_{-\alpha}$ with indices at most $b!$. Reflecting back joins $x$ to $\lceil\alpha\rceil$ in $G_\alpha$, and the edge of index $1$ joins $\lceil\alpha\rceil$ to $\lfloor\alpha\rfloor$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:digit}]
+Let $M=M_L$ and let $\mathcal F$ be the set of rationals in $(0,1)$ with denominator at most $M$. Since $M\ge L$, every $d/L$ lies in $\mathcal F\cup\{0,1\}$, so each component $I$ of $(0,1)\setminus\mathcal F$ lies in one interval $(d/L,(d+1)/L)$. For $m\le M$ the value $\lfloor m\alpha\rfloor$ is constant for $\alpha\in I$, and $m\alpha\notin\Z$. Choose an irrational $\alpha_I\in I$. Then $d/L$ is near $\alpha_I$ and $\lfloor\alpha_I\rfloor=0$, so by Lemma~\ref{lem:connect} there is a walk $W_I$ from $d/L$ to $0$ in $G_{\alpha_I}$ with indices at most $L'!\le L!=M$, where $L'\le L$ is the denominator of $d/L$ in lowest terms. Its edges are edges of $G_\alpha$ for every $\alpha\in I$.
+
+Let $n=u+dX$ with $\alpha=n/Y$. If $\alpha\in\mathcal F$, then $n$ is determined by $\alpha$; there are at most $\sum_{2\le q\le M}\varphi(q)\le M^2/2$ such $n$. Otherwise $\alpha\in I$ for a component $I$ and Lemma~\ref{lem:path} applies to $W_I$: if $f(n)\ne f(u)$ then some edge of $W_I$, with index $m$ and $a=\lfloor m\alpha\rfloor$, has $mn-aY\in B_Y$. For a fixed label $(m,a)$ the map $n\mapsto mn-aY$ is injective, and the labels with $m\le M$ number at most $\sum_{m\le M}m=M(M+1)/2$.
+\end{proof}
+
+\begin{remark}
+The bound $b!$ in Lemma~\ref{lem:connect} is crude. In the configurations where $\alpha$ is very close to a rational of denominator $q<b$, one zoom followed by the walk along the convergents of $\alpha$ (consecutive convergents are joined by an edge) gives indices at most $b\max(1,q(q-1))$. The factor $b$ cannot be dropped: for $1/3<\alpha<1/2$ every walk from $1/3$ to $0$ uses an edge of index at least $6$. Computations suggest that a bound polynomial in $b$ holds in general; we do not need it.
+\end{remark}
+
+\section{Analytic inputs}\label{sec:analytic}
+
+\subsection{Variance bounds}
+We use the notation of \cite{KMT}. A modulus $q$ is \emph{$y$-typical} if $\#\{p\le z:p\mid q\}\le\pi(z)/100$ for all $z\ge y$. For $x\ge10$, $\eps\in((\log x)^{-1/20},1)$ and $1/\log\log x\le M\le\eps^{20}\log x/(20\log\log x)$, $\cQ_{x,\eps,M}$ is the set of $q\le x$ such that $L(s,\chi)\ne0$ for every character $\chi$ modulo $q$ of conductor $>x^{\eps^{20}}$ in the region $\operatorname{Re}s\ge1-M\log\log x/\log x$, $|\operatorname{Im}s|\le3x$ \cite[Lemma~8.1]{KMT}. For $q\ge1$ and $y\ge1$ let $\Delta(q,y)=\max_{z\ge y}\omega_{[z,2z]}(q)\log z/z$, where $\omega_{[z,2z]}(q)$ is the number of prime factors of $q$ in $[z,2z]$ \cite[(48)]{KMT}.
+
+\begin{lemma}[{\cite[Theorem~1.3]{KMT}}]\label{lem:KMT13}
+Let $\eps\in(0,1]$ be fixed and $\eps'=\exp(-\eps^{-3})$. There is $x_0(\eps)$ such that the following holds for $x\ge x_0(\eps)$. Let $1\le Q\le x/10$ with $\log(x/Q)\ge\eps^{-220}$, and let $q\le Q$ be $q^{\eps'}$-smooth and $(x/Q)^{\eps^2}$-typical, $f\colon\N\to\mathbb U$ multiplicative, and $\chi_1$ a character modulo $q$ minimising $\inf_{|t|\le\log x}\D_q(f,\chi(n)n^{it};x)$. Then
+\[
+\sideset{}{^*}\sum_{a\bmod q}\Big|\sum_{\substack{n\le x\\n\equiv a\,(q)}}f(n)-\frac{\chi_1(a)}{\varphi(q)}\sum_{n\le x}f(n)\overline{\chi_1}(n)\Big|^2\le C_0\eps\varphi(q)\Big(\frac xq\Big)^2,
+\]
+with an absolute constant $C_0$.
+\end{lemma}
+
+Lemma~\ref{lem:KMT13} is \cite[Theorem~1.3]{KMT} for fixed $\eps$, the only form we use. In \cite{KMT} it is proved by running the proof of \cite[Proposition~9.2]{KMT} with $\eps^{1.1}$ in place of $\eps$, which needs $\log(x/Q)\ge\eps^{-220}$, and with \cite[(75), (76)]{KMT} in place of \cite[Proposition~8.5, Corollary~8.4]{KMT} for the set $\mathcal U_L$ of \cite[\S9.4]{KMT}. Three points of that proof need adjusting. First (with $\eps$ denoting the run parameter $\eps^{1.1}$ in this sentence), with $\kappa=\eps^5K^{-1/2}$ in \cite[Corollary~10.4]{KMT}, where $K$ is the bound in \cite[(75)]{KMT}, the set $\mathcal U_L$ contributes $O(Y^2)$, $Y=\varphi(q)x/q$, rather than $O(\eps Y^2)$; with $\kappa=\eps^6K^{-1/2}$ it contributes $O(\eps^2Y^2)$, and the hypotheses of \cite[Corollary~10.4]{KMT} hold for $\eps\le\eps_0$ (absolute) and $x\ge x_0(\eps)$. For $\eps>\eps_0$ the lemma follows from the trivial bound $1.21\varphi(q)(x/q)^2$ for the left side. Second, \cite[Lemma~10.2]{KMT}, which gives \cite[(75)]{KMT} at a level $P\ge x^{\eps^{2.2}}$, assumes $q\ge P$. If $q\le x^{\eps^{132}}$, \cite[Proposition~9.2]{KMT} at $\eps^{1.1}$ applies directly: the zero condition of $\cQ_{x,\eps^{6.6},\eps^{-88}}$ concerns only characters of conductor $>x^{(\eps^{6.6})^{20}}=x^{\eps^{132}}$, and every character modulo $q$ has conductor $\le q$. Otherwise, if $q<P$, one applies \cite[Lemma~10.2]{KMT} to the modulus $q'=2^kq\in[P,2P)$, which is still smooth; this suffices, since $\chi\mapsto\chi\chi_0^{(q')}$ is injective and $\chi\chi_0^{(q')}(p)=\chi(p)$ for every prime $p\nmid2q$, in particular for $p\ge P$, so the prime sums and the large-values counts used are the same for $\chi$ and $\chi\chi_0^{(q')}$. Third, \cite[Corollary~10.4]{KMT} rests on \cite[Lemma~10.3]{KMT}, used only for $q>x^{\eps^{132}}$ and with $\kappa$ fixed by $\eps$ as in the first point. The proof of that lemma reduces, via the beginning of the proof of \cite[Proposition~8.3]{KMT}, to a bound for the pretentious distance (the display after ``almost verbatim''), and this is where $t$ enters. With $\chi_1$ minimising over $|t|\le\log x$ and the shifts of \cite[Remark~8.1]{KMT}, what is needed is a lower bound for an infimum (\cite{KMT} print $\sup_{|t|\le(\log q)^{0.02}}$ there). For every non-principal $\xi$ modulo $q$ and $\sigma=1+1/\log x^\kappa$, \cite[Lemma~7.1]{KMT} and Mertens' theorem give
+\[
+\D_q(\xi,n^{it};x^\kappa)^2\ge\log\log x^\kappa-\log\frac q{\varphi(q)}-\log|L(\sigma+it,\xi)|-O(1).
+\]
+The bound that \cite{KMT} prove next is, with $q''=q^{10^4\kappa^{100}}$ and an absolute $c>0$,
+\begin{align*}
+|L(\sigma+it,\xi)|&\ll\frac{\varphi(q)}q\log q''+1+(1+|t|)\int_{q''}^\infty\frac{du}{u\exp(\frac1{10}\sqrt{\log u})}\\
+&\ll\kappa^{100}\frac{\varphi(q)}q\log q+1+(1+|t|)e^{-c\kappa^{50}(\log q)^{1/2}},
+\end{align*}
+uniformly in $t$. Since $(1+2\log x)\exp(-c\kappa^{50}(\log q)^{1/2})\le(1+2\log x)\exp(-c\kappa^{50}\eps^{66}(\log x)^{1/2})=o(1)$ and $(\varphi(q)/q)\log q\to\infty$, the right side is $\ll\kappa^{100}(\varphi(q)/q)\log q$ for $|t|\le2\log x$ once $x\ge x_0(\eps)$. As $\log q\le\log x$, this gives $\inf_{|t|\le2\log x}\D_q(\xi,n^{it};x^\kappa)^2\ge99\log(1/\kappa)-O(1)$, which replaces the lower bound displayed at that point of \cite{KMT}. This is what the sieved-sum estimate of \cite[Lemma~10.3]{KMT} uses: with $t_1$ the minimising $t$ for $\chi_1$, the triangle inequality and the minimality of $\chi_1$ give $\D_q(f,\chi_1\xi n^{it};x)^2\ge\frac14\D_q(\xi,n^{i(t-t_1)};x)^2\ge\frac14\D_q(\xi,n^{i(t-t_1)};x^\kappa)^2$, and passing from $x$ to any $y\ge x^\kappa$ removes the primes in $(y,x]$, which costs at most $2\log(1/\kappa)+O(1)$. Hence $\D_q(f,\chi_1\xi n^{it};y)^2\ge(\frac{99}4-2)\log(1/\kappa)-O(1)$ for $y\ge x^\kappa$, before any loss from the sieve.
+
+\begin{lemma}[{\cite[Proposition~9.2]{KMT}}]\label{lem:KMT92}
+Let $1\le Q\le x/10$, $(\log(x/Q))^{-1/200}\le\eps\le1$, $f\colon\N\to\mathbb U$ multiplicative, $q\in\cQ_{x,\eps^6,\eps^{-80}}\cap[1,Q]$, and $\chi_1$ as in Lemma~\ref{lem:KMT13}. Then
+\[
+\sum_{\chi\ne\chi_1}\Big|\sum_{n\le x}f(n)\overline\chi(n)\Big|^2\le C_1\eps^{1-3\Delta(q,(x/Q)^\eps)}\Big(\frac{\varphi(q)}qx\Big)^2,
+\]
+with an absolute constant $C_1$. Assuming GRH, this holds for every $q\in[1,Q]$.
+\end{lemma}
+
+For a prime $q$ and $y\ge e$ we have $\omega_{[z,2z]}(q)\le1$, so $\Delta(q,y)\le\log y/y$, and Lemma~\ref{lem:KMT92} applies at prime moduli with a factor $\eps^{1-o(1)}$. For general $q$ the factor $\eps^{-3\Delta}$ can be large, and the bound is trivial when $\Delta(q,(x/Q)^\eps)\ge1/3$. The following lemma is the proof of Lemma~\ref{lem:KMT92} in \cite[\S9.4]{KMT} with the sieve factors of the prime ranges kept. We state it in the range $Q\le x/100$, in which that proof is carried out. For $x\ge10$, $1\le Q\le x/100$, $s=x/Q$ and $(\log s)^{-1/200}\le\eps\le1$, the ranges of \cite[\S9.4]{KMT} are
+\[
+[P_1,Q_1]=[s^\eps,s],\qquad [P_j,Q_j]=I_j(s)\ (2\le j\le J-1),\qquad [P_J,Q_J]=[x^{\eps^2},x^\eps],
+\]
+with $I_j(s)$ as in \eqref{eq:ranges} and $J\ge2$ the least integer with $J^{4J+2}(\log s)^J>(\log x)^{1/2}$; so $[P_j,Q_j]=I_j(s)$ for $1\le j\le J-1$.
+
+\begin{lemma}\label{lem:K}
+There are absolute constants $C_0'\ge1$ and $\eps_K\in(0,1)$ with the following property. Let $x\ge10$, $1\le Q\le x/100$, $s=x/Q$, and $(\log s)^{-1/200}\le\eps\le\eps_K$ with $\eps^{-200}\le\log x/(20\log\log x)$. Let $f\colon\N\to\mathbb U$ be multiplicative, $q\in\cQ_{x,\eps^6,\eps^{-80}}\cap[1,Q]$, and $\chi_1$ as in Lemma~\ref{lem:KMT13}. Then
+\[
+\sum_{\chi\ne\chi_1}\Big|\sum_{n\le x}f(n)\overline\chi(n)\Big|^2\le C_0'\Big(\eps+\sum_{1\le j\le J-1}\sigma_j(q;s)\Big)\Big(\frac{\varphi(q)}qx\Big)^2\le C_0'\big(\eps+\Lambda_s(q)\big)\Big(\frac{\varphi(q)}qx\Big)^2.
+\]
+\end{lemma}
+
+The condition $\eps^{-200}\le\log x/(20\log\log x)$ makes $\cQ_{x,\eps^6,\eps^{-80}}$ defined. Enlarging $C_0'$ we assume $C_0'\ge2C_1$.
+
+\begin{proof}
+We write $F(\chi)=\sum_{n\le x}f(n)\overline\chi(n)$ and $Y=\varphi(q)x/q$, and follow the proof of \cite[Proposition~9.2]{KMT} in \cite[\S9.4]{KMT}. As there, we may assume that $x$ is larger than any fixed constant, and $\eps\le\eps_K$ is small: for bounded $x$ the claim follows from the trivial bound $\sum_\chi|F(\chi)|^2=\varphi(q)\sideset{}{^*}\sum_a|\sum_{n\le x,\,n\equiv a\,(q)}f(n)|^2\le4Y^2$, since then $\eps\ge(\log x)^{-1/200}$ is bounded below. The hypothesis $(\log s)^{-1/200}\le\eps$ gives $\log s\ge\eps^{-200}$, which is the assumption $\log(x/Q)>\eps^{-100}$ under which the ranges satisfy the inequalities \cite[(52)]{KMT}.
+
+\emph{Splitting.} Put $H_1=H_J=H=\lfloor\eps^{-1}\rfloor$ and $H_j=j^2P_1^{0.1}$ for $2\le j\le J-1$, $\mathcal I_j=[\lfloor H_j\log P_j\rfloor,H_j\log Q_j]$, and for $v\in\mathcal I_j$ let $Q_{v,H_j}(\chi)=\sum_{e^{v/H_j}\le p<e^{(v+1)/H_j}}f(p)\overline\chi(p)$ and let $R_{v,H_j}(\chi)$ be the sum of \cite[Lemma~6.7]{KMT} with $b_m=f(m)$. As in \cite[\S9.4]{KMT} the characters $\chi\ne\chi_1$ modulo $q$ are split into $\mathcal X_1,\dots,\mathcal X_{J-1}$ and $\mathcal U$: $\chi\in\mathcal X_j$ if $j$ is the least index with $|Q_{v,H_j}(\chi)|\le e^{(1-\alpha_j)v/H_j}$ for all $v\in\mathcal I_j$, where $\alpha_j=\frac14-0.01(1+\frac1{2j})$, and $\chi\in\mathcal U$ if there is no such $j\le J-1$.
+
+\emph{The ranges $j\le J-1$.} For $1\le j\le J-1$, \cite[Lemma~6.7]{KMT} in the form \cite[(17)]{KMT}, with $X=x$, $a_n=b_n=f(n)$, $c_p=f(p)$, $\Xi=\mathcal X_j$ and $(P,Q,H)=(P_j,Q_j,H_j)$, gives \cite[(68)]{KMT}:
+\[
+\sum_{\chi\in\mathcal X_j}|F(\chi)|^2\ll E_j+Y^2\Big(\frac1{H_j}+\frac1{P_j}+\prod_{\substack{P_j\le p\le Q_j\\p\nmid q}}\Big(1-\frac1p\Big)\Big),
+\]
+where $E_j=H_j\log(Q_j/P_j)\sum_{v\in\mathcal I_j}\sum_{\chi\in\mathcal X_j}|Q_{v,H_j}(\chi)R_{v,H_j}(\chi)|^2$. The product is $\sigma_j(q;s)$. Following \cite[\S9.4]{KMT} (with \cite[Lemma~6.1]{KMT} for $j=1$ and the second statement of \cite[Lemma~6.6]{KMT} for $2\le j\le J-1$), $E_1\ll\eps Y^2$ and $\sum_{2\le j\le J-1}E_j\ll P_1^{-1}Y^2$; these bounds use only the definition of the sets $\mathcal X_j$ and the sizes of $P_j,Q_j,H_j$, and do not involve the prime factors of $q$. Further $\sum_{j\le J-1}1/H_j\le2\eps+P_1^{-0.1}\sum_{j\ge2}j^{-2}$ and $\sum_{j\le J-1}1/P_j\ll P_1^{-1}$, and $P_1^{-0.1}=\exp(-0.1\eps\log s)\le\exp(-0.1\eps^{-199})\ll\eps$. Hence
+\[
+\sum_{j\le J-1}\sum_{\chi\in\mathcal X_j}|F(\chi)|^2\ll\Big(\eps+\sum_{j\le J-1}\sigma_j(q;s)\Big)Y^2.
+\]
+In \cite{KMT} the sum of the factors $\sigma_j(q;s)$ is then bounded by $\eps^{1-3\Delta(q,P_1)}$, as in \cite[\S9.3]{KMT}; this is the only use of $\Delta$ in the treatment of the sets $\mathcal X_j$, and we omit it.
+
+\emph{The last range.} For $\mathcal U$, \cite[\S9.4]{KMT} state the bound with the error term $\eps^{1-3\Delta(q,P_1)}Y^2$ already inserted. We apply \cite[Lemma~6.7]{KMT} in the form \cite[(17)]{KMT} again, now with $\Xi=\mathcal U$ and $(P,Q,H)=(P_J,Q_J,H)$. The error terms are evaluated as in \cite[(68)]{KMT}, and give
+\[
+\sum_{\chi\in\mathcal U}|F(\chi)|^2\ll H\log\frac{Q_J}{P_J}\sum_{v\in\mathcal I_J}\sum_{\chi\in\mathcal U}|Q_{v,H}(\chi)R_{v,H}(\chi)|^2+Y^2\Big(\frac1H+\frac1{P_J}+\prod_{\substack{P_J\le p\le Q_J\\p\nmid q}}\Big(1-\frac1p\Big)\Big).
+\]
+We bound this sieve factor directly. Since $q\le x$, $q$ has at most $\eps^{-2}$ prime factors $p\ge P_J=x^{\eps^2}$, and each has $1/p\le x^{-\eps^2}$. As $\eps\ge(\log x)^{-1/200}$, we have $\eps^{-2}x^{-\eps^2}\le1/2$ for large $x$, so $\prod_{p\mid q,\ P_J\le p\le Q_J}(1-1/p)\ge1-\eps^{-2}x^{-\eps^2}\ge1/2$. By Mertens' theorem $\prod_{P_J\le p\le Q_J}(1-1/p)=(1+o(1))\log P_J/\log Q_J=(1+o(1))\eps$. Hence
+\[
+\prod_{\substack{P_J\le p\le Q_J\\p\nmid q}}\Big(1-\frac1p\Big)=\prod_{P_J\le p\le Q_J}\Big(1-\frac1p\Big)\prod_{\substack{p\mid q\\P_J\le p\le Q_J}}\Big(1-\frac1p\Big)^{-1}\le3\eps
+\]
+for every $q\le x$. Together with $1/H\le2\eps$ and $1/P_J\le\eps$, the error terms are $\ll\eps Y^2$. Choosing $v_0\in\mathcal I_J$ with the largest contribution and using $|\mathcal I_J|\le H\log(Q_J/P_J)+2$ and $\log Q_J=\eps\log x$, we obtain
+\[
+\sum_{\chi\in\mathcal U}|F(\chi)|^2\ll(\eps H\log x)^2\sum_{\chi\in\mathcal U}|Q_{v_0,H}(\chi)R_{v_0,H}(\chi)|^2+\eps Y^2,
+\]
+which is the inequality from which \cite[\S9.4]{KMT} proceed, with $\eps$ in place of $\eps^{1-3\Delta(q,P_1)}$.
+
+\emph{The sets $\mathcal U_S$ and $\mathcal U_L$.} As in \cite[\S9.4]{KMT}, split $\mathcal U=\mathcal U_S\cup\mathcal U_L$ according to whether $|Q_{v_0,H}(\chi)|\le\eps^2e^{v_0/H}/v_0$ or not. For $\mathcal U_S$, \cite[Lemma~6.5]{KMT} (with $\mathcal T=\{0\}$) bounds $|\mathcal U_S|\ll x^{0.49}$, and \cite[Lemma~6.4]{KMT} then gives $\sum_{\chi\in\mathcal U_S}|Q_{v_0,H}(\chi)R_{v_0,H}(\chi)|^2\ll(H\log x)^{-2}Y^2$. For $\mathcal U_L$, \cite[Proposition~8.5]{KMT} gives $|\mathcal U_L|\ll\eps^{-5}$ and \cite[Corollary~8.4]{KMT}, in the variant of \cite[Remark~8.1]{KMT}, gives $|R_{v_0,H}(\chi)|\ll\eps^6(\varphi(q)/q)xe^{-v_0/H}$ for $\chi\ne\chi_1$, so that
+\[
+\sum_{\chi\in\mathcal U_L}|Q_{v_0,H}(\chi)R_{v_0,H}(\chi)|^2\ll\eps^3(H\log x)^{-2}Y^2.
+\] These are the estimates of \cite[\S9.4]{KMT} without change: they use only $q\in\cQ_{x,\eps^6,\eps^{-80}}$, which enters through \cite[Proposition~8.5 and Corollary~8.4]{KMT}, and the sizes of $P_J,Q_J,H$; neither typicality nor $\Delta(q,\cdot)$ appears. Multiplied by $(\eps H\log x)^2$ they are $\ll\eps^2Y^2$.
+
+Adding the three contributions proves the first inequality. The second holds because $\Lambda_s(q)$ is a sum of nonnegative terms that contains those with $j\le J-1$.
+\end{proof}
+
+For a prime $q$ and $\log s\ge\eps^{-220}$, Lemma~\ref{lem:KMT92} gives the conclusion of Lemma~\ref{lem:K} directly: $\Delta(q,s^\eps)\le\eps\log s/s^{\eps}$ and $s^\eps\ge\exp(\eps^{-219})$, so $\eps^{-3\Delta(q,s^\eps)}\le2$ and the left side is at most $2C_1\eps Y^2\le C_0'\eps Y^2$. Under GRH this holds for every prime $q\le Q$.
+
+By orthogonality, for $x=sK$ with $K>1$ the left side of Lemma~\ref{lem:K} at $q=Q=K$ is $\varphi(K)V(\chi_1)$ in the notation of Lemma~\ref{lem:classsum}, since $sK$ is not a unit modulo $K$. Hence, under the hypotheses of Lemma~\ref{lem:K} with $Q=q=K$ (so $s\ge100$),
+\begin{equation}\label{eq:Vbound}
+V(\chi_1)\le C_0'(\eps+\Lambda_s(K))\varphi(K)s^2,
+\end{equation}
+and for prime $K$ the same bound with $\Lambda_s(K)$ omitted follows from Lemma~\ref{lem:KMT92}.
+
+\subsection{Mean values of \texorpdfstring{$\lambda$}{lambda} twisted by characters}
+\begin{lemma}\label{lem:wirsing}
+Let $\psi$ be a real Dirichlet character, the trivial character included. Then
+\[
+\sum_{n\le y}\lambda(n)\psi(n)=o(y)\qquad(y\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+Let $k$ be the modulus of $\psi$ and $f=\lambda\psi$, a completely multiplicative function with values in $\{-1,0,1\}$. Wirsing's theorem for real functions \cite[Satz~1.2.2, p.~416]{Wir}, with the majorant $1$ (which satisfies the hypotheses of \cite[Satz~1.1]{Wir} with $\tau=1$, by Mertens' theorem), gives
+\[
+\lim_{y\to\infty}\frac1y\sum_{n\le y}f(n)=\prod_p\Big(1-\frac1p\Big)\Big(1-\frac{f(p)}p\Big)^{-1}.
+\]
+Each factor of the product lies in $[0,1]$, and for $p\equiv1\pmod k$ it equals $(1-1/p)/(1+1/p)\le1-1/p$, since then $f(p)=-1$. As $\sum_{p\equiv1\,(k)}1/p$ diverges \cite[Chapter~4]{Dav}, the product is $0$.
+\end{proof}
+
+For $\psi=1$ this is the prime number theorem in the form $\sum_{n\le y}\lambda(n)=o(y)$; in general it is a form of the prime number theorem for arithmetic progressions to the modulus of $\psi$.
+
+\begin{lemma}\label{lem:grhsum}
+Let $q\ge2$, let $\chi$ be a primitive character modulo $q$, and assume that $L(s,\chi)\ne0$ for $\operatorname{Re}s>1/2$. Then for every $\delta\in(0,1/8]$ and $y\ge2$,
+\[
+\sum_{n\le y}\lambda(n)\chi(n)\ll_\delta q^{\delta}y^{1/2+\delta}.
+\]
+\end{lemma}
+\begin{proof}
+Write $s=\sigma+it$ and $Q_t=q(|t|+3)$. Partial summation with $|\sum_{n\le u}\chi(n)|\le q$ gives $|L(s,\chi)|\le q|s|/\sigma\le Q_t^2$ for $1/4\le\sigma\le4$, and the Euler product gives $|\log L(s,\chi)|\le\log\zeta(\sigma)$ for $\sigma>1$. By hypothesis $g(s)=\log L(s,\chi)$ is holomorphic in $\sigma>1/2$. We bound $g$ as in \cite[\S14.2]{Tit}; only the bound $|L(s,\chi)|\le Q_t^2$ enters, so the bounds are uniform in $q$.
+
+Let $\tau\in\mathbb R$. On the disc $|s-2-i\tau|\le R=3/2-\delta/2$ we have $Q_t\le\frac32Q_\tau$, so $\operatorname{Re}g=\log|L|\le3\log Q_\tau$, and $|g(2+i\tau)|\le\log\zeta(2)<1$. The Borel--Carath\'eodory inequality at radius $r=3/2-\delta$ gives $|g(s)|\le\frac{2r}{R-r}3\log Q_\tau+\frac{R+r}{R-r}\le24\delta^{-1}\log Q_\tau$ for $|s-2-i\tau|\le r$. Hence $|g(\sigma+it)|\le24\delta^{-1}\log Q_t$ for $1/2+\delta\le\sigma\le2$, and $|g|\le1$ for $\sigma\ge2$.
+
+Now let $1/2+2\delta\le\sigma<2$ and consider the circles about $w=3+it$ of radii $1$, $3-\sigma$ and $5/2-\delta$. On the first $|g|\le1$; on the third $|g|\le24\delta^{-1}\log(2Q_t)\le48\delta^{-1}\log Q_t$. Hadamard's three circles theorem gives
+\[
+|g(\sigma+it)|\le\big(48\delta^{-1}\log Q_t\big)^{\alpha_\delta},\qquad \alpha_\delta=\frac{\log(5/2-2\delta)}{\log(5/2-\delta)}<1,
+\]
+and hence $|L(s,\chi)|^{-1}\ll_\delta Q_t^{\delta}$ for $\sigma\ge1/2+2\delta$.
+
+For $\sigma>1$, $\sum_n\lambda(n)\chi(n)n^{-s}=\prod_p(1+\chi(p)p^{-s})^{-1}=L(2s,\chi^2)/L(s,\chi)=:F(s)$. The function $F$ is holomorphic in $\sigma>1/2$, and $|F(s)|\le\zeta(1+4\delta)|L(s,\chi)|^{-1}\ll_\delta Q_t^{\delta}$ for $\sigma\ge1/2+2\delta$. We may assume $y-1/2\in\Z$. The truncated Perron formula \cite[Lemma~3.12]{Tit} with $c=1+1/\log y$ and $T=y$ gives
+\[
+\sum_{n\le y}\lambda(n)\chi(n)=\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\frac{y^s}s\,ds+O(\log y).
+\]
+We move the line of integration to $\sigma=1/2+2\delta$. The horizontal segments contribute $\ll_\delta(qT)^\delta y/T\ll q^\delta y^\delta$, and the new vertical segment contributes
+\[
+\ll_\delta y^{1/2+2\delta}(qT)^\delta\log T\ll q^\delta y^{1/2+3\delta}\log y.
+\] Replacing $\delta$ by $\delta/4$ gives the claim.
+\end{proof}
+
+\subsection{Pretentious inputs}
+\begin{lemma}[{\cite[Lemma~7.4]{KMT}}]\label{lem:halasz}
+Let $x\ge10$, $1\le q,T\le10x$ and $f\colon\N\to\mathbb U$ multiplicative. Then
+\[
+\frac1x\Big|\sum_{\substack{n\le x\\(n,q)=1}}f(n)\Big|\le C_H\frac{\varphi(q)}q\Big((M+1)e^{-M}+T^{-1/2}+(\log x)^{-1/4}\Big),\qquad M=\inf_{|t|\le T}\D_q(f,n^{it};x)^2.
+\]
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~8.2]{KMT}}]\label{lem:PS}
+Let $x\ge10$, $(\log x)^{-1/50}\le\eps\le1$, $q\in\cQ_{x,\eps,\eps^{-6}}$, and $\chi$ a real character modulo $q$ of conductor $>x^{\eps^{20}}$. Then $|\sum_{n\le P}\Lambda(n)\chi(n)n^{-it}|\ll\eps^{10}P$ uniformly for $x^{\eps^{5.5}}\le P\le x$ and $|t|\le2.1x$. Consequently, by partial summation as in the proof of \cite[Lemma~8.2(ii)]{KMT}, $|\sum_{x^{\eps^{5.5}}\le p\le x}\chi(p)p^{-it}/p|\le C_{PS}$ for an absolute $C_{PS}$. Moreover, enlarging $C_{PS}$ if necessary, \cite[Lemma~8.2(ii)]{KMT} gives $\D_q(\psi(n)n^{it},1;x)^2\ge5.5\log(1/\eps)-C_{PS}$ for every non-principal character $\psi$ modulo $q$ and every $|t|\le2.1x$.
+\end{lemma}
+
+\begin{lemma}[Landau--Page]\label{lem:LP}
+There is an absolute constant $c_{LP}>0$ such that for every $T\ge3$ at most one of the functions $L(s,\chi)$, $\chi$ primitive of conductor $\le T$, has a zero in the region $\operatorname{Re}s>1-c_{LP}/\log T$, $|\operatorname{Im}s|\le T$. If such a zero exists, it is real and simple, and $\chi$ is real and non-principal.
+\end{lemma}
+
+This follows from the classical zero-free region and Page's theorem \cite[Chapter~14]{Dav}; it is \cite[(26)]{Gal}, and we take $c_{LP}$ to be the constant $c_1$ there. For $Z\ge3$ we denote by $\chi^*_Z$ the character of Lemma~\ref{lem:LP} for $T=Z^5$, if it exists and has conductor at most $Z$.
+
+\begin{lemma}[{\cite[Theorem~7]{Gal}}]\label{lem:gal}
+There are absolute constants $a,b\in(0,1]$ and $C_G$ with the following property. Let $Z$ be large, $Z^{1/b}\le x\le\exp((\log Z)^2)$ and $x/Z\le h\le x$, and let $\chi\ne\chi^*_Z$ be a non-principal primitive character of conductor at most $Z$. Then
+\[
+\Big|\sum_{x<p\le x+h}\chi(p)\log p\Big|\le C_Gh\exp\Big(-a\frac{\log x}{\log Z}\Big).
+\]
+\end{lemma}
+
+Gallagher's theorem bounds the sum of the left sides over all primitive characters of conductor at most $Q$ by the right side with $Q$ in place of $Z$, for $x/Q\le h\le x$ and $\exp((\log x)^{1/2})\le Q\le x^b$; the term of the trivial character is modified, and so is the term of the character with the exceptional zero $1-\delta$ of \cite[(26)]{Gal} at $T=Q^5$ (the choice of $T$ in the proof of \cite[Theorem~7]{Gal}, p.~338), but only when $\delta\log Q\le d$, with $d$ as in the statement there. No other term is ever modified. With $Q=Z$ the conditions are those of Lemma~\ref{lem:gal}; since $\chi$ is neither trivial nor $\chi^*_Z$, the term of $\chi$ is not modified, and the proof of Lemma~\ref{lem:gal} does not use whether the exceptional term is modified.
+
+We also use the pretentious triangle inequality $\D_q(f_1f_2,g_1g_2;x)\le\D_q(f_1,g_1;x)+\D_q(f_2,g_2;x)$ \cite[Lemma~3.1]{GS07}, which holds for sums over any set of primes, and Siegel's theorem \cite{Sie}.
+
+\subsection{Good moduli}\label{sec:good}
+For $X\ge e^e$, $\eps\in(0,1)$ and $M>0$ let $\cB^+(X;\eps,M)$ be the set of $e\in[X^{\eps^{20}},2X]$ that are conductors of primitive characters $\chi$ with $L(\sigma+it,\chi)=0$ for some $\sigma\ge1-M\log\log X/\log X$, $|t|\le6X$.
+
+\begin{lemma}\label{lem:E}
+\begin{enumerate}[label=\upshape(\roman*)]
+\item For $x'\in(X,2X]$ every $q\le x'$ with $q\notin\cQ_{x',\eps,M}$ is a multiple of an element of $\cB^+(X;\eps,M)$.
+\item $|\cB^+(X;\eps,M)|\ll_M(\log X)^{7.6M}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By the proof of \cite[Lemma~8.1]{KMT}, such $q$ is a multiple of the conductor $e\in[x'^{\eps^{20}},x']$ of a primitive character with a zero in $\operatorname{Re}s\ge1-M\log\log x'/\log x'$, $|\operatorname{Im}s|\le3x'$; since $\log\log y/\log y$ decreases for $y\ge e^e$ and $3x'\le6X$, $e\in\cB^+(X;\eps,M)$. (ii) By the log-free zero-density estimate \cite[Lemma~7.3]{KMT}, $|\cB^+|\le\sum_{q\le2X}\sideset{}{^*}\sum_\chi N(1-M\log\log X/\log X,6X,\chi)\ll(24X^3)^{2.5M\log\log X/\log X}\ll(\log X)^{7.6M}$.
+\end{proof}
+
+\section{Constants, light odd parts, and the main term}\label{sec:constants}
+
+\subsection{Choice of constants}
+We fix absolute constants in the following order.
+\begin{enumerate}[label=(\alph*)]
+\item $T_0=(6C_H)^2$ and $\mu_0\ge1$ with $(\mu_0+1)e^{-\mu_0}\le1/(6C_H)$; $K_1=e^{4\mu_0+C+4}$, where $C$ is the constant in \eqref{eq:cos} below; $K_R=(\sqrt{\mu_0}+K_1/2+1)^2$; $A_2\ge1/b$, with $a,b,C_G$ from Lemma~\ref{lem:gal}, large enough that $5C_Ge^{-aA_2}/(aA_2)\le0.05$.
+\item $\eps_1\in(0,1)$ with $5.5\log(1/\eps_1)>\mu_0+C_{PS}+1$ and $20\log(1/\eps_1)-\log(3A_2)>K_R+1$.
+\item $\eps\le\eps_K$ with $C_0'\eps\le0.0125$, where $C_0'\ge2C_1$ is the constant of Lemma~\ref{lem:K}; then $\eta_0:=0.0125/C_0'$; and we also require $\eps\le\eta_0/100$ and $\eps\le(\eta_0/3)^{4/3}$ (the latter is used only in Remark~\ref{rem:alt}).
+\item $s_0$ is a power of two, $s_0\ge128$, with $\log s_0\ge\eps^{-220}$ and $s_0\ge s_1$, where $s_1$ is an absolute constant beyond which the asymptotic estimates below hold; $J_0=\log_2s_0$.
+\item For a power of two $s\ge s_0$: $y_0(s)=s^{500}$, $c_1(s)=0.03s/\pi(y_0)$,
+\[
+A_0(s)=\big\lceil(\log_2y_0+1)(2y_0\log(8/c_1)+1)\big\rceil,
+\]
+and $c(s)=c_1/(4A_0)$. For large $s$, $c(s)\ge s^{-1001}$ and $A_0(s),\pi(y_0(s))\le s^{501}$.
+\item $\kappa_0=\inf_{m\ge1}m^{-1}\sum_{e\mid m,\,e\ge\sqrt m}\varphi(e)$. This is positive: if $\tau(m)\le\sqrt m/2$ the sum is at least $m-\tau(m)\sqrt m\ge m/2$, and for the finitely many other $m$ the term $e=m$ gives $\varphi(m)/m$.
+\item $\theta_0=\min(\eps^{120},\eps_1^{20})/4$ and $A=8\max(\eps^{-80},\eps_1^{-6})$.
+\end{enumerate}
+
+\subsection{Light odd parts}
+For a power of two $s\ge s_0$ we say that $m$ satisfies \emph{(K) at $s$} if $\Lambda_s(m)\le\eta_0$, and \emph{(C) at $s$} if $\gamma_s(m):=\prod_{q\in(s,s^{500}],\,q\nmid m}(1-1/q)\le0.03$.
+
+\begin{lemma}\label{lem:light}
+Let $s\ge s_0$ be a power of two.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item If $m'\mid 2^im$ for some $i$, then $\Lambda_s(m')\le\Lambda_s(m)$ and $\gamma_s(m')\le\gamma_s(m)$ for odd $m$; so (K) and (C) pass to such $m'$.
+\item If $\omega(m)\le s^\eps$ then $m$ satisfies (K) and (C) at $s$.
+\item If (K) fails at $s$, then for some $j$ the primes of $I_j(s)$ dividing $m$ have reciprocal sum at least $\log(0.4\eta_0/\eps)$, and $\omega(m)\ge s^{\eta_0/6}$. If (C) fails at $s$, then $m$ has at least $s^{13}$ prime factors in $(s,s^{500}]$.
+\item $\#\{m\le X:\ \text{(K) fails at }s\}\le2X\exp(-s^{\eta_0/6})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Fewer prime factors give more factors in each product, and $2\notin I_j(s)$, $2\notin(s,s^{500}]$.
+
+(ii) By Mertens' theorem $\sigma_j(1;s)=(1+o(1))\log P_j/\log Q_j=(1+o(1))\eps/j^2$ and $\prod_{s<q\le s^{500}}(1-1/q)=(1+o(1))/500$. Since every range lies in $[s^\eps,\infty)$, $\sum_{p\mid m,\,p\ge s^\eps}1/p\le\omega(m)s^{-\eps}\le1$, so each of the products increases by a factor at most $e^{1.01}$. Hence $\Lambda_s(m)\le3\zeta(2)\eps\le5\eps\le\eta_0$ and $\gamma_s(m)\le0.006$.
+
+(iii) If $\Lambda_s(m)>\eta_0$, then since $\sum_j0.6\eta_0/j^2<\eta_0$, some $j$ has $\sigma_j(m;s)>0.6\eta_0/j^2$, so $\prod_{p\mid m,\,p\in I_j}(1-1/p)^{-1}>0.5\eta_0/\eps$ and $\sum_{p\mid m,\,p\in I_j}1/p\ge T:=\log(0.4\eta_0/\eps)$. The set of primes $p\ge P_j$ with $\sum1/p\ge T$ of least cardinality is an initial segment $[P_j,y]$, and Mertens' theorem gives $\log y\ge0.9e^T\log P_j$; so its cardinality is at least $\pi(y)-\pi(P_j)\ge y^{1/2}\ge P_j^{0.18\eta_0/\eps}\ge s^{0.18\eta_0}$. The second claim is proved in the same way: $\prod_{q\mid m,\,q\in(s,s^{500}]}(1-1/q)^{-1}>15-o(1)$ forces $\sum_{q\mid m,\,q\in(s,s^{500}]}1/q\ge\log14$, hence at least $\pi(s^{14})-\pi(s)\ge s^{13}$ such primes.
+
+(iv) Let $k_j$ be the least cardinality in (iii) for the range $I_j$, and $L_j=\sum_{p\in I_j}1/p=\log(j^2/\eps)+o(1)$. An $m\le X$ for which (K) fails is divisible by the product of $k_j$ distinct primes of $I_j$ for some $j$, so the count is at most $\sum_jXL_j^{k_j}/k_j!\le\sum_jX(eL_j/k_j)^{k_j}\le\sum_jXe^{-k_j}\le2Xe^{-s^{0.18\eta_0}}$, since $k_j\ge P_j^{0.18\eta_0/\eps}$ grows rapidly with $j$.
+\end{proof}
+
+\subsection{The exceptional sets}
+For $x\ge x_0$ and $S\ge s_0$ let
+\[
+\cB_x(S)=\bigcup_{X=2^i\in[x^{1/3}/8,\,8Sx]}\Big(\cB^+(X;\eps^6,\eps^{-80})\cup\cB^+(X;\eps_1,\eps_1^{-6})\Big),
+\]
+let $\chi^*=\chi^*_Z$ be the character defined after Lemma~\ref{lem:LP} for $Z=x^{\eps_1^{20}}$ (if it exists) and $d^*_x$ its conductor, and put $\cE_x(S)=\cB_x(S)\cup\{d^*_x\}$. We write $\cE_x=\cE_x(s_0)$ and $\cE'_x=\cE_x(S_x)$.
+
+\begin{lemma}\label{lem:Ecount}
+\begin{enumerate}[label=\upshape(\roman*)]
+\item The elements of $\cB_x(S)$ are $\ge x^{\theta_0}$, and $|\cB_x(S)|\le(\log x)^A$ for $S\le\log x$.
+\item For every $A'>0$ there is an ineffective $x_0(A')$ such that $d^*_x>(\log x)^{A'}$ for $x\ge x_0(A')$.
+\item If $N\le x$ is divisible by no element of $\cE_x(S)$, $q\mid N$ and $x'\in[x^{1/3},Sx]$ with $q\le x'$, then $q\in\cQ_{x',\eps^6,\eps^{-80}}\cap\cQ_{x',\eps_1,\eps_1^{-6}}$ and no character modulo $q$ is induced by $\chi^*$.
+\item $\#\{N\le x:\ e\mid N\text{ for some }e\in\cE_x(S)\}\ll x^{1-\theta_0}(\log x)^A+x(\log x)^{-A'}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) follows from Lemma~\ref{lem:E}(ii), as there are $O(\log x)$ dyadic levels. (ii) By Siegel's theorem \cite{Sie}, for each $\delta>0$ a real zero $\beta$ of $L(s,\chi)$ with $\chi$ primitive of conductor $d$ satisfies $1-\beta\ge c(\delta)d^{-\delta}$, with $c(\delta)>0$ not effectively computable; together with $1-\beta<c_{LP}/(5\log Z)$ this gives $d^*_x>(\log x)^{A'}$ with $\delta=1/(2A')$ and $x$ large. (iii) $x'\in(X,2X]$ for a dyadic $X$ in the range of $\cB_x(S)$; apply Lemma~\ref{lem:E}(i), and note that $\chi^*$ induces a character modulo $q$ only if $d^*_x\mid q$. (iv) Each $e\ge x^{\theta_0}$ has $\le x^{1-\theta_0}$ multiples up to $x$, and $d^*_x$ has $\le x(\log x)^{-A'}$.
+\end{proof}
+
+\subsection{The main term}
+\begin{lemma}\label{lem:R}
+Let $x\ge x_0$, $Z=x^{\eps_1^{20}}$, $q\in[x^{1/3},x]\cap\cQ_{q,\eps_1,\eps_1^{-6}}$, and let $\chi$ be a real character modulo $q$ not induced by $\chi^*=\chi^*_Z$. Then $|\ghat_\lambda(\chi)|\le0.71$, where $\ghat_\lambda(\chi)=\varphi(q)^{-1}\sum_{n<q}\lambda(n)\chi(n)$.
+\end{lemma}
+\begin{proof}
+Let $\chi$ be induced by the primitive real character $\chi_d$ ($d=1$ if $\chi$ is principal). Since $\chi(q)=0$, $\varphi(q)\ghat_\lambda(\chi)=\sum_{n\le q}\lambda(n)\chi(n)$. Apply Lemma~\ref{lem:halasz} to $f=\lambda\chi$ with length $x:=q$, modulus $q$ and $T=T_0$; the distance in that lemma is then $\D_q(\lambda\chi,n^{it};q)$, as in \eqref{eq:assume}. If $\inf_{|t|\le T_0}\D_q(\lambda\chi,n^{it};q)^2\ge \mu_0$, then $|\ghat_\lambda(\chi)|\le1/6+1/6+o(1)<0.71$. So assume that some $|t|\le T_0$ has
+\begin{equation}\label{eq:assume}
+\sum_{p\le q,\,p\nmid q}\frac{1+\operatorname{Re}\chi_d(p)p^{-it}}p<\mu_0.
+\end{equation}
+
+\emph{Case (c): $d>q^{\eps_1^{20}}$.} Lemma~\ref{lem:PS} with $x:=q$ and $\eps:=\eps_1$ applies to $\chi$ for all $|t|\le2.1q$. The primes $p\mid q$ with $p\ge q^{\eps_1^{5.5}}$ are at most $\eps_1^{-5.5}$ in number. So the left side of \eqref{eq:assume} is at least $\sum_{q^{\eps_1^{5.5}}\le p\le q}1/p-C_{PS}-o(1)=5.5\log(1/\eps_1)-C_{PS}-o(1)>\mu_0$, a contradiction.
+
+\emph{Reduction of $t$ (cases $d\le Z$).} Let $w=(\log q)^2$. Dropping terms of \eqref{eq:assume}, the triangle inequality on the primes $w<p\le q$, $p\nmid q$, with $f_1=f_2=\lambda\chi_d$ and $g_1=g_2=n^{it}$, and $\chi_d(p)^2=1$, gives $\sum_{w<p\le q,\,p\nmid q}(1-\cos(2t\log p))/p\le4\mu_0$. The primes $p\mid q$, $p>w$, contribute at most $2\omega(q)/w\le1$. By the prime number theorem, whose error terms contribute $o(1)$ uniformly for $|\tau|\le2T$, there is an absolute constant $C$ such that for every $T\ge1$, every $|\tau|\le2T$ and every $q$ large in terms of $T$,
+\begin{equation}\label{eq:cos}
+\sum_{w<p\le q}\frac{1-\cos(\tau\log p)}p\ge\min\big(\log(|\tau|\log q),\ \log(\log q/\log w)\big)-C.
+\end{equation}
+We apply this with $T=T_0$. Since $\log(\log q/\log w)\to\infty$, we get $|t|\log q\le K_1$. Then $\D_q(n^{it},1;q)^2\le\sum_{p\le q}(t\log p)^2/(2p)\le(K_1/2)^2+o(1)$, and the triangle inequality gives
+\[
+\Delta_d:=\sum_{p\le q,\,p\nmid q}\frac{1+\chi_d(p)}p\le K_R.
+\]
+Only primes above $(\log q)^2$ were used, so no condition on the small prime factors of $q$ is needed.
+
+\emph{Case (a): $d=1$.} $\Delta_1\ge\sum_{w<p\le q,\,p\nmid q}2/p\ge2\log(\log q/\log w)-1>K_R$, a contradiction.
+
+\emph{Case (b): $1<d\le Z$.} Since $\chi$ is not induced by $\chi^*=\chi^*_Z$, the primitive character $\chi_d$ is non-principal, of conductor $\le Z$, and $\chi_d\ne\chi^*_Z$. Let $Z^{A_2}\le u\le q$ and $u<v\le2u$, and put $S_u(v)=\sum_{u<p\le v}\chi_d(p)\log p$. Since $u\ge Z^{1/b}$ and $\log u\le\log x=\eps_1^{-20}\log Z\le(\log Z)^2$, Lemma~\ref{lem:gal} with $h=v-u$ applies when $v-u\ge u/Z$; otherwise $|S_u(v)|\le(v-u+1)\log v\le4u\log u/Z$. So $|S_u(v)|\le B(u):=C_Gue^{-aw}+4u\log u/Z$ with $w=\log u/\log Z\ge A_2$, and partial summation gives
+\[
+\Big|\sum_{u<p\le v}\frac{\chi_d(p)}p\Big|\le\frac{3B(u)}{u\log u}=\frac{3C_Ge^{-aw}}{w\log Z}+\frac{12}Z.
+\]
+Cover $(Z^{A_2},q]$ by the intervals $(u_k,\min(2u_k,q)]$, $u_k=2^kZ^{A_2}$, at most $2\log q$ of them. Since $e^{-aw}/w$ decreases and $\int_{A_2}^\infty e^{-aw}w^{-1}\,dw\le e^{-aA_2}/(aA_2)$, summing gives
+\[
+\Big|\sum_{Z^{A_2}<p\le q}\frac{\chi_d(p)}p\Big|\le\frac{3C_G}{\log2}\cdot\frac{e^{-aA_2}}{aA_2}+O\Big(\frac1{\log Z}+\frac{\log q}Z\Big)\le0.1.
+\]
+Hence $\Delta_d\ge\sum_{Z^{A_2}<p\le q,\,p\nmid q}(1+\chi_d(p))/p\ge\log\frac{\log q}{A_2\log Z}-0.2\ge20\log(1/\eps_1)-\log(3A_2)-0.2>K_R$, using $\log q\ge\frac13\log x$ and $\omega(q)Z^{-A_2}=o(1)$. A contradiction.
+
+Every conductor $d\mid q$ falls under (a), (b) or (c), since $q^{\eps_1^{20}}\le Z$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:graded}}\label{sec:proofs}
+
+\begin{proposition}[Dichotomy at light odd moduli]\label{prop:dich}
+Let $s\ge s_0$ be a power of two and $f\colon\N\to\{\pm1\}$ completely multiplicative. Let $M$ be odd with (K) and (C) at $s$, $M\in\cQ_{sM,\eps^6,\eps^{-80}}$, $200\cdot2^{\pi(y_0)+\omega(M)}\le\varphi(M)$ and $2^{A_0+\omega(M)}\le\varphi(M)$. Then either some real character $\psi$ modulo $M$ has $|\ghat_f(\psi)|>0.71$, or $e^*_2(f)\ge c(s)$ and $|B^*_M(\epsilon)|\ge\frac{c(s)}2\varphi(M)$ for both $\epsilon$.
+\end{proposition}
+\begin{proof}
+The hypotheses of Lemma~\ref{lem:K} at $x=sM$, $Q=q=M$ hold: $s\ge s_0\ge128$, $\log s\ge\eps^{-220}$, and $sM$ is large by the size conditions. By \eqref{eq:Vbound}, $V(\chi_1)\le C_0'(\eps+\eta_0)\varphi(M)s^2\le0.025\varphi(M)s^2$; for prime $M$ this also follows from Lemma~\ref{lem:KMT92}, as noted after \eqref{eq:Vbound}. If every real $\psi$ has $|\ghat_f(\psi)|\le0.71$, Lemma~\ref{lem:classsum}(iv) gives $|E^*(s)|>0.0688\varphi(M)s$. Lemma~\ref{lem:boost} with $y=y_0$, (C) and the size condition give $\sum_{q\le y_0,\,q\nmid M}|E^*_q|\ge(0.0688-0.03-0.005)\varphi(M)s$, so $e^*_q\ge0.0338s/\pi(y_0)\ge c_1$ for some prime $q\le y_0$. If $q=2$ we are done. Otherwise Lemma~\ref{lem:chains} with $A=A_0$ gives, since $k\le\log_2y_0+1$ and $2^{-k}\ge1/(2y_0)$, $(1-2^{-k})^{\lfloor A_0/k\rfloor}\le c_1/8$, and so $c_1\le2A_0e^*_2+c_1/4$. Hence $e^*_2\ge c_1/(4A_0)=c(s)$, and Lemma~\ref{lem:refl} gives the bound for $B^*_M$.
+\end{proof}
+
+\begin{proposition}\label{prop:core}
+Let $s\in[s_0,S_x]$ be a power of two, $x\ge x_0(A')$, and $N=2^am\in(x/2,x]$ divisible by no element of $\cE_x(s)$, with $m$ satisfying (K) at $s$. Then
+\[
+\min_\epsilon2|B_N(\epsilon)|\ge\min\big(\kappa_0c(s)/s,\ 0.068\,s^{-1000}\big)N.
+\]
+\end{proposition}
+\begin{proof}
+All moduli below divide $N$ and the levels at which Lemmas~\ref{lem:K} and~\ref{lem:R} are applied lie in $[x^{1/3},sx]$; by Lemma~\ref{lem:Ecount}(iii) every such modulus lies in the relevant sets $\cQ$ and carries no character induced by $\chi^*$. By Lemma~\ref{lem:light}(i), every divisor of $N$ satisfies (K) at $s$, and (C) if $m$ does. Let $J=\log_2s$ and fix $\epsilon$.
+
+\emph{Case 1: $m$ satisfies (C) at $s$, and $a<J$.} By Lemma~\ref{lem:divisor}, $|B_N(\epsilon)|\ge\sum_{K\mid m,\,K\ge\sqrt m}|B^*_K(\epsilon)|$. Each such $K$ is odd, $K\ge\sqrt m\ge(x/(2s))^{1/2}\ge x^{1/3}$, and the size conditions of Proposition~\ref{prop:dich} hold since $A_0(s),\pi(y_0)\le s^{501}=o(\log x)$ and $2^{\omega(K)}=x^{o(1)}$. Lemma~\ref{lem:R} excludes the first alternative of Proposition~\ref{prop:dich} for $f=\lambda$. So $|B_N(\epsilon)|\ge\frac{c(s)}2\sum_{K\mid m,K\ge\sqrt m}\varphi(K)\ge\frac{c(s)}2\kappa_0m\ge\frac{c(s)\kappa_0}{2s}N$.
+
+\emph{Case 1': $m$ satisfies (C) at $s$, and $a\ge J$.} By the second form of Lemma~\ref{lem:divisor}, $|B_N(\epsilon)|\ge\sum_{d\mid m,\,m/d\ge\sqrt m}D^*_d$ with $D^*_d=|B_{N/d}(\epsilon)\cap\{(n,m/d)=1\}|$. Fix such $d$ and put $N'=N/d$, $m'=m/d$, $Q'=N'/s=2^{a-J}m'$; then $Q'\ge\sqrt N/s\ge x^{1/3}$. Lemma~\ref{lem:tower} gives $|E^*(Q')|\le(3D^*_d/2+1)s$. The units modulo $Q'$ in $[1,N']$ are the classes $\{b+kQ':0\le k<s\}$, so \eqref{eq:Vbound} at $x=N'$, $q=Q=Q'$ gives $V(\chi_1)\le0.025\varphi(Q')s^2$, and Lemma~\ref{lem:R} applies to every real character modulo $Q'$. By Lemma~\ref{lem:classsum}(iv), $|E^*(Q')|>0.0688\varphi(Q')s$, so $D^*_d\ge0.045\varphi(Q')\ge0.0225\cdot2^{a-J}\varphi(m')$. Summing, $|B_N(\epsilon)|\ge0.0225\cdot2^{a-J}\kappa_0m=0.0225\kappa_0N/s$.
+
+\emph{Case 2: (C) fails at $s$.} By Lemma~\ref{lem:light}(iii), $m$ has at least $s^{13}$ prime factors in $(s,s^{500}]$. The intervals $[s(1+1/s)^i,s(1+1/s)^{i+1})$, $i\ge0$, covering $(s,s^{500}]$ number at most $499(s+1)\log s+1<s^{13}$, so two prime factors $p<p'$ of $m$ lie in one of them. Then $p'-p<p/s$ and $\lfloor p'/(p'-p)\rfloor\ge s$. Apply Proposition~\ref{prop:H} with $d=p$, $d'=p'$, $t=(N/pp')(p'-p)$, ratio $s$, and $\cG=\{(p'-p)g':\ g'\mid N/(pp'),\ N/(pp'g')\ge x^{1/3}\}$. For $g\in\cG$, $K=t/g=N/(pp'g')$ divides $N$ and lies in $[x^{1/3},x]$. Condition (V) holds by \eqref{eq:Vbound} at $x'=sK$, since $\Lambda_s(K)\le\eta_0$; condition (M) holds by Lemma~\ref{lem:R}. Since $\sum_{K\mid N/(pp')}\varphi(K)=N/(pp')$ and $pp'\le s^{1000}$, we obtain $2|B_N(\epsilon)|\ge0.0688(N/(pp')-\tau(N)x^{1/3})\ge0.068s^{-1000}N$.
+
+Since $c(s)\le0.045$, the three cases give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $s=s_0$ in Proposition~\ref{prop:core}, $c=\min(\kappa_0c(s_0)/s_0,0.068s_0^{-1000})/2$, and use Lemma~\ref{lem:Rformula}. Part (i) and the count of multiples are Lemma~\ref{lem:Ecount}. For the odd parts: $N=2^am\le x$ with (K) failing has $m\le x/2^a$, and Lemma~\ref{lem:light}(iv) summed over $a$ gives at most $4x\exp(-s_0^{\eta_0/6})$ such $N$; Lemma~\ref{lem:light}(iii) gives $\omega(N)\ge s_0^{\eta_0/6}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graded}]
+Since $\cE_x(s)\subseteq\cE'_x$ for $s\le S_x$, Proposition~\ref{prop:core} applies at $s$. For $s\ge s_0$ large, $\kappa_0c(s)/s\ge\kappa_0s^{-1002}\ge2s^{-1003}$ and $0.068s^{-1000}\ge2s^{-1003}$. Lemma~\ref{lem:Ecount} gives the properties (i) for $\cE'_x$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:graded}]
+(a) Let $s$ be the least power of two $\ge\max(s_0,\omega(N)^{1/\eps})$. Then $s\le S_x$, and $m$ satisfies (K) at $s$ by Lemma~\ref{lem:light}(ii). Theorem~\ref{thm:graded} gives the saving
+\[
+s^{-1003}\ge\big(2\max(s_0,\omega(N)^{1/\eps})\big)^{-1003}.
+\]
+(b) Let $x=2^k\ge x_0(A')$ and $N\in(x/2,x]\setminus\mathcal X_x$. Then $N$ is not a multiple of an element of $\cE'_x$ and (K) holds at some power of two $s\in[s_0,S_x]$, so Theorem~\ref{thm:graded} gives $|R(N)|\le(1-S_x^{-1003})N\le(1-(\log N)^{-2})N$ for large $x$, since $1003/502<2$ and $\log N\ge\log x-1$. The multiples of elements of $\cE'_x$ in $(x/2,x]$ number $O(x(\log x)^{-A'})$ by Lemma~\ref{lem:Ecount}(iv). The other elements of $\mathcal X_x$ have (K) failing at the largest power of two $s\le S_x$, which is $\ge S_x/2$, and Lemma~\ref{lem:light}(iv), summed over the power of two dividing $N$, bounds their number by $4x\exp(-(S_x/2)^{\eta_0/6})\le x\exp(-(\log x)^{\eta_0/3100})$. Every $N\ge x_0(A')$ lies in exactly one block $(2^{k-1},2^k]$, so $\#(\mathcal X\cap[1,y])\le x_0(A')+\sum_{2^k\le2y}|\mathcal X_{2^k}|=o(y)$.
+\end{proof}
+
+\begin{corollary}\label{cor:primes}
+For $x\ge x_0(A')$ and every prime $p\in(x/2,x]$ with $p\notin\cE_x$, $|R(N)|\le N-1-c(s_0)(p-1)$ for every $N$ divisible by $p$. In particular this holds for all but at most $(\log x)^A+1$ primes in $(x/2,x]$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:dich} at $M=p$ (which satisfies (K) and (C) by Lemma~\ref{lem:light}(ii)), with Lemma~\ref{lem:R} and Lemma~\ref{lem:Ecount}(iii) at the levels $s_0p$ and $p$. Then $|B^*_p(\epsilon)|\ge\frac{c(s_0)}2(p-1)$, and Lemma~\ref{lem:divisor} gives $|B_N(\epsilon)|\ge|B^*_p(\epsilon)|$ for $p\mid N$; conclude with Lemma~\ref{lem:Rformula}. Only the prime modulus $p$ occurs, so the variance input is Lemma~\ref{lem:KMT92}. The real characters modulo $p$ have conductor $1$ or $p>Z$, so in Lemma~\ref{lem:R} only the cases (a) and (c) occur, and Lemma~\ref{lem:gal} is not used.
+\end{proof}
+
+\begin{remark}\label{rem:alt}
+Theorems~\ref{thm:main} and~\ref{thm:graded} and Corollary~\ref{cor:graded} can also be proved from Lemma~\ref{lem:KMT92} as stated, without Lemma~\ref{lem:K}, with the condition $\Lambda_s(m)\le\eta_0$ replaced by $\Delta(m,s^{\eps''})\le1/6$ for a suitable absolute $\eps''\in(0,1)$, with $\eps''$ in place of $\eps$ in the definition of $\cB_x(S)$, and with other absolute constants (the counting statements of Theorem~\ref{thm:main} and the exponent in Corollary~\ref{cor:graded}(a) change accordingly). If $K\mid2^im$ and $s^{\eps''}>2$, then $\omega_{[z,2z]}(K)\le\omega_{[z,2z]}(m)$ for $z\ge s^{\eps''}$, so $\Delta(K,s^{\eps''})\le\Delta(m,s^{\eps''})\le1/6$, and Lemma~\ref{lem:KMT92} with $x=sK$ and $q=Q=K$ gives $V(\chi_1)\le C_1\eps''^{1/2}\varphi(K)s^2$, which is at most $0.025\,\varphi(K)s^2$ when $C_1\eps''^{1/2}\le0.025$. This replaces \eqref{eq:Vbound} in Propositions~\ref{prop:dich} and~\ref{prop:core}. The condition $\Delta(m,s^{\eps''})>1/6$ says that some interval $[z,2z]$ with $z\ge s^{\eps''}$ contains more than $z/(6\log z)$ prime factors of $m$.
+
+Since $\eps''$ is only required to be small, we may take $\eps''\le\eps$, and $s_0$ so large that item (d) of \S\ref{sec:constants}.1 holds also with $\eps''$ in place of $\eps$ (every requirement on $s_0$ is a lower bound). Then the condition (K) is the weaker one. Indeed, let $\Delta(m,s^{\eps''})\le1/6$. Each interval $[u,2u]$ with $u\ge s^{\eps''}$ contains at most $u/(6\log u)$ prime factors of $m$, whose reciprocals add up to at most $1/(6\log u)$. Covering $I_j(s)\subset[s^{\eps''},\infty)$ by the intervals $[2^kP_j,2^{k+1}P_j]$ with $2^kP_j\le Q_j$, and using $\log Q_j/\log P_j=j^2/\eps$, we get
+\[
+\sum_{\substack{p\mid m\\ p\in I_j(s)}}\frac1p\le\frac1{\log P_j}+\frac1{6\log2}\log\frac{j^2}\eps,
+\]
+so, as $1/(6\log2)<0.241$, $\sigma_j(m;s)\le(1+o(1))(\eps/j^2)^{0.759}$ and $\Lambda_s(m)\le(1+o(1))\zeta(1.518)\eps^{0.759}\le2.6(1+o(1))\eps^{0.759}$, with $o(1)$ uniform in $m$ as $s\to\infty$. Since $\eps\le(\eta_0/3)^{4/3}$ (Section~\ref{sec:constants}), $\eps^{0.759}\le\eta_0/3$, and hence $\Lambda_s(m)<\eta_0$ for $s\ge s_0$. Conversely, an odd $m$ divisible by every prime in an interval $[z,2z]$ with $z\ge s^{\eps''}$ large, and by no other prime $\ge s^\eps$, has $\Delta(m,s^{\eps''})>1/6$, while $\sum_{p\mid m,\,p\ge s^\eps}1/p\le2/\log z$, so that $\Lambda_s(m)\le2\Lambda_s(1)\le\eta_0$. So (K) is strictly weaker than $\Delta(m,s^{\eps''})\le1/6$. Since $\eps''\le\eps$, the set $\cB_x(S)$ formed with $\eps''$ contains the one formed with $\eps$. Hence the route through Lemma~\ref{lem:K} excludes strictly fewer $N$: every $N$ excluded in Theorem~\ref{thm:main} is also excluded by the $\Delta$-condition, while for $m$ as above with $s=s_0$ and $x$ large all $N=2mp$ with $p$ a prime in $(x/(4m),x/(2m)]$ are excluded by the $\Delta$-condition, $\Lambda_{s_0}(mp)\le2\Lambda_{s_0}(1)\le\eta_0$ as well, and all but at most $(\log x)^A+1$ of them satisfy the hypotheses of Theorem~\ref{thm:main}, because an element of $\cE_x$ dividing $2mp$ exceeds $2m$, so it is divisible by $p$, and it has at most one prime factor in $(x/(4m),x/(2m)]$. Without $\eps''\le\eps$ the $\Delta$-condition does not see the primes in $[s^\eps,s^{\eps''})$, and the comparison depends on the constants. We use $\Lambda_s$ for this reason, because it records the sieve factors that enter the proof of Lemma~\ref{lem:K}, and because Problem~\ref{prob:RV} is stated in its terms.
+\end{remark}
+
+\section{Smooth \texorpdfstring{$N$}{N}: proof of Theorem~\ref{thm:smooth}}\label{sec:smooth}
+
+Fix $P\ge2$ and let $\eps_2>0$ satisfy $C_0\eps_2\le0.025$, with $C_0$ from Lemma~\ref{lem:KMT13}. Choose $S_0=S_0(P)$ so large that $(\log S_0)^{-1/220}\le\eps_2$ and $\pi(z)\ge100\pi(P)$ for every $z\ge S_0^{\eps_2^2}$, and let $S^*=\max_{S_0\le s\le PS_0}M_s(M_s+1)/2$, with $M_s=s!$ as in Theorem~\ref{thm:digit}.
+
+Let $N$ be $P$-smooth and large. Multiplying the prime factors of $N$ one at a time, we find a divisor $s$ of $N$ with $S_0\le s<PS_0$. Put $Q=N/s$; then $Q$ is $P$-smooth and $Q\to\infty$ with $N$.
+
+\emph{Near-periodicity.} Theorem~\ref{thm:digit} with $L=s$, $X=Q$, $Y=N$, $f=\lambda$ gives, for each $\epsilon$, $\#\{(d,u):\lambda(u+dQ)\ne\lambda(u)\}\le S^*|B_N(\epsilon)|+M_s^2/2$. The units modulo $Q$ in $[1,N)$ are the $b+dQ$ with $b<Q$ a unit and $0\le d<s$, so $|E^*_Q(s)|\le S^*|B_N(\epsilon)|+M_s^2/2$.
+
+\emph{Variance.} Apply Lemma~\ref{lem:KMT13} with $x=N$, $q=Q$ in the role of both $Q$ and $q$, and $\eps=\eps_2$. Then $\log(x/Q)=\log s\ge\log S_0\ge\eps_2^{-220}$ and $x\ge x_0(\eps_2)$ for $N$ large; $q$ is $q^{\eps'}$-smooth for $N$ large, since $P^+(q)\le P$; and $q$ is $(x/Q)^{\eps_2^2}$-typical, since $\#\{p\le z:p\mid q\}\le\pi(P)\le\pi(z)/100$ for $z\ge s^{\eps_2^2}$. As $N$ is not a unit modulo $Q$, the left side of Lemma~\ref{lem:KMT13} is $V(\chi_1)$ at modulus $Q$ and ratio $s$, so $V(\chi_1)\le0.025\varphi(Q)s^2$.
+
+\emph{Main term.} Let $W_P=8\prod_{p\le P}p$. A real character $\chi$ modulo $Q$ is induced by a primitive real $\chi_d$ with $d\mid W_P$. Then $\chi(n)=\chi_d(n)\mathbf 1_{(n,\rad Q)=1}$, and this is a real character $\psi$ modulo $\operatorname{lcm}(d,\rad Q)$, a divisor of $W_P$. So $\psi$ runs over a finite set of real characters depending only on $P$. Since $\chi(Q)=0$ and $\varphi(Q)/Q\ge\prod_{p\le P}(1-1/p)$,
+\[
+|\ghat_\lambda(\chi)|=\frac1{\varphi(Q)}\Big|\sum_{n\le Q}\lambda(n)\psi(n)\Big|\le\prod_{p\le P}\Big(1-\frac1p\Big)^{-1}\max_\psi\frac1Q\Big|\sum_{n\le Q}\lambda(n)\psi(n)\Big|,
+\]
+which tends to $0$ as $Q\to\infty$ by Lemma~\ref{lem:wirsing}. Hence $|\ghat_\lambda(\chi)|\le0.71$ for every real $\chi$ modulo $Q$ once $N$ is large in terms of $P$.
+
+\emph{Conclusion.} Lemma~\ref{lem:classsum}(iv) gives
+\[
+|E^*_Q(s)|>0.0688\varphi(Q)s=0.0688\frac{\varphi(Q)}QN\ge0.0688\prod_{p\le P}\Big(1-\frac1p\Big)N.
+\]
+Hence $|B_N(\epsilon)|\ge\big(0.0688\prod_{p\le P}(1-1/p)N-M_s^2/2\big)/S^*$ for both $\epsilon$, and Lemma~\ref{lem:Rformula} gives the theorem with $c_P=0.13\prod_{p\le P}(1-1/p)/S^*$. \qed
+
+\begin{remark}
+The same argument applies to every completely multiplicative $f\colon\N\to\{\pm1\}$ and gives: if $|R_f(N)|>(1-c_P)N$ for a large $P$-smooth $N$, then $|\ghat_f(\chi)|>0.71$ for some real character $\chi$ modulo $Q=N/s$, of conductor dividing $8\prod_{p\le P}p$. The functions $F_D$ of the introduction attain this alternative. No Siegel-type input is needed, because the characters involved have moduli dividing $8\prod_{p\le P}p$, a finite set fixed with $P$. The constant $c_P$ depends on $P$ and on the constant $C_0$ of Lemma~\ref{lem:KMT13}, which is not given numerically in \cite{KMT}; $N_0(P)$ depends in addition on the rate of convergence in Lemma~\ref{lem:wirsing} for the finitely many characters $\psi$.
+\end{remark}
+
+\section{Under the Generalized Riemann Hypothesis}\label{sec:grh}
+
+Under GRH every zero of a Dirichlet $L$-function in $\operatorname{Re}s>0$ has real part $1/2$. Hence $\cQ_{x,\eps,M}$ contains every $q\le x$ once $M\log\log x/\log x<1/2$, $\cB^+(X;\eps,M)=\emptyset$ for large $X$, and the character $\chi^*_Z$ of Lemma~\ref{lem:LP} does not exist for large $Z$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:grh}]
+Let $p\ge N_0$ be prime and $p\mid N$. We apply Proposition~\ref{prop:dich} with $f=\lambda$, $s=s_0$ and $M=p$. The prime $p$ satisfies (K) and (C) at $s_0$ by Lemma~\ref{lem:light}(ii), it lies in $\cQ_{s_0p,\eps^6,\eps^{-80}}$ by GRH, and the size conditions hold for $N_0$ large. The variance bound used in the proof of Proposition~\ref{prop:dich} is, at the prime modulus $p$, the case of Lemma~\ref{lem:KMT92} noted after \eqref{eq:Vbound}, which holds for every $q$ under GRH. The real characters modulo $p$ are the principal character $\psi_0$ and the Legendre symbol. By Lemma~\ref{lem:wirsing} with the trivial character, $(p-1)|\ghat_\lambda(\psi_0)|=|\sum_{n<p}\lambda(n)|=o(p)$. The Legendre symbol is primitive modulo $p$, and Lemma~\ref{lem:grhsum} with $\delta=1/8$ gives $(p-1)|\ghat_\lambda((\frac\cdot p))|=|\sum_{n<p}\lambda(n)(\frac np)|\ll p^{3/4}$. So $|\ghat_\lambda(\psi)|\le0.71$ for both, once $N_0$ is large, and Proposition~\ref{prop:dich} gives $|B^*_p(\epsilon)|\ge\frac{c(s_0)}2(p-1)$ for both $\epsilon$. Lemma~\ref{lem:divisor} gives $|B_N(\epsilon)|\ge|B^*_p(\epsilon)|$, and Lemma~\ref{lem:Rformula} gives the theorem with $c=c(s_0)$.
+\end{proof}
+
+Besides Proposition~\ref{prop:dich}, whose analytic input at the prime modulus $p$ is Lemma~\ref{lem:KMT92}, the proof uses only Lemma~\ref{lem:wirsing} for the trivial character and Lemma~\ref{lem:grhsum}.
+
+\begin{corollary}\label{cor:grhmain}
+Assume GRH. There is $N_0$ such that $|R(N)|\le(1-c)N$ for every $N\ge N_0$ whose odd part $m$ satisfies $\Lambda_{s_0}(m)\le\eta_0$, with $c$ as in Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+By the remarks above, $\cE_x=\emptyset$ for large $x$, and Theorem~\ref{thm:main} applies; Siegel's theorem is not needed, since $d^*_x$ does not exist.
+\end{proof}
+
+Under GRH, Lemma~\ref{lem:grhsum} applied to the primitive character inducing $\chi$ gives the bound $\sum_{n<q}\lambda(n)\chi(n)\ll_\delta q^{1/2+\delta}$ for every character $\chi$ modulo $q$ induced by a non-principal character; the Euler factors at the primes dividing $q$ cost $q^{o(1)}$.
+
+Proposition~\ref{prop:dich} holds for every completely multiplicative $f$, and under GRH its hypothesis $M\in\cQ_{sM,\eps^6,\eps^{-80}}$ holds for every large $M$. For a prime $M=p$ the real characters are the principal character and the Legendre symbol. So, under GRH, for every prime $p\ge N_0$ and every completely multiplicative $f\colon\N\to\{\pm1\}$ with $|R_f(N)|>N-1-c(s_0)(p-1)$ at some $N$ divisible by $p$, one of these two characters $\psi$ has $|\ghat_f(\psi)|>0.71$. The functions $F_{\pm p}$ show that the Legendre alternative occurs.
+
+\section{Limits of the method and an open problem}\label{sec:limits}
+
+\begin{proposition}\label{prop:fake}
+Let $D$ be a fundamental discriminant, $d=|D|>1$, and $F_D$ as in the introduction. For every $N$ with $d\mid N$:
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $B^*_K(\chi_D(-1))=\emptyset$ for $f=F_D$ and every $K\mid N$ with $d\mid K$;
+\item $|R_{F_D}(N)|\ge(2\varphi(d)/d-1)N+1$;
+\item $|R(N)-R_{F_D}(N)|\le4\#\{n<N:\lambda(n)\ne F_D(n)\}\le 4N\sum_{\ell<N,\,\chi_D(\ell)=1}1/\ell$.
+\end{enumerate}
+Consequently, if $|R(N)|\le(1-\eta)N$, then $\sum_{\ell<N,\ \chi_D(\ell)=1}1/\ell\ge\eta/4-(1-\varphi(d)/d)/2-1/(4N)$.
+\end{proposition}
+\begin{proof}
+(i) For $n<K$ coprime to $K$, $F_D(n)F_D(K-n)=\chi_D(n)\chi_D(-n)=\chi_D(-1)$, because $d\mid K$. (ii) The same computation applies to the $N\varphi(d)/d$ integers $n<N$ coprime to $d$; each other term is at least $-1$. (iii) Changing $f(n)$ changes the two terms with index $n$ and $N-n$ by at most $2$ each. If $\lambda(n)\ne F_D(n)$, some prime $\ell\mid n$ has $\lambda(\ell)\ne F_D(\ell)$, that is $\chi_D(\ell)=1$; there are at most $N/\ell$ such $n$ for each $\ell$. Combine (ii) and (iii).
+\end{proof}
+
+For $N=2p$ with $p$ prime and $D=\pm p$ the fundamental discriminant of $\mathbb Q(\sqrt{\pm p})$, Proposition~\ref{prop:fake} shows that $|R(2p)|\le(1-\eta)2p$ implies
+\[
+\sum_{\substack{\ell<2p\\(\ell/p)=1}}\frac1\ell\ge\frac\eta4-\frac1{2p}-\frac1{8p}.
+\]
+So a uniform positive proportional saving at all $N=2p$, that is $|R(2p)|\le(1-\eta)2p$ for a fixed $\eta>0$ and all large primes $p$, would give a positive lower bound, uniform in $p$, for this reciprocal sum. Assuming GRH the sum is $\tfrac12\log\log p+O(\log\log\log p)$. Unconditionally no positive lower bound uniform in $p$ is known: a real zero of $L(s,(\cdot/p))$ very close to $1$ would make the primes up to a large power of $p$ predominantly non-residues. Part~(i) shows that at the divisors $K$ of $N$ with $d\mid K$ the lower bounds for $|B^*_K(\epsilon)|$ used in our argument fail for $f=F_D$; there the argument has to distinguish $\lambda$ from $F_D$, which is the role of Lemma~\ref{lem:R} and of the exclusion of the multiples of $d^*_x$.
+
+The odd parts excluded in Theorem~\ref{thm:main} are those for which \eqref{eq:Vbound} does not give the bound $0.025\,\varphi(K)s^2$. In Proposition~\ref{prop:core} the hypothesis (K) is used only through the variance bound (V) at divisors $K$ of $N$; covering by small primes (condition (C)) is not needed there, because two close prime factors of a heavy odd part supply the ratio through Proposition~\ref{prop:H}. The following statement would therefore remove the first exceptional set of Theorem~\ref{thm:main}.
+
+\begin{problem}\label{prob:RV}
+Let $s$ be a large fixed power of two. Prove that for all large $x$ and every $K\in[x^{1/3},x]$ divisible by no element of $\cE_x$,
+\[
+\min_\chi\ \sum_{\substack{b<K\\(b,K)=1}}\Big|\sum_{0\le k<s}\lambda(b+kK)-\frac{\chi(b)}{\varphi(K)}\sum_{\substack{n<sK\\(n,K)=1}}\lambda(n)\overline\chi(n)\Big|^2\le0.025\,\varphi(K)s^2,
+\]
+the minimum being over the characters $\chi$ modulo $K$.
+\end{problem}
+
+The proof of Proposition~\ref{prop:core}, with this bound in place of \eqref{eq:Vbound}, shows that a positive answer for $s=s_0$ gives $|R(N)|\le(1-c)N$ for every $N\in(x/2,x]$ divisible by no element of $\cE_x$, with an absolute $c>0$. Under GRH, $\cE_x$ is empty for large $x$, so a positive answer would give $|R(N)|\le(1-c)N$ for every large $N$. Under GRH, Section~\ref{sec:grhall} proves a bound of a different form (Proposition~\ref{prop:Vprime}; neither bound implies the other), only at ratios $s\ge(\log x)^2(\log\log x)^3$; it gives the smaller saving of Theorem~\ref{thm:grhall}. The target $0.025$ is far above the value $\approx\varphi(K)s$ expected for $\lambda$. The functions $F_D$ satisfy it trivially when $D\mid K$, so the problem concerns only the moduli $K$ with $\Lambda_s(K)>\eta_0$. Such $K$ are divisible by primes of some range $I_j(s)$ with reciprocal sum at least $\log(0.4\eta_0/\eps)$ (Lemma~\ref{lem:light}(iii)), and then few units modulo $K$ have a prime factor in that range, which is what the first step of the method of \cite{MR,KMT} uses in that range.
+
+\section{Almost all multiples of a fixed modulus}\label{sec:family}
+
+In this section $Q\ge2$ and $M\ge1$ are integers, $x=MQ$, $\lambda(0)=0$ and $R(1)=0$. For $\theta\in\mathbb R$ and a residue class $a$ modulo $Q$ put
+\[
+c_a(\theta)=\sum_{\substack{1\le n<x\\ n\equiv a\,(Q)}}\lambda(n)e\Big(\frac{n\theta}Q\Big),\qquad V_{Q,M}(\theta)=\sum_{a\bmod Q}|c_a(\theta)|^2 .
+\]
+Each class contains at most $M$ integers of $[1,x)$, so $V_{Q,M}(\theta)\le QM^2=x^2/Q$. Since $e(n/Q)$ is constant on each class, $V_{Q,M}$ has period $1$ in $\theta$. For a modulus $d$ and $z\ge1$ we write
+\[
+V^*_d(z)=\sideset{}{^*}\sum_{a\bmod d}\Big|\sum_{\substack{n\le z\\ n\equiv a\,(d)}}\lambda(n)\Big|^2,
+\]
+the sum running over the reduced residues modulo $d$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:TS}
+Let $S$ be a finite set of primes and $\eps\in(0,1)$. There are $M_0$ and $Q_0$ such that $\sup_\theta V_{Q,M}(\theta)\le\eps x^2/Q$ for every $Q\ge Q_0$ whose prime factors lie in $S$ and every $M\ge M_0$.
+\end{theorem}
+
+This applies, for instance, to $Q=r^k$ with $r$ a fixed prime and $k$ large, and to $Q=2^a3^b$ with $2^a3^b$ large. Siegel's theorem is not used: the real characters that occur in the proof have conductors in a finite set fixed by $\eps$ and $S$. The constants $M_0,Q_0$ depend on the constants of \cite{KMT} used in the proof, which are not given numerically there.
+
+For general moduli the bound holds outside an exceptional set of the same kind as in Theorem~\ref{thm:main}. Recall $\Delta(q,y)$ from Section~\ref{sec:analytic}. Since $\Delta(Q,Y)\le\omega(Q)\log Y/Y$ for $Y\ge e$, the condition $\Delta(Q,Y)\le1/4$ holds whenever $\omega(Q)\le Y/(4\log Y)$, in particular for every prime $Q$ when $Y\ge10$.
+
+\begin{theorem}\label{thm:TU}
+Let $\eps\in(0,1)$ and $B\ge1$. There are $W\ge1$, $\theta_1\in(0,1)$, $A_1\ge1$ and $X_2$, depending only on $\eps$ and $B$, and for each $X\ge X_2$ a set $\cE_\eps(X)$ of positive integers, defined in \eqref{eq:EX} below in terms of the zeros of Dirichlet $L$-functions alone, with the following properties.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $|\cE_\eps(X)|\le(\log X)^{A_1}+1$, and every element of $\cE_\eps(X)$ except possibly one is at least $X^{\theta_1}$. For every $A'>0$ there is $X_0(A')\ge X_2$, not effectively computable, such that for $X\ge X_0(A')$ the possible exception exceeds both $(\log X)^{A'}$ and $W$.
+\item For every $Y\ge W+10$ there are $M_0$ and $X_1\ge X_2$ with the following property. Let $X\ge X_1$ and let $Q\in(X/2,X]$ satisfy $\sum_{p\mid Q}1/p\le B$ and $\Delta(Q,Y)\le1/4$, and suppose that no element of $\cE_\eps(X)$ divides $qQ$ for any integer $1\le q\le W$. Then $\sup_\theta V_{Q,M}(\theta)\le\eps x^2/Q$ for every integer $M\in[M_0,Q]$.
+\item For $X\ge X_0(A')$ the divisibility condition in \textup{(ii)} fails for $\ll_{\eps,B}X^{1-\theta_1}(\log X)^{A_1}+X(\log X)^{-A'}$ integers $Q\le X$, and for at most $2(\log X)^{A_1}$ primes $Q\in(X/2,X]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:TGRH}
+Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. Let $\eps\in(0,1)$, $B\ge1$, and let $W$ be as in Theorem~\ref{thm:TU}. For every $Y\ge W+10$ there are $M_0$ and $Q_0$ such that $\sup_\theta V_{Q,M}(\theta)\le\eps x^2/Q$ for every $M\ge M_0$ and every $Q\ge Q_0$ with $\sum_{p\mid Q}1/p\le B$ and $\Delta(Q,Y)\le1/4$. In particular this holds for every prime $Q\ge Q_0$.
+\end{theorem}
+
+The three theorems are deduced in Section~\ref{sec:Tproofs} from a reduction valid for every modulus (Theorem~\ref{thm:Tstar}). Its inputs at $Q$ are a supply of small primes not dividing $Q$ and a bound for $V^*_d(z)$ at the large divisors $d$ of $qQ$ for small $q$.
+
+\subsection{From the twisted variance to the family \texorpdfstring{$mQ$}{mQ}}
+For $h\in\Z$ put
+\[
+\Gamma(h)=\sum_{\substack{n\ge1\\ n+|h|Q<x}}\lambda(n)\lambda(n+|h|Q).
+\]
+
+\begin{lemma}\label{lem:P}
+For every $\theta$,
+\[
+V_{Q,M}(\theta)=\sum_{|h|<M}\Gamma(h)e(h\theta)=\frac1Q\sum_{r\bmod Q}\Big|\sum_{1\le n<x}\lambda(n)e\Big(n\frac{\theta+r}Q\Big)\Big|^2,
+\]
+and
+\[
+\sum_{m=1}^{M}|R(mQ)-R(m)|^2\le\int_0^1V_{Q,M}(\theta)^2\,d\theta=\sum_{|h|<M}\Gamma(h)^2\le(x-1)\sup_\theta V_{Q,M}(\theta).
+\]
+\end{lemma}
+\begin{proof}
+For $0\le a<Q$ and $0\le t<M$ put $u_a(t)=\lambda(a+tQ)$ and $U_a(\theta)=\sum_{0\le t<M}u_a(t)e(t\theta)$. The integers $a+tQ$ with $0\le t<M$ are those of $[0,x)$ in the class of $a$, so $c_a(\theta)=e(a\theta/Q)U_a(\theta)$ and $V_{Q,M}=\sum_a|U_a|^2$. In $|U_a(\theta)|^2=\sum_{t,t'}u_a(t)u_a(t')e((t-t')\theta)$ the pairs with $t-t'=h\ge0$ correspond to the pairs $(n,n+hQ)$ with $n=a+t'Q$, and $u_0(0)=0$; this gives the first identity. Since $\sum_{r\bmod Q}e(kr/Q)=Q\mathbf 1_{Q\mid k}$, expanding the square in the third expression gives $\sum_a|c_a(\theta)|^2$. By Parseval $\int_0^1V^2=\sum_h\Gamma(h)^2$, and since $V\ge0$ and $\int_0^1V=\Gamma(0)=x-1$, we get $\int_0^1V^2\le(x-1)\sup V$.
+
+Let $1\le m\le M$. For $1\le n<mQ$ write $n=a+tQ$ with $0\le a<Q$ and $0\le t\le m-1$. If $a=0$, the term of $R(mQ)$ at $n$ is $\lambda(tQ)\lambda((m-t)Q)=\lambda(t)\lambda(m-t)$, and these terms add up to $R(m)$. If $a\ge1$, then $mQ-n=(Q-a)+(m-1-t)Q$. Hence
+\[
+R(mQ)-R(m)=\sum_{a=1}^{Q-1}\sum_{t=0}^{m-1}u_a(t)\,u_{Q-a}(m-1-t)=\widehat F(m-1),\qquad F=\sum_{a=1}^{Q-1}U_aU_{Q-a},
+\]
+where $\widehat F(k)=\int_0^1F(\theta)e(-k\theta)\,d\theta$; the indices $t$ and $m-1-t$ are at most $M-1$, so every term of the double sum occurs in $\widehat F(m-1)$. By Bessel's inequality $\sum_{m\le M}|\widehat F(m-1)|^2\le\int_0^1|F|^2$. By the Cauchy--Schwarz inequality and the bijection $a\mapsto Q-a$ of $\{1,\dots,Q-1\}$, $|F|\le\sum_{a=1}^{Q-1}|U_a||U_{Q-a}|\le V_{Q,M}$, and the lemma follows.
+\end{proof}
+
+\begin{corollary}\label{cor:Ptofam}
+Let $\delta>0$ and suppose that $\sup_\theta V_{Q,M}(\theta)\le\delta x^2/Q$.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item If $\eps\in(0,1)$, $\delta\le\eps^5/8$ and $Q\ge2/\eps^2$, then $\#\{m\le M:\ |R(mQ)|>\eps mQ\}\le\frac32\eps M$.
+\item $\sum_{0<h<M}\Gamma(h)^2\le\delta Mx^2/2$. In particular $|\sum_{n<x-hQ}\lambda(n)\lambda(n+hQ)|\le\delta^{1/3}x$ for all but at most $\delta^{1/3}M/2$ of the $h\in(0,M)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) By Lemma~\ref{lem:P}, $\sum_{m\le M}|R(mQ)-R(m)|^2\le\delta x^3/Q\le\frac{\eps^5}8M^3Q^2$. Let $\eps M<m\le M$ with $|R(mQ)|>\eps mQ$. Since $|R(m)|<m$ and $\eps Q\ge2/\eps\ge2$,
+\[
+|R(mQ)-R(m)|>m(\eps Q-1)\ge\eps M(\eps Q-1)\ge\tfrac12\eps^2MQ.
+\]
+So there are at most $\frac{\eps^5}8M^3Q^2\big/\big(\frac14\eps^4M^2Q^2\big)=\frac12\eps M$ such $m$, and there are at most $\eps M$ integers $m\le\eps M$.
+(ii) Since $\Gamma(-h)=\Gamma(h)$ and $\Gamma(0)\ge0$, Lemma~\ref{lem:P} gives $2\sum_{0<h<M}\Gamma(h)^2\le(x-1)\delta x^2/Q<\delta Mx^2$. The second claim follows by counting the $h$ with $\Gamma(h)^2>\delta^{2/3}x^2$.
+\end{proof}
+
+The shifts $hQ$ in (ii) run over the multiples of $Q=x/M$ below $x$.
+
+\begin{corollary}\label{cor:fam}
+Let $\eps\in(0,1/3)$.
+\begin{enumerate}[label=\upshape(\alph*)]
+\item For every finite set $S$ of primes there are an integer $M_0$ and $Q_0$, depending on $\eps$ and $S$, such that $\#\{m\le M:\ |R(mQ)|>\eps mQ\}\le\frac32\eps M$ for every $Q\ge Q_0$ whose prime factors lie in $S$ and every $M\ge M_0$. In particular, for a prime $r$ and every $j$ with $r^j\ge Q_0$, at least $(1-1/r-\frac32\eps)M_0$ of the integers $m\le M_0$ satisfy $r\nmid m$ and $|R(mr^j)|\le\eps mr^j$.
+\item There are $M_0$, $A_3$ and $X_0$, with $X_0$ not effectively computable, such that for every $X\ge X_0$ all primes $p\in(X/2,X]$ except at most $(\log X)^{A_3}$ of them satisfy $\#\{m\le M:\ |R(mp)|>\eps mp\}\le\frac32\eps M$ for every $M\in[M_0,p]$.
+\item Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. There are $M_0$ and $Q_0$ such that $\#\{m\le M:\ |R(mp)|>\eps mp\}\le\frac32\eps M$ for every prime $p\ge Q_0$ and every $M\ge M_0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{thm:TS}, \ref{thm:TU} (with $B=1$, $Y=W+10$ and $X_0=\max(X_1,X_0(1))$) and~\ref{thm:TGRH} (with $B=1$ and $Y=W+10$) with $\eps^5/8$ in place of $\eps$, enlarge $Q_0$ and $X_0$ so that $Q\ge2/\eps^2$, and use Corollary~\ref{cor:Ptofam}(i). In (b), every prime $p$ satisfies $\sum_{\ell\mid p}1/\ell\le1$ and $\Delta(p,Y)\le\log Y/Y\le1/4$, and Theorem~\ref{thm:TU}(iii) bounds the number of primes excluded by the divisibility condition; take $A_3=A_1+1$. In (a), at least $M_0-\lfloor M_0/r\rfloor\ge M_0-M_0/r$ of the $m\le M_0$ are not divisible by $r$.
+\end{proof}
+
+The last statement of (a) concerns the $N=mr^j$ with $r$-adic valuation exactly $j$ and $r$-free part $m\le M_0$; the $m$ divisible by $r$ are left out because $R(mr^j)=R((m/r)r^{j+1})$ for them.
+
+\subsection{The reduction}
+\begin{lemma}[Minor arcs]\label{lem:minor}
+There is an absolute constant $C_2\ge1$ with the following property. Let $P_1\ge2$, let $\mathcal P$ be a set of primes $p\le P_1$ with $p\nmid Q$, and suppose $L=\sum_{p\in\mathcal P}1/p\ge1$. Put $k_1=\lceil\log_2P_1\rceil$ and $W=k_1^2$, and let $\mathfrak M$ be the set of $\theta$ with $|\theta-b/q|\le k_1^3/M$ for some integers $1\le q\le W$ and $b$. If $M\ge M_2(P_1)$, then $V_{Q,M}(\theta)\le C_2L^{-1}x^2/Q$ for every $\theta\notin\mathfrak M$.
+\end{lemma}
+\begin{proof}
+Write $V=V_{Q,M}(\theta)$, assume $V>0$, and let $c_n$ denote $c_a(\theta)$ for $a\equiv n\pmod Q$.
+
+\emph{The dual function.} For $n\ge1$ put $\Psi(n)=e(n\theta/Q)\overline{c_n}$. Then $\sum_{1\le n<x}\lambda(n)\Psi(n)=\sum_a|c_a|^2=V$, and $\sum_{1\le n<x}|\Psi(n)|^2\le MV$, since each class has at most $M$ elements in $[1,x)$.
+
+\emph{Tur\'an--Kubilius.} Let $\omega_{\mathcal P}(n)=\#\{p\in\mathcal P:p\mid n\}$. Then $\sum_{1\le n<x}\omega_{\mathcal P}(n)\ge(x-1)L-|\mathcal P|$ and $\sum_{1\le n<x}\omega_{\mathcal P}(n)^2\le(x-1)(L^2+L)$, so $\sum_{1\le n<x}(\omega_{\mathcal P}(n)-L)^2\le(x-1)L+2L|\mathcal P|\le2xL$ for $x\ge2P_1$. By the Cauchy--Schwarz inequality
+\[
+\Big|\sum_{1\le n<x}\lambda(n)\Psi(n)(\omega_{\mathcal P}(n)-L)\Big|\le(2xMLV)^{1/2}.
+\]
+As $\lambda(pm)=-\lambda(m)$, $\sum_{n<x}\lambda(n)\Psi(n)\omega_{\mathcal P}(n)=-\sum_{p\in\mathcal P}\sum_{m<x/p}\lambda(m)\Psi(pm)$. Every $p\in\mathcal P$ lies in $\mathcal P_\kappa=\mathcal P\cap[2^\kappa,2^{\kappa+1})$ for some $1\le\kappa\le k_1$. Hence
+\[
+LV\le(2xMLV)^{1/2}+\sum_{\kappa=1}^{k_1}\Big|\sum_{m<x/2^\kappa}\lambda(m)G_\kappa(m)\Big|,\qquad G_\kappa(m)=\sum_{\substack{p\in\mathcal P_\kappa\\ pm<x}}\Psi(pm).
+\]
+
+\emph{The blocks.} By the Cauchy--Schwarz inequality,
+\[
+\Big|\sum_m\lambda(m)G_\kappa(m)\Big|\le\Big(\frac x{2^\kappa}\Big)^{1/2}\Big(\sum_m|G_\kappa(m)|^2\Big)^{1/2},
+\]
+and
+\[
+\sum_m|G_\kappa(m)|^2=\sum_{p,p'\in\mathcal P_\kappa}\ \sum_{m<x/\max(p,p')}\Psi(pm)\overline{\Psi(p'm)}.
+\]
+Write $m=b+tQ$ with $0\le b<Q$. Then
+\[
+\Psi(pm)\overline{\Psi(p'm)}=\overline{c_{pb}}\,c_{p'b}\,e\Big(\frac{(p-p')b\theta}Q\Big)e\big((p-p')t\theta\big).
+\]
+For fixed $b$ the integers $t$ form an interval of at most $M/2^\kappa+1$ elements, so the sum over $t$ has modulus at most $\min(M/2^\kappa+1,1/(2\|(p-p')\theta\|))$. Since $p,p'\nmid Q$, the maps $b\mapsto pb$ and $b\mapsto p'b$ permute the residues modulo $Q$, and the Cauchy--Schwarz inequality gives $\sum_b|c_{pb}||c_{p'b}|\le V$. For fixed $p$ the differences $p-p'$ with $p'\ne p$ are distinct integers with $0<|p-p'|<2^\kappa$, and $|\mathcal P_\kappa|\le2^\kappa$. Hence
+\[
+\sum_m|G_\kappa(m)|^2\le2^\kappa V\Big(\frac M{2^\kappa}+1+S_\kappa\Big),\qquad S_\kappa=\sum_{0<|d|<2^\kappa}\min\Big(\frac M{2^\kappa}+1,\frac1{2\|d\theta\|}\Big),
+\]
+and $|\sum_m\lambda(m)G_\kappa(m)|\le(xMV)^{1/2}(2^{-\kappa}+M^{-1}+S_\kappa/M)^{1/2}$. Dividing by $L(xMV)^{1/2}$ and using $\sum_{\kappa\ge1}2^{-\kappa/2}<2.42$ and $k_1M^{-1/2}\le1/2$, we get
+\begin{equation}\label{eq:minorV}
+\Big(\frac V{xM}\Big)^{1/2}\le\Big(\frac2L\Big)^{1/2}+\frac1L\Big(3+\sum_{\kappa\le k_1}\Big(\frac{S_\kappa}M\Big)^{1/2}\Big).
+\end{equation}
+
+\emph{Exponential sums.} Let $T=M^{1/2}$ and assume $T\ge4P_1$. By Dirichlet's theorem there are $1\le q\le T$ and $b$ coprime to $q$ with $|\theta-b/q|\le1/(qT)$. Since $\theta\notin\mathfrak M$, either $q>W$, or $q\le W$ and $\beta=\theta-b/q$ satisfies $|\beta|>k_1^3/M$.
+
+If $q>W$, then $|\theta-b/q|\le q^{-2}$; put $Y=M/2^\kappa+1$. For a block of $q$ consecutive integers $d=d_0+j$, $1\le j\le q$, we have $d\theta=d_0\theta+jb/q+j(\theta-b/q)$ with $|j(\theta-b/q)|\le1/q$, and $jb/q$ runs over all residues modulo $1$ with denominator $q$. So each $d\theta$ lies within $1/q$ of a point $d_0\theta+k/q$, distinct $d$ giving distinct $k$ modulo $q$. At most five of these points lie within $2/q$ of an integer, and for each $i\ge2$ at most two of them have distance in $[i/q,(i+1)/q)$ from the nearest integer; for the other $d$ we have $\|d\theta\|\ge\|d_0\theta+k/q\|/2$. Hence each block contributes at most $5Y+4q\sum_{2\le i\le q}1/i\le5Y+4q\log q$ to $S_\kappa$. The integers $0<|d|<2^\kappa$ are covered by at most $2(2^\kappa/q+1)$ blocks, and $2^\kappa<2P_1$ and $q\le T=M^{1/2}$, so
+\[
+\frac{S_\kappa}M\le\frac{10}W+\frac{10}{2^\kappa}+O_{P_1}\Big(\frac{\log M}{M^{1/2}}\Big).
+\]
+If $q\le W$ and $|\beta|>k_1^3/M$, then $|d\beta|<2P_1/(qT)\le1/(2q)$ for $0<|d|<2^\kappa$. If $q\nmid d$, then $\|db/q\|\ge1/q$ and $\|d\theta\|\ge\|db/q\|/2$; in each block of $q$ consecutive integers $d$ the numbers $db/q$ run over all residues modulo $1$ with denominator $q$, so these $d$ contribute at most $(2^{\kappa+1}/q+1)\sum_{j=1}^{q-1}\|j/q\|^{-1}\le4(2^\kappa+q)(1+\log q)$ to $S_\kappa$. If $d=qe$, then $\|d\theta\|=q|e||\beta|$, and these $d$ contribute at most $\sum_{1\le e<2^\kappa}1/(q e|\beta|)\le(1+\kappa)M/k_1^3$. So $S_\kappa/M\le4(2P_1+W)(1+\log W)/M+(1+\kappa)/k_1^3$.
+
+In both cases $\sum_{\kappa\le k_1}(S_\kappa/M)^{1/2}\le C_3$ with an absolute $C_3$, once $M\ge M_2(P_1)$: in the first case because $k_1W^{-1/2}=1$ and $\sum_{\kappa\ge1}2^{-\kappa/2}<2.42$, in the second because $\sum_{\kappa\le k_1}((1+\kappa)/k_1^3)^{1/2}\le k_1(1+k_1)^{1/2}k_1^{-3/2}\le\sqrt2$. Then \eqref{eq:minorV} gives $V\le xM\big((2/L)^{1/2}+(3+C_3)/L\big)^2\le C_2L^{-1}x^2/Q$ with $C_2=4+2(3+C_3)^2$, since $L\ge1$ and $xM=x^2/Q$.
+\end{proof}
+
+\begin{theorem}\label{thm:Tstar}
+Let $\eps\in(0,1)$, let $C_2$ be as in Lemma~\ref{lem:minor}, and let $P_1\ge2$ satisfy
+\[
+\text{(TK)}\qquad\sum_{p\le P_1,\ p\nmid Q}\frac1p\ge\frac{2C_2}\eps.
+\]
+Put $k_1=\lceil\log_2P_1\rceil$, $W=k_1^2$ and $\eta=\eps/(4(4+53k_1^6))$. Suppose that for some $r_0\ge1$ the following holds: for all integers $1\le q\le W$, all $d\mid qQ$ with $d\ge(qQ)^{1/2}$, and all real $z$ with $r_0\le z/d\le M/q$,
+\[
+(\mathrm V_\eta)\qquad V^*_d(z)\le\eta\,\varphi(d)\Big(\frac zd\Big)^2.
+\]
+If $4\tau(n)n^{-1/2}\le\eta$ for every $n\ge Q$ and $M\ge M_1(\eps,P_1,r_0)$, then $\sup_\theta V_{Q,M}(\theta)\le\eps x^2/Q$.
+\end{theorem}
+\begin{proof}
+Off $\mathfrak M$, Lemma~\ref{lem:minor} with $\mathcal P=\{p\le P_1:p\nmid Q\}$ gives $V_{Q,M}(\theta)\le\frac\eps2x^2/Q$. Let $\theta=b/q+\beta$ with $1\le q\le W$, $(b,q)=1$ and $|\beta|\le k_1^3/M$.
+
+\emph{Lift to the modulus $qQ$.} For $c$ modulo $qQ$ put $D_c=\sum_{1\le n<x,\ n\equiv c\,(qQ)}\lambda(n)e(n\beta/Q)$. Since $e(nb/(qQ))$ depends only on $n$ modulo $qQ$, $c_a(\theta)=\sum_{c\equiv a\,(Q)}e(cb/(qQ))D_c$, a sum of $q$ terms, and the Cauchy--Schwarz inequality gives $V_{Q,M}(\theta)\le q\sum_{c\bmod qQ}|D_c|^2$.
+
+\emph{Partial summation.} Let $A_c(y)=\sum_{1\le n\le y,\ n\equiv c\,(qQ)}\lambda(n)$ and $W_0(y)=\sum_{c\bmod qQ}|A_c(y)|^2$. Partial summation gives $|D_c|\le|A_c(x-1)|+(2\pi|\beta|/Q)\int_0^x|A_c(u)|\,du$, and by the Cauchy--Schwarz inequality
+\[
+\sum_c|D_c|^2\le2W_0(x-1)+8\pi^2\beta^2\frac x{Q^2}\int_0^xW_0(u)\,du.
+\]
+
+\emph{Splitting by the greatest common divisor.} If $(c,qQ)=g$ and $d=qQ/g$, then $n\equiv c\pmod{qQ}$ means $n=gn'$ with $n'\equiv c/g\pmod d$, a reduced class, and $\lambda(n)=\lambda(g)\lambda(n')$ with $\lambda(g)^2=1$. Hence
+\[
+W_0(y)=\sum_{d\mid qQ}V^*_d\Big(\frac{yd}{qQ}\Big),
+\]
+and every term has $z/d=y/(qQ)$, where $z=yd/(qQ)$. Let $r_0qQ\le y\le x$. For $d<(qQ)^{1/2}$ each reduced class modulo $d$ has at most $z/d+1\le2y/(qQ)$ elements in $[1,z]$, so these $d$ contribute at most $4(y/qQ)^2\sum_{d\mid qQ,\,d<(qQ)^{1/2}}\varphi(d)\le4\tau(qQ)(qQ)^{-1/2}y^2/(qQ)\le\eta y^2/(qQ)$. For $d\ge(qQ)^{1/2}$ we have $r_0\le z/d\le x/(qQ)=M/q$, and $(\mathrm V_\eta)$ together with $\sum_{d\mid qQ}\varphi(d)=qQ$ bounds their contribution by $\eta y^2/(qQ)$. So $W_0(y)\le2\eta y^2/(qQ)$ for $r_0qQ\le y\le x$, while $W_0(y)\le(\max_c|A_c(y)|)\sum_c|A_c(y)|\le2r_0y$ for $y<r_0qQ$.
+
+\emph{Assembly.} For $M\ge r_0W+1$ we have $x-1\ge r_0qQ$, and
+\[
+V_{Q,M}(\theta)\le\frac{4\eta x^2}Q+8\pi^2\beta^2r_0^3q^3x+\frac{16\pi^2}3\eta\beta^2\frac{x^4}{Q^3}\le(4+53k_1^6)\eta\frac{x^2}Q+\frac{8\pi^2k_1^6r_0^3W^3}{M^3}\cdot\frac{x^2}Q,
+\]
+using $|\beta|\le k_1^3/M$, $q\le W$ and $x/Q=M$. With the choice of $\eta$ and $M^3\ge32\pi^2k_1^6r_0^3W^3/\eps$ this is at most $\frac\eps2x^2/Q$.
+\end{proof}
+
+\subsection{Main terms}
+We use two further estimates from \cite{KMT}. For $y\ge2$, $\operatorname{Re}\xi>1$ and $f\colon\N\to\mathbb U$ multiplicative let $L_y(\xi,f)=\prod_{p>y}\sum_{k\ge0}f(p^k)p^{-k\xi}$.
+
+\begin{lemma}[{\cite[Lemma~7.1]{KMT}}]\label{lem:Ly}
+Let $x,y\ge2$, $t\in\mathbb R$ and $f\colon\N\to\mathbb U$ multiplicative. Then $\log|L_y(1+1/\log x+it,f)|=\operatorname{Re}\sum_{y<p\le x}f(p)p^{-it}/p+O(1)$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~10.1]{KMT}}]\label{lem:chang}
+There is an absolute constant $C_c$ such that for integers $q,N\ge1$ with $P^+(q)\le N^{0.001}$ and $N\ge q^{C_c/\log\log q}$, every non-principal character $\chi$ modulo $q$ and every $M\ge1$,
+\[
+\Big|\sum_{M\le n\le M+N}\chi(n)\Big|\ll N\exp\Big(-\frac14\sqrt{\log N}\Big).
+\]
+\end{lemma}
+
+\begin{lemma}\label{lem:Mred}
+Let $\eta\in(0,1]$. There are $\mu_\eta,T_\eta,K_\eta\ge1$ depending only on $\eta$ such that the following holds for $z$ large in terms of $\eta$. Let $1\le d\le z$ and let $\chi$ be a character modulo $d$ with $|\sum_{n\le z}\lambda(n)\overline\chi(n)|>\eta(\varphi(d)/d)z$.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item If $\chi$ is not real, then $\D_d(\overline\chi^2,n^{i\tau};z)^2<4\mu_\eta$ for some $|\tau|\le2T_\eta$.
+\item If $\chi$ is real and induced by the primitive character $\chi_{\mathfrak f}$ \textup{(}$\mathfrak f=1$ allowed\textup{)}, then $\sum_{p\le z,\,p\nmid d}(1+\chi_{\mathfrak f}(p))/p\le K_\eta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $T_\eta=(3C_H/\eta)^2$, and let $\mu_\eta\ge1$ satisfy $C_H(\mu_\eta+1)e^{-\mu_\eta}\le\eta/3$. For large $z$ we have $C_H(\log z)^{-1/4}<\eta/3$, and Lemma~\ref{lem:halasz} with $f=\lambda\overline\chi$, length $z$, modulus $d$ and $T=T_\eta$ gives some $|t|\le T_\eta$ with $\D_d(\lambda\overline\chi,n^{it};z)^2<\mu_\eta$. (i) Since $\lambda(p)^2=1$, the triangle inequality gives $\D_d(\overline\chi^2,n^{2it};z)\le2\D_d(\lambda\overline\chi,n^{it};z)$. (ii) This is the inequality \eqref{eq:assume} with $z$ in place of the length $q$, $d$ in place of the modulus $q$, and $\mu_\eta$, $T_\eta$ in place of $\mu_0$, $T_0$. The reduction of $t$ in the proof of Lemma~\ref{lem:R} applies verbatim, with \eqref{eq:cos} used for $|\tau|\le2T_\eta$ and $z$ large in terms of $\eta$, and gives the claim with $K_\eta=(\sqrt{\mu_\eta}+K_1(\eta)/2+1)^2$, where $K_1(\eta)=e^{4\mu_\eta+C+4}$; the constant $C$ of \eqref{eq:cos} is absolute.
+\end{proof}
+
+\begin{lemma}\label{lem:Mfam}
+Let $\eta\in(0,1]$.
+\begin{enumerate}[label=\upshape(\alph*)]
+\item Let $S'$ be a finite set of primes. There is $D_1(\eta,S')$ such that $|\sum_{n\le z}\lambda(n)\overline\chi(n)|\le\eta(\varphi(d)/d)z$ for every $d\ge D_1$ whose prime factors lie in $S'$, every $z\ge d$ and every character $\chi$ modulo $d$.
+\item There is $\eps_\eta\in(0,1)$ such that the following holds for $z$ large in terms of $\eta$. Let $z^{\eps_\eta^{20}}\le Z\le z^{5\eps_\eta^{20}}$, let $d\le z$ with $d\in\cQ_{z,\eps_\eta,\eps_\eta^{-6}}$, and let $\chi$ be a character modulo $d$ not induced by $\chi^*_Z$. Then $|\sum_{n\le z}\lambda(n)\overline\chi(n)|\le\eta(\varphi(d)/d)z$.
+\item Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. For $z$ large in terms of $\eta$, $|\sum_{n\le z}\lambda(n)\overline\chi(n)|\le\eta(\varphi(d)/d)z$ for every $d\le z$ and every character $\chi$ modulo $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each part we suppose that the inequality fails and contradict Lemma~\ref{lem:Mred}. In case (ii) of that lemma with $\mathfrak f=1$, the left side is at least $\sum_{w<p\le z,\,p\nmid d}2/p\ge2\log(\log z/\log w)-1$ with $w=(\log z)^2$, which exceeds $K_\eta$ for $z$ large. So we may assume $\mathfrak f>1$ in case (ii).
+
+(a) Let $z\ge d\ge D_1$, where $D_1$ is large in terms of $\eta$ and $S'$, and put $B'=\sum_{p\in S'}1/p$.
+
+\emph{Case (ii), $\mathfrak f>1$.} A real primitive character has conductor $1$ or $|D|$ with $D$ a fundamental discriminant, and $|D|$ divides $8\rad|D|$; as $\mathfrak f\mid d$, $\mathfrak f$ divides $8\prod_{p\in S'}p$. For each of these finitely many $\mathfrak f$, $\sum_{p\le z}\chi_{\mathfrak f}(p)/p$ converges as $z\to\infty$, by the prime number theorem for arithmetic progressions modulo $\mathfrak f$ \cite[Chapter~20]{Dav} and partial summation. Hence $\sum_{p\le z,\,p\nmid d}(1+\chi_{\mathfrak f}(p))/p\ge\log\log z-2B'-O_{S'}(1)>K_\eta$ for $z\ge D_1$.
+
+\emph{Case (i).} $\psi=\overline\chi^2$ is a non-principal character modulo $d$, since $\chi$ is not real. Let $\delta\in(0,1/2)$ depend on $\eta$ and $S'$, put $y=d^\delta$, $\xi=1+1/\log z+i\tau$ with $|\tau|\le2T_\eta$, and $\Sigma(u)=\sum_{2y<n\le u}\psi(n)$. Then
+\[
+L(\xi,\psi)=\sum_{n\le2y}\psi(n)n^{-\xi}+\xi\int_{2y}^\infty\Sigma(u)u^{-\xi-1}\,du.
+\]
+We have $|\Sigma(u)|\le y$ for $u\le3y$ and $|\Sigma(u)|\le d$ for all $u$. For $3y\le u\le d$, $\Sigma(u)$ is a sum over $N\in[y/2,u]$ consecutive integers, and Lemma~\ref{lem:chang} applies once $D_1$ is large, since $P^+(d)\le\max S'\le(y/2)^{0.001}$ and $y/2\ge d^{C_c/\log\log d}$. It gives $|\Sigma(u)|\ll u\exp(-\frac14\sqrt{\log(y/2)})$. Hence
+\[
+|L(\xi,\psi)|\le\log(2y)+1+|\xi|\Big(\frac12+C\exp\Big(-\frac14\sqrt{\log(y/2)}\Big)\log d+1\Big)\le\delta\log z+10(1+T_\eta)
+\]
+for $d\ge D_1$. Since $L_2(\xi,\psi)=(1-\psi(2)2^{-\xi})L(\xi,\psi)$, Lemma~\ref{lem:Ly} with $y=2$ gives
+\[
+\operatorname{Re}\sum_{2<p\le z}\frac{\psi(p)p^{-i\tau}}p\le\log(3\delta\log z)+O(1)
+\]
+once $\delta\log z\ge10(1+T_\eta)$. As $\psi(p)=0$ for $p\mid d$,
+\[
+\D_d(\psi,n^{i\tau};z)^2=\sum_{p\le z,\,p\nmid d}\frac1p-\operatorname{Re}\sum_{p\le z}\frac{\psi(p)p^{-i\tau}}p\ge\log\frac1{3\delta}-B'-O(1),
+\]
+which exceeds $4\mu_\eta$ for $\delta$ small in terms of $\eta$ and $S'$. This contradicts Lemma~\ref{lem:Mred}(i).
+
+(b) Let $A_2$ be as in Section~\ref{sec:constants}, and choose $\eps_\eta$ so small that
+\[
+5.5\log(1/\eps_\eta)-C_{PS}>\max(4\mu_\eta,K_\eta)+1\quad\text{and}\quad20\log(1/\eps_\eta)-\log(5A_2)-0.2>K_\eta.
+\]
+
+\emph{Case (i).} $\psi=\overline\chi^2$ is non-principal modulo $d\in\cQ_{z,\eps_\eta,\eps_\eta^{-6}}$, and Lemma~\ref{lem:PS} gives $\D_d(\psi,n^{i\tau};z)^2=\D_d(\psi(n)n^{-i\tau},1;z)^2\ge5.5\log(1/\eps_\eta)-C_{PS}>4\mu_\eta$ for $|\tau|\le2.1z$.
+
+\emph{Case (ii), $\mathfrak f>z^{\eps_\eta^{20}}$.} As in case (c) of the proof of Lemma~\ref{lem:R}, with $z$, $d$, $\eps_\eta$ in place of $q$, $q$, $\eps_1$, Lemma~\ref{lem:PS} gives $\sum_{p\le z,\,p\nmid d}(1+\chi_{\mathfrak f}(p))/p\ge5.5\log(1/\eps_\eta)-C_{PS}-o(1)>K_\eta$.
+
+\emph{Case (ii), $1<\mathfrak f\le z^{\eps_\eta^{20}}$.} Then $\mathfrak f\le Z$ and $\chi_{\mathfrak f}\ne\chi^*_Z$. The argument of case (b) of the proof of Lemma~\ref{lem:R}, with $z$ in place of $q$, uses $u\ge Z^{A_2}\ge Z^{1/b}$ and $\log u\le\log z\le\eps_\eta^{-20}\log Z\le(\log Z)^2$, and gives $\sum_{p\le z,\,p\nmid d}(1+\chi_{\mathfrak f}(p))/p\ge\log(\log z/(A_2\log Z))-0.2\ge20\log(1/\eps_\eta)-\log(5A_2)-0.2>K_\eta$.
+
+(c) If $\chi$ is induced by a non-principal primitive character $\chi_{\mathfrak f}$ modulo $\mathfrak f\mid d$, let $r$ be the product of the primes dividing $d$ but not $\mathfrak f$. Then $\overline\chi(n)=\overline{\chi_{\mathfrak f}}(n)\mathbf 1_{(n,r)=1}$, and by M\"obius inversion and Lemma~\ref{lem:grhsum} with $\delta=1/8$, applied to $\overline{\chi_{\mathfrak f}}$,
+\[
+\Big|\sum_{n\le z}\lambda(n)\overline\chi(n)\Big|\le\sum_{e\mid r}\Big|\sum_{n'\le z/e}\lambda(n')\overline{\chi_{\mathfrak f}}(n')\Big|\ll\tau(d)\big(\mathfrak f^{1/8}z^{5/8}+1\big)\le z^{3/4+o(1)}.
+\]
+This is less than $\eta(\varphi(d)/d)z$ for $z$ large, because $\varphi(d)/d\gg1/\log\log z$. If $\chi$ is principal, Lemma~\ref{lem:Mred}(ii) with $\mathfrak f=1$ was excluded above.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:TS}--\ref{thm:TGRH}}\label{sec:Tproofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:TS}]
+Choose $P_1$ with $\sum_{p\le P_1,\,p\notin S}1/p\ge2C_2/\eps$; then (TK) holds for every $Q$ composed of primes of $S$. Let $k_1,W,\eta$ be as in Theorem~\ref{thm:Tstar}, $S'=S\cup\{p\le W\}$, $\eps_3=\eta/(4C_0)$ with $C_0\ge1$ the constant of Lemma~\ref{lem:KMT13}, and choose $r_0\ge\max(10,\exp(\eps_3^{-220}))$ such that $\pi(w)\ge100|S'|$ for $w\ge r_0^{\eps_3^2}$.
+
+Let $q\le W$, $d\mid qQ$ with $d\ge(qQ)^{1/2}$, and $r_0\le z/d\le M/q$. We apply Lemma~\ref{lem:KMT13} with $x=z$, $Q=q=d$ and accuracy $\eps_3$. Its hypotheses hold: $d\le z/10$; $\log(z/d)\ge\eps_3^{-220}$; $z\ge d\ge Q^{1/2}$ is large, so $z\ge x_0(\eps_3)$; $d$ is $d^{\eps'}$-smooth with $\eps'=\exp(-\eps_3^{-3})$, since $P^+(d)\le\max S'$ and $d\ge Q^{1/2}$ is large; and $d$ is $(z/d)^{\eps_3^2}$-typical, since $\#\{p\le w:p\mid d\}\le|S'|\le\pi(w)/100$ for $w\ge r_0^{\eps_3^2}$. Writing each term of the sum in Lemma~\ref{lem:KMT13} as a difference and using $|u+v|^2\le2|u|^2+2|v|^2$, we get
+\[
+V^*_d(z)\le2C_0\eps_3\varphi(d)\Big(\frac zd\Big)^2+\frac2{\varphi(d)}\Big|\sum_{n\le z}\lambda(n)\overline{\chi_1}(n)\Big|^2.
+\]
+The first term is $\frac\eta2\varphi(d)(z/d)^2$. By Lemma~\ref{lem:Mfam}(a) with $S'$ and $(\eta/4)^{1/2}$ in place of $\eta$, the second is at most $\frac\eta2\varphi(d)(z/d)^2$ once $Q$ is large. So $(\mathrm V_\eta)$ holds, and Theorem~\ref{thm:Tstar} gives the claim for $Q\ge Q_0$ and $M\ge M_0=M_1(\eps,P_1,r_0)$.
+\end{proof}
+
+For Theorems~\ref{thm:TU} and~\ref{thm:TGRH} fix $\eps\in(0,1)$ and $B\ge1$. Let $P_1$ be least with $\sum_{p\le P_1}1/p\ge2C_2/\eps+B$, so that (TK) holds for every $Q$ with $\sum_{p\mid Q}1/p\le B$, and let $k_1,W,\eta$ be as in Theorem~\ref{thm:Tstar}. Let $C_1\ge1$ be the constant of Lemma~\ref{lem:KMT92}, $\eps_4=(\eta/(2C_1))^4$, $\eta'=(\eta/2)^{1/2}$, and $\eps_M=\eps_{\eta'}$ as in Lemma~\ref{lem:Mfam}(b). For $X\ge X_2$ let
+\begin{equation}\label{eq:EX}
+\cB_\eps(X)=\bigcup_{\substack{X'=2^i\\ X^{1/2}/4\le X'\le X^2}}\Big(\cB^+(X';\eps_4^6,\eps_4^{-80})\cup\cB^+(X';\eps_M,\eps_M^{-6})\Big),\qquad\cE_\eps(X)=\cB_\eps(X)\cup\{d^*_\eps(X)\},
+\end{equation}
+where $d^*_\eps(X)$ is the conductor of $\chi^*_{Z_X}$ for $Z_X=X^{2\eps_M^{20}}$, if this character exists.
+
+\begin{proof}[Proof of Theorem~\ref{thm:TU}]
+(i) The elements of $\cB^+(X';\kappa,M')$ lie in $[X'^{\kappa^{20}},2X']$, and $X'\ge X^{1/2}/4\ge X^{1/3}$; so the elements of $\cB_\eps(X)$ lie in $[X^{\theta_1},2X^2]$ with $\theta_1=\min(\eps_4^{120},\eps_M^{20})/3$. Lemma~\ref{lem:E}(ii), summed over the $O(\log X)$ levels, gives $|\cB_\eps(X)|\le(\log X)^{A_1}$ for a suitable $A_1$ and $X\ge X_2$. The lower bound for $d^*_\eps(X)$ follows from Siegel's theorem as in Lemma~\ref{lem:Ecount}(ii).
+
+(ii) Let $Y\ge W+10$, $r_0=\max(100,\exp(\eps_4^{-200}),Y^{1/\eps_4})$ and $M_0=M_1(\eps,P_1,r_0)$. Let $Q$ be as in (ii), $M_0\le M\le Q$, $q\le W$, $d\mid qQ$ with $d\ge(qQ)^{1/2}$, and $r_0\le z/d\le M/q$. Then $X^{1/2}/2\le d\le z\le Md/q\le MQ\le X^2$, so $z\in(X',2X']$ for a level $X'$ in \eqref{eq:EX}. No element of $\cB_\eps(X)$ divides $d$, since it would divide $qQ$; so $d\in\cQ_{z,\eps_4^6,\eps_4^{-80}}\cap\cQ_{z,\eps_M,\eps_M^{-6}}$ by Lemma~\ref{lem:E}(i).
+
+\emph{Characters other than $\chi_1$.} Every prime factor of $q$ is at most $W<Y$, so $\omega_{[u,2u]}(d)\le\omega_{[u,2u]}(Q)$ for $u\ge Y$. As $(z/d)^{\eps_4}\ge r_0^{\eps_4}\ge Y$ and $\Delta(\cdot,y)$ decreases in $y$, $\Delta(d,(z/d)^{\eps_4})\le\Delta(Q,Y)\le1/4$. Lemma~\ref{lem:KMT92} with $x=z$, $Q=q=d$ and accuracy $\eps_4$ applies and gives $\sum_{\chi\ne\chi_1}|\sum_{n\le z}\lambda(n)\overline\chi(n)|^2\le C_1\eps_4^{1/4}((\varphi(d)/d)z)^2=\frac\eta2((\varphi(d)/d)z)^2$.
+
+\emph{The character $\chi_1$.} Since $X^{1/2}/2\le z\le X^2$, we have $z^{\eps_M^{20}}\le Z_X\le z^{5\eps_M^{20}}$ for $X$ large, and $\chi_1$ is not induced by $\chi^*_{Z_X}$, because $d^*_\eps(X)\nmid d$. Lemma~\ref{lem:Mfam}(b) with $\eta'$ gives $|\sum_{n\le z}\lambda(n)\overline{\chi_1}(n)|^2\le\frac\eta2((\varphi(d)/d)z)^2$.
+
+By orthogonality, $V^*_d(z)=\varphi(d)^{-1}\sum_\chi|\sum_{n\le z}\lambda(n)\overline\chi(n)|^2\le\eta\varphi(d)(z/d)^2$. So $(\mathrm V_\eta)$ holds, and Theorem~\ref{thm:Tstar} applies once $X/2$ is so large that $4\tau(n)n^{-1/2}\le\eta$ for $n\ge X/2$.
+
+(iii) For $b\in\cE_\eps(X)$ and $q\le W$, $b\mid qQ$ means $b/(b,q)\mid Q$, which holds for at most $WX/b+1$ integers $Q\le X$. Summing over $q\le W$ and $b$ and using (i) gives the first bound. Let $X\ge X_0(A')$, and let $p\in(X/2,X]$ be a prime with $b\mid qp$ for some $q\le W$ and $b\in\cE_\eps(X)$. Then $b>W\ge q$ by (i), so $p\mid b$. This excludes $b=d^*_\eps(X)\le Z_X<X/2$, and each $b\in\cB_\eps(X)$, being at most $2X^2$, has at most two prime factors in $(X/2,X]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:TGRH}]
+Let $Y$, $r_0$ and $M_0$ be as in the proof of Theorem~\ref{thm:TU}(ii), and let $q,d,z$ be as there, now with any $M\ge M_0$. Under GRH, Lemma~\ref{lem:KMT92} holds for every $d\le z/10$, and the argument above gives the same bound for the characters other than $\chi_1$. For $\chi_1$ we use Lemma~\ref{lem:Mfam}(c) with $\eta'$, which applies since $z\ge r_0Q^{1/2}$ is large. Theorem~\ref{thm:Tstar} gives the claim. A prime $Q$ satisfies $\sum_{p\mid Q}1/p\le1\le B$ and $\Delta(Q,Y)\le\log Y/Y\le1/4$.
+\end{proof}
+
+\subsection{The limit of the method}
+For $f\colon\N\to\{\pm1\}$ let $V^f_{Q,M}$ denote $V_{Q,M}$ with $f$ in place of $\lambda$.
+
+\begin{proposition}\label{prop:O}
+Let $Q\ge2$, and define $g\colon\N\to\{\pm1\}$ by $g(n)=\lambda(Q-n)$ for $Q/2<n<Q$ and $g(n)=\lambda(n)$ otherwise.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $g(n)g(Q-n)=1$ for $1\le n<Q$, so $R_g(Q)=Q-1$.
+\item For every $Q'\ge Q$, $M'\ge1$ and $\theta$, $V^g_{Q',M'}(\theta)^{1/2}\le V_{Q',M'}(\theta)^{1/2}+2Q'^{1/2}$.
+\item Let $Q$ be even and $Q'\mid Q/2$, and suppose that $V_{Q',m}(\theta)\le\delta m^2Q'$ for all $\theta$ and all $m\ge M_0$. Then, for all $\theta$, $V^g_{Q',M'}(\theta)^{1/2}\le\big(4\delta^{1/2}+(2M_0+2)/M'\big)M'Q'^{1/2}$ if $M'Q'\ge Q$, $V^g_{Q',M'}(\theta)^{1/2}\le\big(5\delta^{1/2}+(4M_0+2)/M'\big)M'Q'^{1/2}$ if $Q/2<M'Q'<Q$, and $V^g_{Q',M'}(\theta)=V_{Q',M'}(\theta)$ if $M'Q'\le Q/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) If $n<Q/2$, then $Q-n>Q/2$ and $g(n)g(Q-n)=\lambda(n)^2$; if $n=Q/2$, the product is $\lambda(n)^2$; if $n>Q/2$, it is $\lambda(Q-n)^2$.
+
+(ii) Each class modulo $Q'$ contains at most one integer of $[1,Q)$, so the sums $c_a(\theta)$ for $g$ and for $\lambda$ differ by at most $2$ for each $a$; apply the triangle inequality in $\ell^2$ over the $Q'$ classes.
+
+(iii) Put $k=Q/Q'$, an even integer, and $A_a(y,\theta)=\sum_{1\le n<y,\ n\equiv a\,(Q')}\lambda(n)e(n\theta/Q')$. Let first $M'Q'\ge Q$. As $g=\lambda$ outside $(Q/2,Q)$, the difference $D_a$ of the sums $c_a(\theta)$ for $g$ and for $\lambda$ at the modulus $Q'$ is $\sum_{Q/2<n<Q,\ n\equiv a\,(Q')}(\lambda(Q-n)-\lambda(n))e(n\theta/Q')$. The substitution $n\mapsto Q-n$ turns the part with $\lambda(Q-n)$ into $e(Q\theta/Q')A_{-a}(Q/2,-\theta)$, and the part with $\lambda(n)$ is $A_a(Q,\theta)-A_a(Q/2,\theta)$ up to the term $n=Q/2$, which lies in the class $0$. So
+\[
+|D_a|\le|A_{-a}(Q/2,-\theta)|+|A_a(Q,\theta)|+|A_a(Q/2,\theta)|+\mathbf 1_{a\equiv0}.
+\]
+Since $Q=kQ'$ and $Q/2=(k/2)Q'$, we have
+\[
+\sum_a|A_a(Q,\theta)|^2=V_{Q',k}(\theta),\qquad\sum_a|A_{\pm a}(Q/2,\pm\theta)|^2=V_{Q',k/2}(\pm\theta).
+\]
+If $k/2\ge M_0$, the hypothesis gives $\sum_a|D_a|^2\le4\delta(\frac14+1+\frac14)k^2Q'+4=6\delta k^2Q'+4$. If $k/2<M_0$, then $|D_a|\le k<2M_0$ for every $a$. As $k\le M'$, in both cases $(\sum_a|D_a|^2)^{1/2}\le(\sqrt6\,\delta^{1/2}+(2M_0+2)/M')M'Q'^{1/2}$. If $M'\ge M_0$, the hypothesis at $m=M'$ and the triangle inequality give the claim, since $1+\sqrt6<4$; if $M'<M_0$, the claim follows from the trivial bound $V^g_{Q',M'}\le M'^2Q'$.
+
+Now let $M'Q'<Q$. If $M'Q'\le Q/2$, then $g=\lambda$ on $[1,M'Q')$. Let $Q/2<M'Q'<Q$, so that $k/2<M'<k$, and $0<k-M'<k/2$. For every integer $j\ge1$ we have $\sum_a|A_a(jQ',\pm\theta)|^2=V_{Q',j}(\pm\theta)$, so the hypothesis and the trivial bound $V_{Q',j}\le j^2Q'$ give
+\[
+\Big(\sum_a|A_a(jQ',\pm\theta)|^2\Big)^{1/2}\le\big(\delta^{1/2}j+M_0\big)Q'^{1/2}.
+\]
+Here $D_a=\sum_{Q/2<n<M'Q',\ n\equiv a\,(Q')}(\lambda(Q-n)-\lambda(n))e(n\theta/Q')$. The substitution $n\mapsto Q-n$ maps $(Q/2,M'Q')$ onto $((k-M')Q',Q/2)$, so the part with $\lambda(Q-n)$ is $e(Q\theta/Q')\big(A_{-a}(Q/2,-\theta)-A_{-a}((k-M')Q',-\theta)\big)$ up to the term with $Q-n=(k-M')Q'$, and the part with $\lambda(n)$ is $A_a(M'Q',\theta)-A_a(Q/2,\theta)$ up to the term $n=Q/2$. Both terms lie in the class $0$. The triangle inequality in $\ell^2$ over the classes, with $j=k/2$, $k-M'$, $M'$, $k/2$, gives
+\[
+\Big(\sum_a|D_a|^2\Big)^{1/2}\le\big(2k\delta^{1/2}+4M_0\big)Q'^{1/2}+2\le\big(4\delta^{1/2}M'+4M_0+2\big)Q'^{1/2},
+\]
+since $2k<4M'$. If $M'\ge M_0$, the hypothesis at $m=M'$ and the triangle inequality give the claim; if $M'<M_0$, it follows from the trivial bound $V^g_{Q',M'}\le M'^2Q'$.
+\end{proof}
+
+Let $Q$ be a modulus at which one of Theorems~\ref{thm:TS}--\ref{thm:TGRH} gives $\sup_\theta V_{Q,M}(\theta)\le\eps x^2/Q$ for all $M\ge M_0$. By Proposition~\ref{prop:O}(ii), $g$ satisfies $\sup_\theta V^g_{Q,M}(\theta)\le(\eps^{1/2}+2/M)^2x^2/Q$ for the same $M$; by (ii) a bound of the same form holds for $g$ at every modulus $Q'\ge Q$ at which it holds for $\lambda$, and by (iii), if $Q$ is even, at every divisor $Q'$ of $Q/2$ at which it holds for $\lambda$, for every length $M'Q'$. Yet $R_g(Q)=Q-1$. So no argument whose only input about $\lambda$ is a bound for these twisted variances, at any such modulus and for any length, can show $|R(Q)|<Q-1$. Reflecting at $m_0Q$ instead of $Q$ gives the same conclusion for $R(m_0Q)$, with $2m_0$ in place of $2$ in (ii), for every fixed $m_0$. The function $g$ is not multiplicative, so this does not concern arguments that combine a variance bound with the multiplicativity of $\lambda$, such as those of Sections~\ref{sec:elementary}--\ref{sec:grh}.
+
+\section{Every large \texorpdfstring{$N$}{N} under GRH}\label{sec:grhall}
+
+For a completely multiplicative $f\colon\N\to\{\pm1\}$ and integers $K,s\ge1$ put
+\[
+\Phi_f(K,s)=\sum_{\substack{1\le b\le K\\(b,K)=1}}\Big(\sum_{0\le k<s}f(b+kK)\Big)^2.
+\]
+Trivially $\Phi_f(K,s)\le\varphi(K)s^2$. For $K\ge2$, $\Phi_f(K,s)=\sum_bA_b^2=\varphi(K)^{-1}\sum_\chi|S(\chi)|^2$ in the notation of Lemma~\ref{lem:classsum}, by part (i) of that lemma.
+
+\subsection{Two elementary lemmas}
+\begin{lemma}\label{lem:Hprime}
+Let $f\colon\N\to\{\pm1\}$ be completely multiplicative, let $d<d'$ be divisors of $N$, $t=N/d-N/d'$, and let $s$ be an integer with $2\le s\le d'/(d'-d)$. Then for each $\epsilon$
+\[
+|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|\ge t-1-s^{-2}\sum_{K\mid t}\Phi_f(K,s).
+\]
+\end{lemma}
+\begin{proof}
+For $1\le a\le t$ call the class $\{a+kt:0\le k<s\}$ broken if $f(n+t)\ne f(n)$ for some $n=a+kt$ with $0\le k\le s-2$. Such $n$ satisfy $n\le(s-1)t\le N/d'$, since $(s-1)(d'-d)\le d$, and $n=N/d'$ only if $a=t$. Distinct classes give distinct $n$, so by Lemma~\ref{lem:ref} at most $|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|+1$ classes are broken. On an unbroken class $f$ is constant, so
+\[
+s^2\,\#\{a\le t:\ \text{the class of $a$ is unbroken}\}\le\sum_{a=1}^t\Big(\sum_{0\le k<s}f(a+kt)\Big)^2=\sum_{K\mid t}\Phi_f(K,s);
+\]
+for the identity write $a=gb$ with $g=(a,t)$, so that $b\in[1,K]$ is coprime to $K=t/g$, and use $f(a+kt)=f(g)f(b+kK)$. Since at least $t-|B_N(\epsilon)\cap d\Z|-|B_N(\epsilon)\cap d'\Z|-1$ classes are unbroken, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:Mr}
+Let $S$ be a finite set of primes, $\ell=\sum_{p\in S}1/p$ and $\omega_S(n)=\#\{p\in S:p\mid n\}$. Let $X\ge1$, $E\subseteq[1,X)\cap\Z$ and $r,i\ge1$. Then
+\[
+\sum_{n\in E}\binom{\omega_S(n)}r\le\binom{r+i-1}r|E|+\frac{X\ell^{r+i}}{r!\,i!}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\omega\ge0$ be an integer. If $\omega<r+i$, then $\binom\omega r\le\binom{r+i-1}r$. If $\omega\ge r+i$, then $\binom\omega r\le\binom\omega r\binom{\omega-r}i=\binom{r+i}r\binom\omega{r+i}$. Moreover, for $j\ge1$, $\sum_{1\le n<X}\binom{\omega_S(n)}j=\sum_T\#\{1\le n<X:\prod_{p\in T}p\mid n\}\le X\sum_T\prod_{p\in T}p^{-1}\le X\ell^j/j!$, the sums running over the $j$-element subsets $T$ of $S$. So the left side is at most $\binom{r+i-1}r|E|+\binom{r+i}r\sum_{1\le n<X}\binom{\omega_S(n)}{r+i}$; apply the last bound with $j=r+i$ and use $\binom{r+i}r/(r+i)!=1/(r!\,i!)$.
+\end{proof}
+
+\subsection{Short sums of a character over primes}
+\begin{lemma}\label{lem:Gprime}
+Assume GRH. There is an absolute constant $C_\psi$ such that for $x\ge10$, every non-principal character $\chi$ modulo an integer $K\le x$, and all real $u,v$ with $(\log x)^2\le u<v\le2u\le x$,
+\[
+\Big|\sum_{u<p\le v}\chi(p)\Big|\le C_\psi u^{1/2}\log x.
+\]
+\end{lemma}
+\begin{proof}
+Let $\chi$ be induced by the primitive character $\chi^*$ modulo $q\mid K$, $q>1$. The sums over $p$ for $\chi$ and for $\chi^*$ differ by at most $\omega(K)\le2\log x\le2u^{1/2}\log x$, so we may assume $\chi=\chi^*$. Let $\psi(y,\chi)=\sum_{n\le y}\Lambda(n)\chi(n)$. For $y\ge2$ and every $T\ge2$ the truncated explicit formula \cite[Theorem~12.10]{MV07} gives
+\[
+\psi(y,\chi)=-\sum_{|\gamma|\le T}\frac{y^\rho}\rho-(1-\mathfrak a)\log y-b(\chi)+\sum_{k\ge1}\frac{y^{\mathfrak a-2k}}{2k-\mathfrak a}+O\Big(\frac yT\log^2(qyT)+\log y\Big),
+\]
+where $\rho=\beta+i\gamma$ runs over the nontrivial zeros of $L(s,\chi)$, $\mathfrak a\in\{0,1\}$ and $b(\chi)$ does not depend on $y$ (\cite{MV07} state it for $\psi_0$, which differs from $\psi$ by at most $\log y$). Let $u\le y\le v$, take $T=u$, and use this same $T$ in the formula at $y$ and at $u$. On subtracting, the terms with $b(\chi)$ cancel, the next two terms change by $O(1)$, and the error terms are $O(\log^2x)$, since $q,T\le x$ and $y\le2u$. Under GRH $\rho=\frac12+i\gamma$, so $|y^\rho-u^\rho|\le3u^{1/2}$ and $|\rho|\ge\max(\frac12,|\gamma|)$. The number of zeros with $j\le|\gamma|<j+1$ is $O(\log(q(j+2)))$ \cite[Chapter~16]{Dav}, so $\sum_{|\gamma|\le u}|\rho|^{-1}\ll\sum_{0\le j<u}\log(q(j+2))/(j+1)\ll\log u\log x$. As $u^{1/2}\ge\log x$, we obtain $|\psi(y,\chi)-\psi(u,\chi)|\ll u^{1/2}\log u\log x$ for $u\le y\le v$. The prime powers $p^k\le2u$ with $k\ge2$ contribute $O(u^{1/2})$, so the same bound holds for $\Theta(y)=\sum_{u<p\le y}\chi(p)\log p$, and partial summation,
+\[
+\sum_{u<p\le v}\chi(p)=\frac{\Theta(v)}{\log v}+\int_u^v\frac{\Theta(y)}{y\log^2y}\,dy,
+\]
+gives the claim.
+\end{proof}
+
+The factor $\log u\log x$, rather than $\log^2x$, is what allows ratios $s$ of size $(\log x)^{2+o(1)}$ in the next proposition.
+
+\subsection{Class sums at polylogarithmic ratio}
+\begin{proposition}\label{prop:Vprime}
+Assume GRH. There is $x_1$ such that for $x\ge x_1$, every integer $K\in[x^{1/3},x]$ and every integer $s$ with $(\log x)^2(\log\log x)^3\le s\le(\log x)^3$,
+\[
+\Phi_\lambda(K,s)\le\tfrac12\varphi(K)s^2.
+\]
+\end{proposition}
+\begin{proof}
+Write $\varphi=\varphi(K)$, $X=sK$ and $\mathcal U(y)=\#\{1\le m<y:(m,K)=1\}$. By inclusion--exclusion over the divisors of $\rad K$, every interval of length $y$ contains $y\varphi/K+\vartheta2^{\omega(K)}$ integers coprime to $K$, with $|\vartheta|\le1$; also $\mathcal U(X)=s\varphi$, and $2^{\omega(K)}\le\tau(K)=x^{o(1)}$. Here and below $o(1)$ refers to $x\to\infty$, uniformly in $K$ and $s$. For a character $\chi$ modulo $K$ let $S(\chi)=\sum_{n<X}\lambda(n)\overline\chi(n)$, as in Section~\ref{sec:elementary} with $f=\lambda$. Then $\Phi_\lambda(K,s)=\varphi^{-1}\sum_\chi|S(\chi)|^2$, and we must show $\sum_\chi|S(\chi)|^2\le\frac12\varphi^2s^2$.
+
+\emph{Parameters.} Let $P_v=s(7/6)^v$ and $I_v=(P_v,P_{v+1}]$ for $0\le v<V$, where $V=\lceil(e^6-1)\log s/\log(7/6)\rceil\le3000\log s$, and let $Q=P_V\in[s^{e^6},2s^{e^6}]$, so that $Q=x^{o(1)}$. Let $\mathcal P$ be the set of primes in $(s,Q]$ not dividing $K$, $L=\sum_{p\in\mathcal P}1/p$, and $w(n)=\#\{p\in\mathcal P:p\mid n\}$. By Mertens' theorem $\sum_{s<p\le Q}1/p\ge6-o(1)$, and $K$ has at most $\log x/\log s$ prime factors above $s$, with reciprocal sum at most $\log x/(s\log s)=o(1)$; so $L\ge6-o(1)$.
+
+\emph{Decomposition.} Since $\lambda(pm)=-\lambda(m)$,
+\[
+\sum_{n<X}\lambda(n)w(n)\overline\chi(n)=-\sum_{p\in\mathcal P}\overline\chi(p)M_\chi(X/p),\qquad M_\chi(y)=\sum_{m<y}\lambda(m)\overline\chi(m).
+\]
+For $p\in I_v$ write $M_\chi(X/p)=M_\chi(X/P_v)-\sum_{X/p\le m<X/P_v}\lambda(m)\overline\chi(m)$. This gives $S(\chi)=S_1(\chi)-S_2(\chi)+S_3(\chi)$, where
+\[
+S_1(\chi)=\sum_{n<X}\lambda(n)\Big(1-\frac{w(n)}L\Big)\overline\chi(n),\qquad S_2(\chi)=\frac1L\sum_{v<V}\pi_v(\chi)M_\chi\Big(\frac X{P_v}\Big),\qquad \pi_v(\chi)=\sum_{p\in I_v\cap\mathcal P}\overline\chi(p),
+\]
+and $S_3(\chi)=L^{-1}\sum_{v<V}\sum_{p\in I_v\cap\mathcal P}\sum_{X/p\le m<X/P_v}\lambda(m)\overline\chi(pm)$.
+
+\emph{The term $S_1$.} By orthogonality and the Cauchy--Schwarz inequality on each class $\{b+kK:0\le k<s\}$,
+\[
+\sum_\chi|S_1(\chi)|^2=\varphi\sum_b\Big|\sum_{k<s}\lambda(b+kK)\Big(1-\frac{w(b+kK)}L\Big)\Big|^2\le\frac{\varphi s}{L^2}\sum_{\substack{n<X\\(n,K)=1}}(w(n)-L)^2.
+\]
+For a squarefree $e$ composed of primes of $\mathcal P$, the integers $n<X$ coprime to $K$ and divisible by $e$ are the $en'$ with $n'<X/e$ coprime to $K$; there are $\mathcal U(X/e)=s\varphi/e+O(2^{\omega(K)})$ of them. Expanding the square,
+\[
+\sum_{\substack{n<X\\(n,K)=1}}(w(n)-L)^2=s\varphi\Big(L-\sum_{p\in\mathcal P}p^{-2}\Big)+O\big(Q^2L\,2^{\omega(K)}\big)\le(1+o(1))s\varphi L,
+\]
+because $s\varphi\ge x^{1/3-o(1)}$. Hence $\sum_\chi|S_1(\chi)|^2\le(1+o(1))\varphi^2s^2/L$.
+
+\emph{The term $S_3$.} If $p\in I_v$ and $X/p\le m<X/P_v$, then $n=pm$ lies in $J=[X,7X/6)$, and for each $n$ and each $p\mid n$ there is at most one such $m$. So $LS_3(\chi)=\sum_{n\in J}c_n\overline\chi(n)$, where the $c_n$ are real, do not depend on $\chi$, and satisfy $|c_n|\le w(n)$. Each class modulo $K$ meets $J$ in at most $s/6+1$ integers, and counting as above in the interval $J$ gives $\sum_{n\in J,\,(n,K)=1}w(n)^2\le(s\varphi/6)(L^2+L)+O(Q^22^{\omega(K)})$. By orthogonality and the Cauchy--Schwarz inequality,
+\[
+\sum_\chi|S_3(\chi)|^2\le\frac{\varphi}{L^2}\Big(\frac s6+1\Big)\sum_{\substack{n\in J\\(n,K)=1}}w(n)^2\le(1+o(1))\Big(1+\frac1L\Big)\frac{\varphi^2s^2}{36}\le\frac{\varphi^2s^2}{30}.
+\]
+
+\emph{The term $S_2$ for $\chi\ne\chi_0$.} Here $\chi_0$ is the principal character modulo $K$. Since $\chi(p)=0$ for $p\mid K$, $\pi_v(\chi)=\sum_{p\in I_v}\overline\chi(p)$, and Lemma~\ref{lem:Gprime} with $u=P_v\ge s$ gives $|\pi_v(\chi)|\le C_\psi P_v^{1/2}\log x$. Since $X/P_v\le X/s=K$, each class modulo $K$ contains at most one $m<X/P_v$, so $\sum_\chi|M_\chi(X/P_v)|^2=\varphi\,\mathcal U(X/P_v)\le\varphi^2s/P_v+\varphi2^{\omega(K)}$. By the Cauchy--Schwarz inequality over $v$,
+\[
+\sum_{\chi\ne\chi_0}|S_2(\chi)|^2\le\frac V{L^2}\sum_{v<V}C_\psi^2P_v\log^2x\Big(\frac{\varphi^2s}{P_v}+\varphi2^{\omega(K)}\Big)\le\frac{C_\psi^2V^2\varphi^2s\log^2x}{L^2}+\varphi x^{o(1)}=o(\varphi^2s^2),
+\]
+since $V\le3000\log s\le9000\log\log x$ and $s\ge(\log x)^2(\log\log x)^3$.
+
+\emph{The principal character.} $S(\chi_0)=\sum_{n<X,\,(n,K)=1}\lambda(n)$, and $|S(\chi_0)|\le\varphi s/10$ for large $x$, without GRH: otherwise Lemma~\ref{lem:Mred}(ii) applies with $\eta=1/10$, $z=X$, $d=K$ and $\mathfrak f=1$, which the first paragraph of the proof of Lemma~\ref{lem:Mfam} excludes.
+
+\emph{Conclusion.} For $\chi\ne\chi_0$, $|S(\chi)|^2\le\frac32|S_1(\chi)|^2+3|S_3(\chi)-S_2(\chi)|^2\le\frac32|S_1(\chi)|^2+6|S_2(\chi)|^2+6|S_3(\chi)|^2$. Summing over $\chi$ and using $L\ge6-o(1)$,
+\[
+\sum_\chi|S(\chi)|^2\le\Big(\frac14+\frac6{30}+\frac1{100}+o(1)\Big)\varphi^2s^2\le\frac12\varphi^2s^2.\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:grhall}}
+Let $N$ be large, $x=N$, $N=2^am$ with $m$ odd, and let $s_*$ be the largest power of two with $s_*\le S_x=(\log x)^{1/502}$; then $s_*\ge s_0$.
+
+\emph{The case $\Lambda_{s_*}(m)\le\eta_0$.} Under GRH, $\cB^+(X;\kappa,M)$ is empty for large $X$ and the character $\chi^*_Z$ does not exist for large $Z$ (Section~\ref{sec:grh}). So $\cE'_x=\emptyset$ for large $x$, and the lower bound for $d^*_x$ in Lemma~\ref{lem:Ecount}(ii) is not needed. Theorem~\ref{thm:graded} with $s=s_*$ gives $|R(N)|\le(1-s_*^{-1003})N\le(1-(\log N)^{-2})N$, since $s_*\le(\log N)^{1/502}$ and $1003/502<2$.
+
+\emph{The case $\Lambda_{s_*}(m)>\eta_0$.} Fix $\epsilon$. All $o(1)$ refer to $x\to\infty$.
+
+\emph{Step 1: many small prime factors.} By Lemma~\ref{lem:light}(iii), for some $j$ the primes of $I_j(s_*)$ dividing $m$ have reciprocal sum at least $\log(0.4\eta_0/\eps)\ge\log40$, as $\eps\le\eta_0/100$. The prime factors $p>\log x$ of $m$ number at most $\log x/\log\log x$, so their reciprocal sum is at most $1/\log\log x$. Since $\log s_*\ge\eps^{-220}$ and $\log s_*\ge(\log\log x)/502-\log2$, we have $\log P_2(s_*)=256\eps(\log s_*)^2\ge256\eps^{-219}\log s_*>\log\log x$, so for $j\ge2$ every prime of $I_j(s_*)$ exceeds $\log x$. Hence $j=1$: the primes of $m$ in $I_1(s_*)=[s_*^{\eps},s_*]$ have reciprocal sum greater than $3$.
+
+\emph{Step 2: pairs of close divisors.} Put $P=s_*^{\eps}\ge(\log x)^{\eps/503}$ and
+\[
+r=\lceil1060/\eps\rceil,\qquad s=\lceil(\log x)^2(\log\log x)^3\rceil.
+\]
+Choose a set $S$ of primes of $m$ in $[P,s_*]$ with $\ell=\sum_{p\in S}1/p\in[1,1.01]$, which is possible since $1/p\le P^{-1}$ for these primes. Let $\mathcal D$ be the set of products of $r$ distinct primes of $S$, and $W=\sum_{d\in\mathcal D}1/d$. Every $d\in\mathcal D$ divides $m$, and $P^r\le d\le s_*^r$, where $P^r\ge(\log x)^{1060/503}$ and $s_*^r=x^{o(1)}$. Expanding $\ell^r$ over the $r$-tuples of primes of $S$, the tuples with a repeated entry contribute at most $\binom r2\ell^{r-1}/P$, so $r!\,W\ge\ell^r-r^2\ell^{r-1}/P\ge\ell^r/2$.
+
+Put $y_h=P^r(1+\frac1{2s})^h$ for $h\ge0$, and let $h_0$ be the least $h$ with $y_h>s_*^r$; then $h_0\le1+3sr\log s_*\le sr\log\log x$, and each $d\in\mathcal D$ lies in one of the bins $[y_h,y_{h+1})$, $h<h_0$. Let $z_h$ be the number of elements of $\mathcal D$ in the bin $h$, list them as $e_1<\dots<e_{z_h}$, and form the pairs $(e_i,e_{z_h+1-i})$, $1\le i\le\lfloor z_h/2\rfloor$; each $d\in\mathcal D$ lies in at most one pair. A pair $d<d'$ in the bin $h$ has $d'-d<y_h/(2s)\le d/(2s)$, so $d'/(d'-d)>2s$, and $t_{d,d'}=N/d-N/d'=N(d'-d)/(dd')\ge N(d'-d)/(1.01y_h^2)$. As the $e_i$ are distinct integers, the pairs in the bin $h$ have $\sum(d'-d)\ge\sum_{i\le z_h/2}(z_h+1-2i)=\lfloor z_h/2\rfloor\lceil z_h/2\rceil\ge z_h(z_h-1)/4$. Moreover $\sum_hz_h/y_h\ge W$ and $\sum_hz_h/y_h^2\le1.01\sum_{d\in\mathcal D}d^{-2}\le1.01W/P^r$. The Cauchy--Schwarz inequality over the $h_0$ bins gives
+\[
+\sum_{\text{pairs}}t_{d,d'}\ge\frac N{4.04}\sum_{h<h_0}\frac{z_h^2-z_h}{y_h^2}\ge\frac N{4.04}\Big(\frac{W^2}{h_0}-\frac{1.01W}{P^r}\Big)\ge\frac{NW^2}{8.08\,h_0},
+\]
+because $P^r\ge(\log x)^{2.1}$ while $h_0/W\le2r!\,sr\log\log x=(\log x)^{2+o(1)}$.
+
+\emph{Step 3: each pair gives breaks.} Let $d<d'$ be a pair and $t=t_{d,d'}$. Then $s\le d'/(d'-d)$, and every divisor $K$ of $t$ satisfies $K\le t<x$. Proposition~\ref{prop:Vprime} gives $\Phi_\lambda(K,s)\le\frac12\varphi(K)s^2$ for $K\ge x^{1/3}$, and $\Phi_\lambda(K,s)\le\varphi(K)s^2$ for every $K$. As $\sum_{K\mid t}\varphi(K)=t$, Lemma~\ref{lem:Hprime} gives
+\[
+|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|\ge\frac t2-\tau(t)x^{1/3}-1.
+\]
+There are at most $|\mathcal D|\le s_*^r=x^{o(1)}$ pairs and $\tau(t)=x^{o(1)}$, while $NW^2/h_0\ge N(\log x)^{-3}$. Each $d\in\mathcal D$ lies in at most one pair, and $d\mid n$ exactly when the $r$ primes of $d$ divide $n$, so
+\[
+\sum_{n\in B_N(\epsilon)}\binom{\omega_S(n)}r=\sum_{d\in\mathcal D}|B_N(\epsilon)\cap d\Z|\ge\sum_{\text{pairs}}\big(|B_N(\epsilon)\cap d\Z|+|B_N(\epsilon)\cap d'\Z|\big)\ge\frac{NW^2}{16.2\,h_0}.
+\]
+
+\emph{Step 4: multiplicity.} Let $i=\lceil3\log\log x/\log\log\log x\rceil$ and $k=\binom{r+i-1}r\le(r+i)^r\le(\log\log x)^r$. Since $\log i!\ge i\log(i/e)=(3-o(1))\log\log x$ and $h_0\le(\log x)^{2+o(1)}$, we have $i!\ge130\,r!\,h_0\,1.01^i$. Together with $\ell^{r+i}\le\ell^{2r}1.01^i\le4(r!)^2W^2\,1.01^i$ this gives $N\ell^{r+i}/(r!\,i!)\le NW^2/(32.5\,h_0)$. Lemma~\ref{lem:Mr} with $X=N$ and $E=B_N(\epsilon)$ now gives
+\[
+k|B_N(\epsilon)|\ge\Big(\frac1{16.2}-\frac1{32.5}\Big)\frac{NW^2}{h_0}\ge\frac{NW^2}{32.4\,h_0}.
+\]
+
+\emph{Conclusion.} Since $W\ge\ell^r/(2r!)\ge1/(2r!)$, $h_0\le sr\log\log x\le2r(\log x)^2(\log\log x)^4$ and $k\le(\log\log x)^r$,
+\[
+2|B_N(\epsilon)|\ge\frac{2NW^2}{32.4\,h_0k}\ge\frac N{64.8\,(r!)^2h_0k}\ge\frac{N}{129.6\,r(r!)^2(\log x)^2(\log\log x)^{r+4}}.
+\]
+This holds for both $\epsilon$, and Lemma~\ref{lem:Rformula} gives
+\[
+|R(N)|=N-1-2\min_\epsilon|B_N(\epsilon)|\le\big(1-c(\log N)^{-2}(\log\log N)^{-r-4}\big)N,\qquad c=\frac1{130\,r(r!)^2}.
+\] The first case gives a larger saving. This proves Theorem~\ref{thm:grhall}. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{CK} K. A. Corr\'adi and I. K\'atai, \emph{Some problems concerning the convolutions of number-theoretical functions}, Arch. Math. (Basel) \textbf{20} (1969), 24--29.
+
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics \textbf{74}, Springer, New York, 2000.
+
+\bibitem{Dav37} H. Davenport, \emph{On some infinite series involving arithmetical functions (II)}, Quart. J. Math. Oxford Ser. \textbf{8} (1937), 313--320.
+
+\bibitem{DGK} J.-M. De Koninck, L. Germ\'an and I. K\'atai, \emph{On the convolution of the Liouville function under the existence of Siegel zeros}, Lith. Math. J. \textbf{55} (2015), 331--342.
+
+\bibitem{Gal} P. X. Gallagher, \emph{A large sieve density estimate near $\sigma=1$}, Invent. Math. \textbf{11} (1970), 329--339.
+
+\bibitem{GS07} A. Granville and K. Soundararajan, \emph{Large character sums: pretentious characters and the P\'olya--Vinogradov theorem}, J. Amer. Math. Soc. \textbf{20} (2007), 357--384.
+
+
+\bibitem{KMT} O. Klurman, A. P. Mangerel and J. Ter\"av\"ainen, \emph{Multiplicative functions in short arithmetic progressions}, Proc. Lond. Math. Soc. (3) \textbf{127} (2023), 366--446; arXiv:1909.12280.
+
+\bibitem{Kri} K. Krishnamoorthy, \emph{On a conjecture of Corr\'adi and K\'atai}, preprint, arXiv:2608.13266.
+
+\bibitem{Man24} A. P. Mangerel, \emph{On a Goldbach-type problem for the Liouville function}, Int. Math. Res. Not. IMRN \textbf{2024}, no.~16, 11865--11877.
+
+\bibitem{Man24b} A. P. Mangerel, \emph{On Shusterman's Goldbach-type problem for sign patterns of the Liouville function}, preprint, arXiv:2412.17199.
+
+\bibitem{Man26} A. P. Mangerel, \emph{On a rigidity property for quadratic Gauss sums}, Mathematika \textbf{72} (2026), e70061.
+
+\bibitem{MR} K. Matom\"aki and M. Radziwi\l\l, \emph{Multiplicative functions in short intervals}, Ann. of Math. (2) \textbf{183} (2016), 1015--1056.
+
+\bibitem{Men} L. Meng, \emph{All four Liouville sign patterns occur in the binary decompositions of every integer $N\ge11$}, preprint (2026), \url{https://escholarship.org/uc/item/7945n3rh}.
+
+\bibitem{MV07} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Stud. Adv. Math. 97, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{Pou} B. Pouly, \emph{Reflected sign patterns of the Liouville function at every large total}, preprint hexagon:2610.00350v1 (2026), \url{https://hexagonmath.org/pdf/2610.00350v1}.
+
+\bibitem{Sie}C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper}, Acta Arith. \textbf{1} (1935), 83--86.
+
+\bibitem{Tit} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, Oxford, 1986.
+
+\bibitem{Wir} E. Wirsing, \emph{Das asymptotische Verhalten von Summen \"uber multiplikative Funktionen.~II}, Acta Math. Acad. Sci. Hungar. \textbf{18} (1967), 411--467; doi:10.1007/BF02280301.
+
+\end{thebibliography}
+
+\end{document}

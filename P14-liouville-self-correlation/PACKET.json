@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "paper_id": "P14-liouville-self-correlation",
+  "public_directory": "P14-liouville-self-correlation",
+  "public_repository": "https://github.com/soke91/arithmetic-convolution-fields",
+  "source_snapshot": "21de55cbfab3d0bae9d5909c3e3fdf8ac8090b1b",
+  "paper_source": "P14-liouville-self-correlation.tex",
+  "paper_pdf": "P14-liouville-self-correlation.pdf",
+  "paper_files": [
+    {
+      "path": "P14-liouville-self-correlation.tex",
+      "sha256": "89d52cf3a238478ff80c78cfab9bbc4904ebc72be8a5fb1e49d2626ae2003b94",
+      "imported_from": "generations/v3/paper/liouville_self_correlation.tex",
+      "source_commit": "21de55cb"
+    },
+    {
+      "path": "P14-liouville-self-correlation.pdf",
+      "sha256": "cb4d8570e0649dd6d7d8e92e5a9d00b4d97f0d2ae8550f203a0a1a64506157c7",
+      "imported_from": "pdflatex x3 of the .tex in texlive/texlive:latest-small (errors 0, undefined 0, overfull 0, 36 pp.)",
+      "source_commit": "21de55cb"
+    }
+  ],
+  "projection_sources": [
+    "generations/v3/paper/liouville_self_correlation.tex"
+  ],
+  "artifacts": [],
+  "formalization": {
+    "status": "library-in-packet",
+    "note": "A standalone Lean 4 / mathlib v4.33.1 project (lean/) formalizing the elementary steps of the paper: the reduction of R(N) to coprime pairs, the divisor tower, the reflection and two-reflection identities, the class-sum inequalities and their arithmetic, the digit-lemma ingredients and the index bound T(b) = b!, the Euler-factor and last-range bounds, the class splitting and Markov count for the almost-all-multiples corollary, the reflected function of Proposition 10.13, and the binomial and counting steps of Lemma 11.2. No sorry; axioms in lean/axioms.txt (propext, Classical.choice, Quot.sound only). Analytic inputs enter only as explicit hypotheses; no main theorem is formalized, and lean/README.md states the boundary statement by statement.",
+    "files": [
+      {
+        "path": "lean/LiouvilleCK/Basic.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/Basic.lean",
+        "sha256": "bfb1b2d1b5bd62590cd853beb5d5cd5a0fa909b34a388c2ef30d1ead7b6ac678"
+      },
+      {
+        "path": "lean/LiouvilleCK/Family.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/Family.lean",
+        "sha256": "2d2968956f403b621dbac33f4993c0c39ee276a3ff8a9206b90102fbad404a81"
+      },
+      {
+        "path": "lean/LiouvilleCK/Multiplicity.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/Multiplicity.lean",
+        "sha256": "52b31d52532c040ee61722f6c5bcc0e6e5239e4db6ed6b3c1f5cfe5f623d464a"
+      },
+      {
+        "path": "lean/LiouvilleCK.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK.lean",
+        "sha256": "8f63127c270e93ad0a3c41b611cedfd9c50635fee4d077699b74cb7c1a152722"
+      },
+      {
+        "path": "lean/Axioms.lean",
+        "source": "generations/v3/lean_p14/Axioms.lean",
+        "sha256": "792c00abd4c919914c23c714e3d50a55efcb788f75897706359d6478a09356db"
+      },
+      {
+        "path": "lean/axioms.txt",
+        "source": "generations/v3/lean_p14/axioms.txt",
+        "sha256": "bd2951e496f235bbf3b606f811074c80cb941f1c94a8ca31c3bb9b7b3f099b94"
+      },
+      {
+        "path": "lean/lean-toolchain",
+        "source": "generations/v3/lean_p14/lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      {
+        "path": "lean/lakefile.toml",
+        "source": "generations/v3/lean_p14/lakefile.toml",
+        "sha256": "fff4df63d04b58aa705b1d712f0af863a8a6cd168989877b3d94c54353984a0b"
+      },
+      {
+        "path": "lean/lake-manifest.json",
+        "source": "generations/v3/lean_p14/lake-manifest.json",
+        "sha256": "9010d47e8f27e84d86acb2c56e2c6e63b8ff4427f9b21410f0dc61ec860b09e6"
+      },
+      {
+        "path": "lean/README.md",
+        "source": "generations/v3/lean_p14/README.md",
+        "sha256": "51253e15ac029cc518c515a353b2df6b8c01cd12d0d9e81fe90f877dcc3d3b9b"
+      }
+    ]
+  }
+}
