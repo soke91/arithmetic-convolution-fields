@@ -1,0 +1,11 @@
+constants done 22.5s; c monotone: {'zeros_stripped_at_0': 1, 'zeros_stripped_at_1/5': 6, 'roots_of_rest_in_[0,1/5]': 0, "sign_c'(1/10)": -1, 'nonincreasing_on_[0,1/5]': True}; 2C2 >= 1.32032: True
+point L=41.6137 F [0.000249208,0.000267886] main 0.0458206 minor 0.0291493 box 0.0163896 long 3.211e-05
+point L=42.8328 F [0.00239573,0.00241318] main 0.0477601 minor 0.0290167 box 0.016317 long 3.065e-05
+point L=50 F [0.00371997,0.00373501] main 0.0480229 minor 0.0283335 box 0.0159427 long 2.672e-05
+point L=100 F [0.0077278,0.00773588] main 0.0480232 minor 0.0257532 box 0.0145276 long 1.454e-05
+point L=1000 F [0.0157992,0.0158003] main 0.0480233 minor 0.0205541 box 0.011668 long 1.959e-06
+tail [1000, inf): F >= 0.0157826  main >= 0.0480233  pass=True
+tail [42.83, inf) (reported only): F >= 0.001805 pass=True
+compact [42.83, 1000]: {"cells_initial": 6303, "cells_final": 6303, "bisections": 0, "min_rel": 0.05011976292989405, "min_rel_at": [42.83, 42.851415], "min_F": 0.0023936610968716817, "min_F_at": [42.83, 42.851415], "fails": [], "seconds": 82.43693494796753}
+secondary [41.614, 42.83]: {"cells_initial": 58, "cells_final": 58, "bisections": 0, "min_rel": 0.005457928106347042, "min_rel_at": [41.614, 41.634807], "min_F": 0.00025009157780052664, "min_F_at": [41.614, 41.634807], "fails": [], "seconds": 0.7327244281768799}
+PASS primary (L >= 42.83): True; PASS secondary (L >= 41.614): True; 106s

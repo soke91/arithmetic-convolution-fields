@@ -1,0 +1,1094 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\what}{\hat w_0}
+\newcommand{\sumstar}{\sideset{}{^*}\sum}
+\DeclareMathOperator{\re}{Re}
+
+\title{Small prime summands in the binary and ternary Goldbach problems}
+
+\author{Youngrok Lee}
+\address{Independent researcher, Republic of Korea. ORCID: \href{https://orcid.org/0009-0005-0409-5267}{0009-0005-0409-5267}}
+
+\subjclass[2020]{11P32 (primary); 11N05, 11N36, 11M26}
+\keywords{Goldbach problem, small prime, generalized Riemann hypothesis, circle method, short intervals, pair correlation, linear sieve}
+
+\begin{document}
+
+\begin{abstract}
+For an even integer $N$ let $p(N)$ be the least odd prime $p$ such that $N-p$ is prime, and $p(N)=\infty$ if there is none. We prove an unconditional inequality that bounds the number of even $N\in(X,2X]$ with $p(N)>P$ by mean squares of primes in short intervals in residue classes to moduli $q\le P^{1/6}$; the reduction requires no minor-arc estimate at scale $X$. Assuming the Generalized Riemann Hypothesis (GRH) it gives $p(N)\le\xi(N)(\log N)^2$ for almost all even $N$, for every function $\xi(N)\to\infty$. Assuming in addition a pair-correlation bound for the zeros of each Dirichlet $L$-function it gives $p(N)\le\xi(N)\log N\log\log N$, and this order cannot be lowered. Any bound $p(N)\le(\log N)^{2-\delta}$ for almost all $N$ implies that almost all intervals $(y,y+(\log y)^{2-\delta}]$ contain a prime.
+
+For the ternary problem we prove, assuming GRH, that every sufficiently large odd $N$ is a sum $p_1+p_2+p_3$ of primes with $p_3\le C(\log N\log\log N)^4$. With explicit constants: assuming GRH, every odd $N\ge7$ is $p_1+p_2+p_3$ with $p_3\le 10^{7.5}(\log N\log\log N)^4$. The explicit form rests on a computer-assisted verification in interval arithmetic. Assuming GRH we also obtain a third summand that is a product of at most three primes below $(\log N)^{3.13}$, and one that is a prime or a product of two primes below $(\log N)^{3.73}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The least Goldbach prime}
+For even $N\ge4$ let $p(N)$ be the least odd prime $p$ such that $N-p$ is prime, and $p(N)=\infty$ if there is none. For $X$ large and $P\ge2$ put
+\[
+E_P(X)=\#\{N\in(X,2X]:\ N\text{ even},\ p(N)>P\}.
+\]
+Prachar \cite{Pr65} proved that almost all even $N$ have $p(N)\le N^{1-\lambda}$ for some $\lambda>0$, and Wolke and Zhan \cite{WZ} obtained $p(N)\le N^{1/3+\eps}$ for almost all $N$. Under GRH, Dufner \cite{Du} obtained a bound $p(N)\le(\log N)^{C}$ for almost all $N$, with $C>44$. Under GRH, Prachar \cite{Pr64} showed that almost all $n$ are of the form $p+m$ with $m<(\log p)^{2+\eps}$, where $m$ is not required to be prime. A union bound (Proposition~\ref{prop:elementary}(a) below) shows that $p(N)>c\log N\log\log N$ for a positive proportion of $N$ whenever $c<\tfrac12$.
+
+Fix $w\in C_c^\infty((\tfrac14,1))$ with $0\le w\le1$ and $w\not\equiv0$, and put $\hat w_0=\int w$. For a Dirichlet character $\chi$ modulo $q$ let
+\[
+\psi_w(x,\chi)=\sum_n\Lambda(n)\chi(n)\,w\Big(\frac{n-x}{P}\Big),\qquad
+V_\chi(X,P)=\int_X^{2X}\big|\psi_w(x,\chi)-\delta_\chi\hat w_0P\big|^2\,dx,
+\]
+where $\delta_\chi=1$ if $\chi$ is principal and $\delta_\chi=0$ otherwise. Let $\tau(\chi)$ be the Gauss sum.
+
+\begin{theorem}\label{thm:C}
+Let $X$ be large, $\cL=\log X$, $\cL^{1/2}\le P\le X^{1/4}$, $L=\log P$ and $1\le Q\le P^{1/6}$. For every $A>0$,
+\[
+E_P(X)\ll_{A,w}X\Big(\frac{\cL L}{P}+L^{-A}+\frac1Q+P^{-1/6}\Big)+\frac1{P^2}\sum_{q\le Q}\frac{\mu^2(q)}{\varphi(q)^3}\sum_{\chi\bmod q}|\tau(\chi)|^2\,V_\chi(X,P).
+\]
+The implied constant is not effective.
+\end{theorem}
+
+Since $\sum_{\chi\bmod q}|\tau(\chi)|^2=\varphi(q)^2$ for squarefree $q$, the last term is at most a constant times $P^{-2}\log(2Q)\max_{q\le Q,\ \chi\bmod q}V_\chi(X,P)$. The proof expands $\sum_N(R(N)-A(N))^2$, where $R(N)$ is a smoothed count of representations $N=m+n$ with $m\le P$ and $A(N)$ its expected size, over the shifts $h=m_1-m_2$. The shifts satisfy $|h|<P$, the averaged prime-pair problem at scale $P$ is handled by a circle-method lemma of Lavrik type, the upper-bound sieve controls the $L^2$ mass of the prime-pair errors at these shifts, and a Gauss-sum identity converts what remains into the variances $V_\chi$. The main term cancels exactly.
+
+\begin{corollary}\label{cor:C1}
+Assume GRH for every Dirichlet $L$-function. For every function $\xi(N)\to\infty$ we have $p(N)\le\xi(N)(\log N)^2$ for all even $N$ outside a set of density zero. For $1\le\xi\le\log X$ and every $A>0$, at most $\ll_AX(\xi^{-1/2}+(\log\xi\cL^2)^{-A})$ even $N\in(X,2X]$ satisfy $p(N)>\xi\cL^2$, where $\cL=\log X$.
+\end{corollary}
+
+At height $X$ the proof uses only the characters of modulus $q\le Q(X)$, where $Q(X)$ may tend to infinity arbitrarily slowly. By Remark~\ref{rem:height} it suffices to know their zeros up to height $X^{1+\eps}$, and finitely many zeros off the critical line for each character do no harm; the implied constants then depend on $\chi$.
+
+For a primitive character $\chi$ let $\gamma$ run over the ordinates of the non-trivial zeros of $L(s,\chi)$, with multiplicity, and put
+\[
+F_\chi(X,T)=\sum_{|\gamma|,|\gamma'|\le T}X^{i(\gamma-\gamma')}\frac{4}{4+(\gamma-\gamma')^2}.
+\]
+For $\chi=1$ this is Montgomery's function \cite{Mo73}, and the bound assumed below for $\chi=1$ follows from his pair-correlation conjecture.
+
+\begin{corollary}\label{cor:C2}
+Assume that for every primitive Dirichlet character $\chi$, the zeros of $L(s,\chi)$ satisfy GRH and $F_\chi(X,T)\ll_\chi T\log T$ for $X^{\eps}\le T\le X$ and all large $X$, for some $\eps\in(0,\frac1{10})$. Then for every function $\xi(N)\to\infty$ we have $p(N)\le\xi(N)\log N\log\log N$ for all even $N$ outside a set of density zero.
+\end{corollary}
+
+No uniformity in $q$ is assumed. By part (a) of the next proposition the order $\log N\log\log N$ in Corollary~\ref{cor:C2} cannot be lowered. Part (b) shows that an exponent below $2$ in Corollary~\ref{cor:C1}, under any hypothesis, would give primes in almost all short intervals of the corresponding length under the same hypothesis; on the Riemann Hypothesis alone the best known length is $\xi(\log y)^2$, by Selberg \cite{Se43}.
+
+\begin{proposition}\label{prop:elementary}
+Let $X$ be large.
+\begin{enumerate}[label=(\alph*)]
+\item For every fixed $c\in(0,\frac12)$, at least $(1-2c-o(1))X/2$ even $N\in(X,2X]$ satisfy $p(N)>c\log N\log\log N$.
+\item For $P\le X/2$, the number of integers $y\in(X,2X-P-2]$ such that $(y,y+P]$ contains no prime is at most $2E_P(X)$.
+\item For $P\le X/2$ and $b\in\{1,2\}$, the number of integers $y\in(X,2X-P-6]$ such that $(y,y+P+3]$ contains no prime $\equiv b\pmod 3$ is at most $6E_P(X)+6\pi(2X)$.
+\end{enumerate}
+\end{proposition}
+
+By (c), a bound $E_P(X)=o(X)$ forces almost all intervals of length $P+3$ to contain primes in both reduced classes modulo $3$, so information on $\zeta$ alone cannot suffice for any finite exponent unless it also gives this.
+
+\subsection{A small prime in the ternary problem}
+Vinogradov's theorem represents every large odd $N$ as $p_1+p_2+p_3$; Deshouillers, Effinger, te Riele and Zinoviev \cite{DETZ} showed that under GRH every odd $N>5$ is a sum of three primes. Unconditionally one of the summands can be taken below $N^{11/400+\eps}$ \cite{Cai}. Under the Riemann Hypothesis every interval $(x,x+C(\log x)^2]$ contains a sum of two primes (K\'atai \cite{Ka67}, Montgomery and Vaughan \cite{MV75}), and the constant $C=123$ is admissible \cite{CH}; for odd $N$ this gives $N=p_1+p_2+m$ with an odd $m\ll(\log N)^2$, but $m$ need not be prime. Harm \cite{Ha} states, under GRH, an asymptotic formula for the number of representations $N=p_1+p_2+p_3$ with $p_3\le(\log N)^{4+\eps}$ and $p_1$ in a short interval. Theorem~\ref{thm:T4} below has the smaller bound $(\log N\log\log N)^4$ for $p_3$ and gives the existence of a representation; with $p_3$ up to $U$ for any $U$ with $(\log N\log\log N)^4=o(U)$ and $U\le N^{1/2}$ the same proof gives an asymptotic formula for a weighted count with $p_1,p_2\in(0.3N,0.6N)$ (Corollary~\ref{cor:T4asym}).
+
+\begin{theorem}\label{thm:T4}
+There are absolute constants $C_0,C$ with the following property. Let $N$ be a sufficiently large odd integer and assume GRH for every Dirichlet $L$-function of modulus at most $C_0(\log N\log\log N)^2$. Then $N=p_1+p_2+p_3$ with primes $p_1,p_2\in(0.3N,0.6N)$ and a prime $p_3\le C(\log N\log\log N)^4$.
+\end{theorem}
+
+Siegel--Walfisz is not used, and $C_0$, $C$ and the threshold for $N$ can be computed. With explicit constants:
+
+\begin{theorem}\label{thm:T4E}
+Let $N\ge N_0=e^{41.614}$ be odd, $\cL=\log N$, $\ell=\log\cL$ and $U=10^{7.5}(\cL\ell)^4$. Assume GRH for every Dirichlet $L$-function of modulus at most $9.6\cdot10^3(\cL\ell)^2$, including $\zeta(s)$. Then $N=p_1+p_2+p_3$ with primes $p_1,p_2\in(0.4N,0.6N)$ and a prime $p_3\in(U/4,U)$.
+\end{theorem}
+
+Since $N_0<1.2\cdot10^{18}$ and the binary Goldbach conjecture has been verified up to $4\cdot10^{18}$ \cite{OHP}, we obtain:
+
+\begin{corollary}\label{cor:T4E}
+Assume GRH. Every odd $N\ge7$ is $p_1+p_2+p_3$ with primes $p_i$ and $p_3\le10^{7.5}(\log N\log\log N)^4$.
+\end{corollary}
+
+The proof of Theorem~\ref{thm:T4E} reduces the claim to the positivity of an explicit function $F(\log N)$ on $[41.614,\infty)$. That positivity was verified by two independent interval-arithmetic programs (Section~\ref{sec:explicit} and Appendix~\ref{app:constants}). At $N_0$ the certified lower bound for $F$ is $0.53\%$ of the main term, and at $N=4\cdot10^{18}$ it is $5.0\%$.
+
+Write $P_r$ for a product of at most $r$ primes.
+
+\begin{theorem}\label{thm:almostprimes}
+Let $N$ be a sufficiently large odd integer and $k>2$. Assume GRH for every Dirichlet $L$-function of squarefree modulus less than $(\log N)^{k-2}$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $r\ge2$, $\Lambda_r=r+1-\log\big(4/(1+3^{-r})\big)/\log3$, and $k>2\Lambda_r/(\Lambda_r-1)$. Then $N=p_1+p_2+m$ with primes $p_1,p_2\in(0.3N,0.6N)$ and a squarefree $m$ with $\frac14(\log N)^k<m<(\log N)^k$, $\Omega(m)\le r$, all of whose prime factors exceed $(\log N)^{c}$, where $c=c(k,r)>0$. For $r=3$ the condition is $k>3.1291500681\ldots$; in particular $k\ge3.129151$ suffices.
+\item If $k\ge3.7285$, then $N=p_1+p_2+m$ with primes $p_1,p_2\in(0.3N,0.6N)$ and $\frac14(\log N)^k<m<(\log N)^k$ either a prime or a product of two distinct primes, all prime factors of $m$ being at least $(\log N)^{0.09k}$.
+\item If $k\ge3.7032$, the conclusion of (b) holds with primes $p_1,p_2$ not restricted to $(0.3N,0.6N)$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) uses Chen's upper bound for the number of representations of an even number as a sum of two primes \cite{Chen78}. The threshold in (a) is the closed form obtained from Richert's weights with the parameter $v=4$; optimising $v$ numerically gives $k>3.0922$ for $r=3$ (Remark~\ref{rem:A1numerics}). The thresholds in (b) and (c) come from a numerical optimisation described in Section~\ref{sec:almostprimes}.
+
+The prime summand $p_3$ in Theorem~\ref{thm:T4} and Goldbach numbers in short intervals are linked by an elementary observation.
+
+\begin{proposition}\label{prop:converse}
+Let $U(N)\ge3$. If every large odd $N$ is $p_1+p_2+p_3$ with primes $p_i$ and $p_3\le U(N)$, then for every large even $M$ the interval $[M+1-U(M+1),M]$ contains a sum of two primes.
+\end{proposition}
+
+So a bound $p_3\le(\log N)^\theta$ for all large odd $N$ gives sums of two primes in all intervals of length $(\log N)^\theta$, and a bound with $\theta<2$ would improve the results of K\'atai and Montgomery--Vaughan quoted above.
+
+\subsection{Relation to earlier work and the methods}
+For $q=1$ the expansion behind Theorem~\ref{thm:C} is the dual of Goldston's treatment of sums of two primes in short intervals \cite{Go90}, in which the variable of size $P$ is a shift of $N$. Goldston also proved, under the Riemann Hypothesis and a form of the pair-correlation conjecture for $\zeta$, that every interval $[N,N+(2+\eps)\log N]$ contains a sum of two primes, and his argument contains the analogue of Proposition~\ref{prop:elementary}(b) for short intervals. Languasco \cite{La98} and Languasco and Perelli \cite{LP94,LP96} studied sums of two primes in short intervals under RH and hypotheses on the pair correlation of zeros of $\zeta$ and of Dirichlet $L$-functions. For $q=1$ the passage from pair correlation to the variance of primes in short intervals is due to Heath-Brown \cite{HB82} and Goldston and Montgomery \cite{GM87}, and Bui, Keating and Smith \cite{BKS} treat the Selberg class; Lemma~\ref{lem:Z} is the form we need, for each fixed character.
+
+The proof of Theorem~\ref{thm:T4} is a circle-method argument at the scale $U$ of the small prime, with two inputs. The first, Lemma~\ref{lem:G}, bounds the exponential sum over primes $m\sim U$ near $a/q$ with a saving of a square root of $q(1+|\beta|U)$ under GRH; it comes from the explicit formula, in which the oscillation of the zeros is used through Plancherel's theorem and the zero-counting function. The second is a mean-square bound for the long prime sums near rationals of small denominator (Lemma~\ref{lem:LMS}), which follows from Selberg's mean-square estimate for primes in short intervals, extended to characters \cite{Se43,Pr76,SV77}. The loss in Theorem~\ref{thm:T4} is the product of the GRH error for the small sum and the $L^2$ mass $\int_0^1|S|^2\asymp N\log N$ of the long sum.
+
+For Theorem~\ref{thm:almostprimes} the small variable $m$ is sifted. Lemma~\ref{lem:T1} gives, under GRH, the number of representations $N=p_1+p_2+m$ with $d\mid m$, summed with smooth weights over $m\sim U$, with level of distribution $U^{1-2/k-o(1)}$. Its proof has no minor arcs: after detecting $d\mid m$ by additive characters only the rationals with denominator dividing $d$ occur. Richert's weights give (a). For (b) we use Chen's switching principle \cite{Chen73} at a second scale: the sets of $m$ with three or four prime factors are bounded through an upper bound for the binary problem $N-m=p_1+p_2$, which holds at level $N^{1/2}$ by the Bombieri--Vinogradov theorem.
+
+\subsection{Notation}
+$e(x)=e^{2\pi ix}$; $\Lambda$, $\mu$, $\varphi$ and the divisor function $\tau$ are as usual, $\sigma(m)$ is the sum of the divisors of $m$, $\nu(m)$ is the number of distinct prime factors and $\Omega(m)$ the number of prime factors with multiplicity. $c_q(h)=\sumstar_{a\bmod q}e(ah/q)$ is Ramanujan's sum, where $\sumstar$ restricts to reduced residues. For a character $\chi$ modulo $q$ we write $\chi^*$ for the primitive character inducing it and $q^*$ for its conductor. GRH for $\chi$ means that all non-trivial zeros of $L(s,\chi^*)$ lie on $\re s=\frac12$. Sections~\ref{sec:tools}--\ref{sec:elementary} concern the binary problem and use $X$, $\cL=\log X$, $P$, $L=\log P$; Sections~\ref{sec:ternary}--\ref{sec:almostprimes} concern the ternary problem and use $N$, $\cL=\log N$, $\ell=\log\cL$, $U$, $L=\log U$. Implied constants may depend on the weights $w,\omega$ fixed below.
+
+\section{Common tools}\label{sec:tools}
+
+\subsection{Ramanujan sums and singular series}
+We use two standard facts on Ramanujan's sums. For squarefree $q$ we have $c_q(h)=\mu\big(q/(q,h)\big)\,\varphi\big((q,h)\big)$, and for squarefree $q,q'$ the mean of $c_q(h)c_{q'}(h)$ over a period is $\varphi(q)$ if $q=q'$ and $0$ otherwise. Put $C_2=\prod_{p>2}(1-(p-1)^{-2})$ and, for an integer $h\ne0$,
+\[
+\fS(h)=2C_2\prod_{p\mid h,\,p>2}\frac{p-1}{p-2}\quad(h\text{ even}),\qquad \fS(h)=0\quad(h\text{ odd}),\qquad
+\fS_Q(h)=\sum_{q\le Q}\frac{\mu^2(q)c_q(h)}{\varphi(q)^2}.
+\]
+
+\begin{lemma}\label{lem:sing}
+\begin{enumerate}[label=(\roman*)]
+\item For $h\ne0$ the series $\sum_q\mu^2(q)c_q(h)/\varphi(q)^2$ converges absolutely to $\fS(h)$, and $\fS(h)\ge2C_2>1.32$ for even $h$.
+\item For $h\ne0$ and $Q\ge1$, $\sum_{q>Q}\mu^2(q)|c_q(h)|/\varphi(q)^2\ll\tau(h)\frac{h}{\varphi(h)}Q^{-1}$.
+\item $\sum_{X<N\le2X,\ 2\mid N}|\fS(N)-\fS_Q(N)|\ll X\log(2Q)/Q+Q$.
+\item $\sum_{0<|h|<P}\fS(h)^2\ll P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(ii) Write $q=dr$ with $d=(q,h)$. Then $(r,h)=1$, $|c_q(h)|=\varphi(d)$ and $\varphi(q)=\varphi(d)\varphi(r)$, so the sum is at most $\sum_{d\mid h}\varphi(d)^{-1}\sum_{r>Q/d}\varphi(r)^{-2}\ll\sum_{d\mid h}\varphi(d)^{-1}\min(1,d/Q)\le Q^{-1}\sum_{d\mid h}d/\varphi(d)$. (i) Absolute convergence follows from (ii), and the Euler product is $\prod_p(1+c_p(h)(p-1)^{-2})$, whose factors are $0$ at $p=2$ for odd $h$, $2$ at $p=2$ for even $h$, $1-(p-1)^{-2}$ for $p\nmid h$, and $\frac p{p-1}=(1-(p-1)^{-2})\frac{p-1}{p-2}$ for $p\mid h$, $p>2$. (iii) follows from (ii), summing over the divisors $d$ of $N$. (iv) Since $\frac{p-1}{p-2}\le(\frac p{p-1})^2$ for $p\ge3$, $\fS(h)\le2(h/\varphi(h))^2$, and $\sum_{h<P}(h/\varphi(h))^4\ll P$.
+\end{proof}
+
+\begin{lemma}\label{lem:M}
+For $1\le Q\le P^{1/3}$, $\sum_{0<|h|<P}|\fS(h)-\fS_Q(h)|^2\ll P/Q^2+P^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+Let $R'=P^{1/3}$ and split $\fS-\fS_Q=\sum_{Q<q\le R'}+\sum_{q>R'}$. By Lemma~\ref{lem:sing}(ii) the second piece is $\ll\tau(h)(h/\varphi(h))P^{-1/3}$, with mean square $\ll P^{1/3}(\log P)^3$. The mean square of the first piece is
+\[
+\sum_{Q<q,q'\le R'}\frac{\mu^2(q)\mu^2(q')}{\varphi(q)^2\varphi(q')^2}\sum_{0<|h|<P}c_q(h)c_{q'}(h).
+\]
+
+The inner sum is $2P\varphi(q)\delta_{q=q'}+O([q,q']\varphi(q)\varphi(q'))$, by complete periods and one incomplete period. The diagonal contributes $\ll P\sum_{q>Q}\mu^2(q)\varphi(q)^{-3}\ll P/Q^2$ and the error $\ll\sum_{q,q'\le R'}qq'/(\varphi(q)\varphi(q'))\ll P^{2/3}$.
+\end{proof}
+
+\subsection{Characters}
+Let $\tau(\chi)=\sum_{b\bmod q}\chi(b)e(b/q)$. For $(a,q)=(n,q)=1$,
+\begin{equation}\label{eq:gauss}
+e\Big(\frac{an}{q}\Big)=\frac1{\varphi(q)}\sum_{\chi\bmod q}\chi(a)\chi(n)\tau(\bar\chi),
+\end{equation}
+since $\sum_\chi\chi(an)\tau(\bar\chi)=\sum_b e(b/q)\sum_\chi\chi(an)\bar\chi(b)$. For every $\chi$ modulo $q$, $|\tau(\chi)|\le\sqrt{q^*}\le\sqrt q$; for squarefree $q$, $|\tau(\chi)|^2=q^*\ge1$, $\tau(\chi_0)=\mu(q)$ and $\sum_\chi|\tau(\chi)|^2=\varphi(q)^2$. Orthogonality gives, for complex numbers $u_\chi$,
+\begin{equation}\label{eq:orth}
+\sumstar_{a\bmod q}\Big|\frac1{\varphi(q)}\sum_\chi\chi(a)u_\chi\Big|^2=\frac1{\varphi(q)}\sum_\chi|u_\chi|^2.
+\end{equation}
+
+\subsection{Explicit formula and zero counts}
+Let $\chi$ be primitive, $f\in C^1_c((1,\infty))$ with $f''\in L^1$, and $F(s)=\int_0^\infty f(y)y^{s-1}dy$. Then \cite[Thm.~5.11]{IK}
+\begin{equation}\label{eq:explicit}
+\sum_n\Lambda(n)\chi(n)f(n)=\delta_\chi F(1)-\sum_\rho F(\rho)-\sum_{\rho\ \mathrm{trivial}}F(\rho),
+\end{equation}
+where $\rho$ runs over the non-trivial zeros with multiplicity and the trivial zeros are $-2,-4,\dots$ for $\chi=1$, $0,-2,-4,\dots$ for even $\chi\ne1$, and $-1,-3,\dots$ for odd $\chi$. (The reference states it in a symmetric form for smooth $f$; as $\operatorname{supp}f\subset(1,\infty)$, its terms in $f(1)$ and $f(1/n)$ vanish, and its $\Gamma$-factor integral, moved to the left, gives the sum over trivial zeros. Both sides are continuous in the norm $\|f\|_{C^1}+\|f''\|_1$. Every $f$ to which we apply \eqref{eq:explicit} has support in $(1,\infty)$.)
+
+Let $N(T,\chi)$ be the number of zeros of $L(s,\chi)$ with $0<\beta<1$ and $|\gamma|\le T$. For $\chi$ of conductor $q$ we use the classical bounds \cite[Ch.~16]{Da}
+\begin{equation}\label{eq:localcount}
+N(T+1,\chi)-N(T,\chi)\ll\log(q(|T|+2)),\qquad N(T,\chi)\ll(T+1)\log(q(T+2)),
+\end{equation}
+and the explicit form of Bennett, Martin, O'Bryant and Rechnitzer \cite[Prop.~2.5]{BMOR}: for $T\ge1$,
+\begin{equation}\label{eq:BMOR}
+\Big|N(T,\chi)-\frac T\pi\log\frac{qT}{2\pi e}\Big|<E(q,T):=0.399\log(qT)+5.338.
+\end{equation}
+
+\subsection{Sums over zeros}
+For a profile $v\in C^1_c((0,\infty))$ and $\lambda\in\R$ put $h_\lambda(x)=v(e^x)e^{x/2}e^{i\lambda e^x}$ and $\hat h_\lambda(\xi)=\int h_\lambda(x)e^{i\xi x}dx$. Under GRH for $\chi$, a zero $\rho=\frac12+i\gamma$ and $f(y)=v(y/Y)e^{i\lambda y/Y}$ give
+\begin{equation}\label{eq:Frho}
+F(\rho)=Y^{\rho}\int_0^\infty v(t)e^{i\lambda t}t^{\rho-1}dt,\qquad |F(\rho)|=Y^{1/2}|\hat h_\lambda(\gamma)|.
+\end{equation}
+Write
+\begin{gather*}
+n_0=\int v^2,\quad n_1=\int\big(tv'+\tfrac v2\big)^2,\quad n_2=\int t^2v^2,\\
+n_3=\int v^2\log^2t,\quad n_4=\int\big(v+\log t\,(tv'+\tfrac v2)\big)^2,\quad n_5=\int t^2v^2\log^2t,
+\end{gather*}
+and $h_1=\int v\,t^{-1/2}dt$, all integrals over $t\in(0,\infty)$.
+
+\begin{lemma}\label{lem:E1}
+Let $\chi$ have conductor at most $q$, assume GRH for $\chi$, and let $G(t)=|\hat h_\lambda(t)|+|\hat h_\lambda(-t)|$. For every $T>0$,
+\[
+\sum_{\rho}|\hat h_\lambda(\gamma)|\le\int_{[0,\infty)}G\,dN(\cdot,\chi)\le B(q,\lambda;T),
+\]
+where, with $E_1=E(q,1)$, $N_1=\max\big(0,\frac1\pi\log\frac q{2\pi e}+E_1\big)$ and $\Lambda_T=\log\frac{qT}{2\pi}$,
+\begin{align*}
+B(q,\lambda;T)={}&2h_1(N_1+2E_1)+\Big(I_m(T)\cdot2\pi\Big(n_0+\frac{n_1+\lambda^2n_2}{T^2}\Big)\Big)^{1/2}\\
+&+\Big(I_E(T)\cdot2\pi\Big(n_3+\frac{n_4+\lambda^2n_5}{T^2}\Big)\Big)^{1/2},\\
+I_m(T)={}&\frac{2T}{\pi^2}\Big(\frac\pi2\Lambda_T^2+\frac{\pi^3}8\Big),\qquad I_E(T)=2T\Big(\frac\pi2\big(0.399\log(qT)+5.338\big)^2+0.399^2\frac{\pi^3}8\Big).
+\end{align*}
+With $T=1+|\lambda|$ this gives $B(q,\lambda;T)\ll_v(1+|\lambda|)^{1/2}\log(q(2+|\lambda|))$.
+\end{lemma}
+
+\begin{proof}
+On $[0,1]$ we use $\sup G\le2\|h_\lambda\|_1=2h_1$ and $N(1,\chi)\le N_1$. On $(1,\infty)$ write $N=M+R$ with $M(t)=\frac t\pi\log\frac{qt}{2\pi e}$ and $|R(t)|<E(q,t)$ by \eqref{eq:BMOR}; replacing the conductor by $q$ only increases the bounds below. Partial summation gives
+\[
+\int_{(1,\infty)}G\,dN\le G(1)E_1+\int_1^\infty G(t)\frac1\pi\log^+\frac{qt}{2\pi}dt+\int_1^\infty E(q,t)|G'(t)|dt,
+\]
+with $|G'(t)|\le|\hat h_\lambda'(t)|+|\hat h_\lambda'(-t)|$ almost everywhere. Apply Cauchy--Schwarz with the weight $1+t^2/T^2$. By Plancherel,
+\[
+\int_\R|\hat h_\lambda|^2\Big(1+\frac{\xi^2}{T^2}\Big)d\xi=2\pi\Big(\|h_\lambda\|_2^2+\frac{\|h_\lambda'\|_2^2}{T^2}\Big),\quad
+\int_\R|\hat h_\lambda'|^2\Big(1+\frac{\xi^2}{T^2}\Big)d\xi=2\pi\Big(\|xh_\lambda\|_2^2+\frac{\|(xh_\lambda)'\|_2^2}{T^2}\Big).
+\]
+Since $h_\lambda'(x)=e^{x/2}e^{i\lambda e^x}\big((tv'(t)+\frac12v(t))+i\lambda tv(t)\big)$ with $t=e^x$, the cross term is purely imaginary and $\|h_\lambda'\|_2^2=n_1+\lambda^2n_2$; likewise $\|h_\lambda\|_2^2=n_0$, $\|xh_\lambda\|_2^2=n_3$ and $\|(xh_\lambda)'\|_2^2=n_4+\lambda^2n_5$. The weight integrals follow from $t=T\tan\theta$ and $\int_0^{\pi/2}\log\tan\theta\,d\theta=0$, $\int_0^{\pi/2}\log^2\tan\theta\,d\theta=\pi^3/8$:
+\begin{gather*}
+\int_0^\infty\frac{\log^2(qt/2\pi)}{\pi^2(1+t^2/T^2)}dt=\frac T{\pi^2}\Big(\frac\pi2\Lambda_T^2+\frac{\pi^3}8\Big),\\
+\int_0^\infty\frac{E(q,t)^2}{1+t^2/T^2}dt=T\Big(\frac\pi2(0.399\log(qT)+5.338)^2+0.399^2\frac{\pi^3}8\Big).
+\end{gather*}
+The factor $2$ in $I_m$ and $I_E$ comes from the two terms of $G$ and of $|G'|$. The terms on $[0,1]$ and at $t=1$ total at most $2h_1(N_1+E_1)$, which is below the first term of $B$. The final claim follows since every term of $B$ is then $\ll(1+|\lambda|)^{1/2}\log(q(2+|\lambda|))$.
+\end{proof}
+
+\subsection{Selberg's mean square for characters}
+For a character $\chi$ and $h\ge1$ put $\Delta_h(x,\chi)=\psi(x+h,\chi)-\psi(x,\chi)-\delta_\chi h$, where $\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)$.
+
+\begin{lemma}\label{lem:Schi}
+Let $\chi$ be a character modulo $q$ and assume GRH for $\chi$. Uniformly in $q$, $X\ge2$ and $1\le h\le X$,
+\[
+\int_X^{2X}|\Delta_h(x,\chi)|^2dx\ll hX\log^2(2qX/h)+X\log^2(qX).
+\]
+\end{lemma}
+
+For $q=1$ this is due to Selberg \cite{Se43} and in this form to Saffari and Vaughan \cite{SV77}; averaged over the characters modulo $q$ it is due to Prachar \cite{Pr76}. We give the proof for a single character.
+
+\begin{proof}
+Since $|\Delta_h(x,\chi)|\le\sum_{x<n\le x+h}\Lambda(n)+h\ll h\log X$, the claim is trivial when $\log q>X$; we assume $\log q\le X$. For $h\le x$ every prime dividing $q$ has at most one power in $(x,x+h]$, so $|\Delta_h(x,\chi)-\Delta_h(x,\chi^*)|\le\log q$; we may therefore assume that $\chi$ is primitive. For bounded $X$ the claim follows from $|\Delta_h(x,\chi)|\ll h\log X$, so we may assume that $X$ is large. For $y\ge2$ not a prime power and every $T\ge2$ the truncated explicit formula \cite[Thms.~12.5 and~12.10]{MV07} gives
+\[
+\psi(y,\chi)=\delta_\chi y-\sum_{|\gamma|\le T}\frac{y^\rho}\rho+r_\chi(y)+R(y),\qquad R(y)\ll\frac yT\log^2(qyT)+\log y\,\min\Big(1,\frac y{T\langle y\rangle}\Big),
+\]
+where $r_\chi$ collects the constant term and the trivial zeros and $\langle y\rangle$ is the distance from $y$ to the nearest prime power other than $y$. Let $Y\in[X/2,2X]$ and $T=Y^2$; then $T\ge2$ as $X$ is large. For $Y\le y\le y'\le4Y$ we have $r_\chi(y')-r_\chi(y)\ll(y'-y)/Y$, and $\log(qyT)\ll\log(qY)$, so
+\[
+R(y)\ll\frac YT\log^2(qY)+\log Y\,\min\Big(1,\frac Y{T\langle y\rangle}\Big)\qquad(Y\le y\le4Y).
+\]
+Each prime power contributes $\ll1/Y$ to the integral of $\min(1,Y/(T\langle y\rangle))^2$, and $\log(qY)\ll Y$, so $\int_Y^{4Y}|R|^2\ll Y\log^2(qY)$.
+
+For $0<\delta\le1$ and $y\in[Y,2Y]$ let $g(y,\delta)=\psi(y+\delta y,\chi)-\psi(y,\chi)-\delta_\chi\delta y$. Then $g(y,\delta)=-\sum_{|\gamma|\le T}w_\rho y^\rho+E(y)$ with $w_\rho=((1+\delta)^\rho-1)/\rho=\int_1^{1+\delta}u^{\rho-1}du$ and $E(y)=r_\chi(y+\delta y)-r_\chi(y)+R(y+\delta y)-R(y)$. Under GRH $|u^{\rho-1}|\le1$ for $u\ge1$, so $|w_\rho|\le\delta$, and $|w_\rho|\le(\sqrt2+1)/|\gamma|\le3/|\gamma|$; also $\int_Y^{2Y}|E|^2\ll Y\log^2(qY)$. Let $\Phi\ge\mathbf 1_{[1,2]}$ be smooth with support in $[\frac12,4]$ and $\tilde\Phi(t)=\int u^{1+it}\Phi(u)du$, so that $\tilde\Phi(t)\ll(1+|t|)^{-2}$. Then
+\[
+\int\Big|\sum_{|\gamma|\le T}w_\rho y^\rho\Big|^2\Phi\Big(\frac yY\Big)dy=Y^2\sum_{\gamma,\gamma'}w_\rho\bar w_{\rho'}Y^{i(\gamma-\gamma')}\tilde\Phi(\gamma-\gamma')\ll Y^2\sum_{|\gamma|\le T}|w_\rho|^2\log(q(|\gamma|+2))
+\]
+by $2|w_\rho w_{\rho'}|\le|w_\rho|^2+|w_{\rho'}|^2$ and \eqref{eq:localcount}. Using $|w_\rho|\le\delta$ for $|\gamma|\le1/\delta$, $|w_\rho|\le3/|\gamma|$ beyond, and \eqref{eq:localcount}, the last sum is $\ll\delta\log^2(q/\delta)$. Hence
+\begin{equation}\label{eq:gbound}
+\int_Y^{2Y}|g(y,\delta)|^2dy\ll\delta Y^2\log^2(q/\delta)+Y\log^2(qY)\qquad(0<\delta\le1).
+\end{equation}
+
+Let $1\le h\le X/6$. For $x\in[X,2X]$ and $u\in[h,2h]$ put $y=x-u$; then $\Delta_h(x,\chi)=g(y,(u+h)/y)-g(y,u/y)$, so
+\[
+\int_X^{2X}|\Delta_h(x,\chi)|^2dx\le\frac2h\int_h^{2h}\!\!\int_X^{2X}\Big(\Big|g\Big(y,\frac{u+h}y\Big)\Big|^2+\Big|g\Big(y,\frac uy\Big)\Big|^2\Big)dx\,du,\quad y=x-u .
+\]
+In the second term substitute $(x,u)=(y(1+\delta),y\delta)$, with $dx\,du=y\,dy\,d\delta$; the new variables satisfy $y\in[\frac23X,2X]$ and $\delta\in[h/(2X),3h/X]$. By \eqref{eq:gbound} on $[\frac23X,\frac43X]$ and $[X,2X]$ the term is
+\[
+\ll\frac Xh\int_{h/(2X)}^{3h/X}\big(\delta X^2\log^2(q/\delta)+X\log^2(qX)\big)d\delta\ll hX\log^2(2qX/h)+X\log^2(qX).
+\]
+The first term is the same with $\delta=(u+h)/y\in[h/X,9h/(2X)]\subset(0,\frac34]$. For $X/6<h\le X$ write $\Delta_h(x,\chi)=\sum_{j=0}^5\Delta_{h/6}(x+jh/6,\chi)$ and apply the case already proved on $[X,2X]$ and $[2X,4X]$.
+\end{proof}
+
+\section{An unconditional reduction for the least Goldbach prime}\label{sec:C}
+
+Throughout this section $X$ is large, $\cL=\log X$, $\cL^{1/2}\le P\le X^{1/4}$ and $L=\log P$; $N$ runs over the even integers in $(X,2X]$, of which there are $X/2+O(1)$. Let $w$ be as in Theorem~\ref{thm:C} and put
+\begin{gather*}
+R(N)=\sum_m\Lambda(m)w(m/P)\Lambda(N-m),\qquad S_w(\alpha)=\sum_m\Lambda(m)w(m/P)e(m\alpha),\\
+W(\theta)=\sum_mw(m/P)e(m\theta),\qquad w_P(h)=\sum_{m_1-m_2=h}\Lambda(m_1)w\Big(\frac{m_1}P\Big)\Lambda(m_2)w\Big(\frac{m_2}P\Big),\\
+C_P(h)=\sum_mw\Big(\frac mP\Big)w\Big(\frac{m-h}P\Big),\qquad e_P(h)=w_P(h)-\fS(h)C_P(h),\\
+\Psi_2(X;h)=\sum_{X<n\le2X}\Lambda(n)\Lambda(n+h),\qquad E(X;h)=\Psi_2(X;h)-\fS(h)X\qquad(h\in\Z\setminus\{0\}),
+\end{gather*}
+and $c(u)=\int w(y)w(y-u)\,dy$. Thus $c$ is even, $0\le c\le c(0)\le1$, $\hat c=|\hat w|^2$, and $w_P(h)=C_P(h)=e_P(h)=0$ for $|h|\ge\frac34P$. We use the following unconditional inputs: the Siegel--Walfisz theorem \cite[Ch.~22]{Da}; the Bombieri--Vinogradov theorem \cite[Ch.~28]{Da}; Vaughan's bound $\sum_{m\le x}\Lambda(m)e(m\alpha)\ll(xq^{-1/2}+x^{4/5}+(xq)^{1/2})(\log x)^4$ for $|\alpha-a/q|\le q^{-2}$, $(a,q)=1$ \cite[Ch.~25]{Da}; the upper-bound sieve $\#\{n\le x:\ n,\ n+h\text{ prime}\}\ll\fS(h)x/(\log x)^2$ uniformly for $0<|h|\le x$ \cite[Thm.~3.11]{HR}; and the prime number theorem with error term.
+
+\subsection{Averaged prime pairs at scale $P$}
+
+\begin{lemma}\label{lem:L}
+For every $A>0$, $\sum_{h\ne0}e_P(h)^2\ll_{A,w}P^3L^{-A}$.
+\end{lemma}
+
+\begin{proof}
+Let $R=L^{A+9}$, $F(\alpha)=|S_w(\alpha)|^2=\sum_hw_P(h)e(h\alpha)$ and
+\[
+G_R(\alpha)=\sum_{r\le R}\frac{\mu^2(r)}{\varphi(r)^2}\sumstar_{b\bmod r}\Big|W\Big(\alpha-\frac br\Big)\Big|^2.
+\]
+Since $|W(\theta)|^2=\sum_hC_P(h)e(h\theta)$ and $\sumstar_be(-hb/r)=c_r(h)$, the $h$-th Fourier coefficient of $G_R$ is $C_P(h)\fS_R(h)$. By Parseval, $\sum_h|w_P(h)-\fS_R(h)C_P(h)|^2=\int_0^1|F-G_R|^2$. Write $\wt W(\theta)=\int w(y/P)e(\theta y)dy$; then $\wt W(\theta)\ll_jP(1+P|\theta|)^{-j}$ and, by Poisson summation, $W(\theta)\ll_jP(P\|\theta\|)^{-j}$ and $W(\theta)=\wt W(\theta)+O(P^{-2})$ for $|\theta|\le\frac12$.
+
+Let $\fM(q,a)=\{\alpha:\ |\alpha-a/q|\le R/(qP)\}$ for $q\le R$, $(a,q)=1$; these arcs are disjoint for $P>2R^2$. On $\fM(q,a)$ write $\alpha=a/q+\beta$. Splitting $S_w$ into residue classes modulo $q$ and using the Siegel--Walfisz theorem with partial summation (the function $w(y/P)e(\beta y)$ has total variation $\ll1+|\beta|P\le2R$) gives $S_w(\alpha)=\mu(q)W(\beta)/\varphi(q)+O(P\delta_1)$ with $\delta_1\ll_AL^{-A-10}$. In $G_R(\alpha)$ the term $(r,b)=(q,a)$ equals $\mu^2(q)|W(\beta)|^2/\varphi(q)^2$; every other term has $\|\alpha-b/r\|\ge1/(2R^2)$ and is $\ll P^2(P/R^2)^{-2j}$. Hence $|F-G_R|\ll P^2\delta_1$ on $\fM(q,a)$, and the arcs have total measure $\le2R^2/P$, so their contribution is $\ll P^3R^2\delta_1^2\ll P^3L^{-A}$.
+
+Every $\alpha$ outside the arcs has, by Dirichlet's theorem at level $P/R$, a fraction $a/q$ with $R<q\le P/R$ and $|\alpha-a/q|\le R/(qP)\le q^{-2}$. Vaughan's bound and partial summation give $|S_w(\alpha)|\ll PR^{-1/2}L^4$, so $\int F^2\le\sup F\int_0^1F\ll P^3L^9/R$ over this set. For $r\le R$ and $(b,r)=1$ such $\alpha$ satisfies $\|\alpha-b/r\|>R/(rP)$, so $G_R(\alpha)\ll P^2R^{-4}\sum_{r\le R}r^4/\varphi(r)^2\ll P^2R^{-1}(\log\log R)^2$; since $G_R\ge0$ and $\int_0^1G_R=C_P(0)\fS_R(0)\ll P\log R$, the contribution of $G_R^2$ is $\ll P^3R^{-1}\log^3R$. Hence $\sum_h|w_P(h)-\fS_R(h)C_P(h)|^2\ll P^3L^{-A}$. Finally $|C_P(h)|\le P$, and Lemma~\ref{lem:M} with $Q=R$ gives $\sum_{h\ne0}|\fS(h)-\fS_R(h)|^2C_P(h)^2\ll P^2(P/R^2+P^{2/3})\ll P^3L^{-A}$.
+\end{proof}
+
+\subsection{The variance}
+Let $B$ be large, $Q_1=P^{1/2}L^{-B}$, $A(N)=\hat w_0P\fS_{Q_1}(N)$ and $V=\sum_N(R(N)-A(N))^2$.
+
+\begin{lemma}\label{lem:variance}
+$V=D+\sum_{h\ne0}w_P(h)E(X;h)+O(XP^{3/2}L^{B+3})$, where $0\le D\le(1+o(1))PLX\cL$.
+\end{lemma}
+
+\begin{proof}
+(a) Expand $\sum_NR(N)^2=\sum_{m_1,m_2}\Lambda(m_1)w(m_1/P)\Lambda(m_2)w(m_2/P)\sum_N\Lambda(N-m_1)\Lambda(N-m_2)$. The diagonal $m_1=m_2$ gives $D=\sum_m\Lambda(m)^2w(m/P)^2\sum_N\Lambda(N-m)^2\le(1+o(1))PLX\cL$. For $h=m_1-m_2\ne0$ and odd $m_1,m_2$ put $n=N-m_1$; then $n$ runs over the odd integers of an interval of length $X$, and dropping the parity condition (powers of $2$ only), moving the interval to $(X,2X]$ and using $\Psi_2(X;-h)=\Psi_2(X;h)+O(|h|\cL^2)$ show that the inner sum is $\Psi_2(X;h)+O(P\cL^2)$. Terms with $m_1$ or $m_2$ a power of $2$ contribute $\ll L^2X\log P$. Hence
+\[
+\sum_NR(N)^2=D+X\sum_{h\ne0}w_P(h)\fS(h)+\sum_{h\ne0}w_P(h)E(X;h)+O(P^3\cL^2L^2+L^3X).
+\]
+(b) By the upper-bound sieve, $w_P(h)\ll\fS(h)P+P^{1/2}L^2$ for $0<|h|<P$, so Lemma~\ref{lem:sing}(ii) gives $X\sum_hw_P(h)|\fS(h)-\fS_{Q_1}(h)|\ll XP^2L^3/Q_1$. Next $\sum_{h\ne0}w_P(h)c_q(h)=\sumstar_{a\bmod q}|S_w(a/q)|^2-\varphi(q)\sum_m\Lambda(m)^2w(m/P)^2$. Writing $S_w(a/q)=\mu(q)\hat w_0P/\varphi(q)+\sum_be(ab/q)\Delta(q,b)$, where $\Delta(q,b)$ is the error in the smoothed prime number theorem for the class $b\bmod q$, and applying the Bombieri--Vinogradov theorem at level $Q_1$ gives
+\[
+X\sum_{h\ne0}w_P(h)\fS(h)=\hat w_0^2P^2X\,S_3(Q_1)+O(XP^2L^3/Q_1+XP^2L^{-B}+XPL^2),\qquad S_3(Q)=\sum_{q\le Q}\frac{\mu^2(q)}{\varphi(q)^3}.
+\]
+(c) For $q=q_1$ or $2q_1$ with $q_1$ odd, $c_q(N)=c_{q_1}(N)$ for even $N$ and $\varphi(2q_1)=\varphi(q_1)$. Summing $\Lambda(N-m)$ over $N$ in residue classes, using $\sumstar_bc_{q_1}(b+m)=\mu(q_1)c_{q_1}(m)=\mu^2(q_1)$ for primes $m>q_1$ and the Bombieri--Vinogradov theorem for primes up to $2X$ at level $Q_1\le X^{1/8}$, gives $\sum_NR(N)A(N)=\hat w_0^2P^2X\,S_3(Q_1)+O(XP^{3/2}L+P^2X\cL^{-B})$.
+(d) The mean of $c_{q_1}(N)c_{q_1'}(N)$ over even $N$ is $\delta_{q_1=q_1'}\varphi(q_1)$. With $\kappa(q_1)=\#\{q\in\{q_1,2q_1\}:q\le Q_1\}$ we get $\sum_NA(N)^2=\hat w_0^2P^2\frac X2\sum_{q_1\text{ odd}}\mu^2(q_1)\kappa(q_1)^2/\varphi(q_1)^3+O(P^2Q_1^4)$, while $S_3(Q_1)=\sum_{q_1\text{ odd}}\mu^2(q_1)\kappa(q_1)/\varphi(q_1)^3$.
+(e) The main terms of $\sum R^2-2\sum RA+\sum A^2$ total $\hat w_0^2P^2X\sum_{q_1}\mu^2(q_1)(\kappa^2/2-\kappa)/\varphi(q_1)^3$; the summand vanishes for $\kappa=2$, so only $Q_1/2<q_1\le Q_1$ remain, and they contribute $\ll P^2X/Q_1^2$. Every error term is $\ll XP^{3/2}L^{B+3}$ for $P\le X^{1/4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:VtoE}
+$E_P(X)\ll V/P^2+XP^{-1/2}L^{B+1}+P\sqrt X$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:sing}(i),(iii), $\fS_{Q_1}(N)\ge1$, hence $A(N)\ge\hat w_0P$, for all but $\ll X\log Q_1/Q_1$ values of $N$. By Chebyshev's inequality $|R(N)-A(N)|\ge\hat w_0P/2$ for at most $4V/(\hat w_0P)^2$ values. Proper prime powers $m\le P$ contribute $\ll XP^{1/2}L$ to $\sum_N R(N)$, so they contribute more than $\hat w_0P/8$ to $R(N)$ for $\ll XP^{-1/2}L$ values of $N$. The number of $N$ such that $N-m$ is a proper prime power for some $m\le P$ is $\ll P\sqrt X$. For the remaining $N$, the primes $m\in(P/4,P)$ with $N-m$ prime contribute at least $\hat w_0P/2-\hat w_0P/8>0$ to $R(N)$; such $m$ are odd, so $p(N)<P$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+By Lemmas~\ref{lem:variance} and \ref{lem:VtoE} it suffices to show that
+\begin{equation}\label{eq:Ctarget}
+\sum_{h\ne0}w_P(h)E(X;h)\le\sum_{q\le Q}\frac{\mu^2(q)}{\varphi(q)^3}\sum_{\chi\bmod q}|\tau(\chi)|^2V_\chi(X,P)+O\big(X(P^2L^{-A}+P^2/Q+P^{11/6})\big),
+\end{equation}
+since then $V/P^2$ is bounded as claimed, and $XP^{-1/2}L^{B+1}+P\sqrt X\ll XP^{-1/6}$. Write $w_P=e_P+\fS C_P$.
+
+\emph{The averaged prime pairs.} For even $h$ with $0<|h|<P$ the upper-bound sieve gives $|E(X;h)|\le\Psi_2(X;h)+\fS(h)X\ll\fS(h)X$; for odd $h$, $\fS(h)=0$ and $\Psi_2(X;h)\ll\cL^3$. By Lemma~\ref{lem:sing}(iv), $\sum_{0<|h|<P}E(X;h)^2\ll PX^2$. By Lemma~\ref{lem:L} and Cauchy--Schwarz,
+\[
+\Big|\sum_{h\ne0}e_P(h)E(X;h)\Big|\ll(P^3L^{-2A})^{1/2}(PX^2)^{1/2}=P^2XL^{-A}.
+\]
+
+\emph{Truncation of the singular series.} Poisson summation gives $C_P(h)=Pc(h/P)+O_A(P^{-A})$. By Lemma~\ref{lem:M} with $Q\le P^{1/6}$ and Cauchy--Schwarz,
+\[
+\sum_{h\ne0}|\fS(h)-\fS_Q(h)|\,Pc(h/P)|E(X;h)|\ll P(P/Q^2+P^{2/3})^{1/2}(PX^2)^{1/2}\ll P^2X/Q+P^{11/6}X.
+\]
+Hence $\sum_{h\ne0}\fS(h)C_P(h)E(X;h)=P\sum_{q\le Q}\mu^2(q)\varphi(q)^{-2}\Sigma_q+O(P^2X/Q+P^{11/6}X)$, where
+\[
+\Sigma_q=\sum_{h\ne0}c_q(h)c(h/P)E(X;h).
+\]
+
+\emph{A Gauss-sum identity.} Fix a squarefree $q\le Q$ and let $R'=P^{1/3}$. Put
+\[
+G(q)=\sumstar_{a\bmod q}\int_X^{2X}\Big|\sum_n\Lambda(n)e\Big(\frac{an}q\Big)w\Big(\frac{n-x}P\Big)\Big|^2dx.
+\]
+Expanding the square, summing over $a$ and using $\int_\R w((n-x)/P)w((n'-x)/P)dx=Pc((n-n')/P)$, we get, at the cost of $O(qP^3\cL^2)$ for the pairs near the ends of the range,
+\begin{equation}\label{eq:Gadd}
+G(q)=P\Big[c(0)\varphi(q)\sum_{X<n\le2X}\Lambda(n)^2+\sum_{h\ne0}c_q(h)c(h/P)\Psi_2(X;h)\Big]+O(qP^3\cL^2).
+\end{equation}
+On the other hand, by \eqref{eq:gauss} the terms with $(n,q)=1$ equal $\varphi(q)^{-1}\sum_\chi\chi(a)\tau(\bar\chi)\psi_w(x,\chi)$, and by \eqref{eq:orth}
+\begin{equation}\label{eq:Gchar}
+G(q)=\frac1{\varphi(q)}\sum_{\chi\bmod q}|\tau(\chi)|^2\int_X^{2X}|\psi_w(x,\chi)|^2dx+O(\varphi(q)P^2\cL^3);
+\end{equation}
+the error accounts for the $n$ with $(n,q)>1$, which are powers of primes dividing $q$, at most one for each prime in a window of length $P$. For $\chi_0$ we have $|\tau(\chi_0)|^2=1$ and, by the prime number theorem,
+\[
+\int_X^{2X}|\psi_w(x,\chi_0)|^2dx=\hat w_0^2P^2X+V_{\chi_0}(X,P)+O(P^2Xe^{-c\sqrt\cL}+P^3\cL);
+\]
+for $\chi\ne\chi_0$ the integral is $V_\chi(X,P)$.
+
+Next let $M_q=\sum_{h\ne0}c_q(h)c(h/P)\fS(h)$. By Lemma~\ref{lem:sing}(ii), replacing $\fS$ by $\fS_{R'}$ costs
+\[
+\ll\varphi(q)\sum_{|h|<P}\tau(h)\frac h{\varphi(h)}\frac1{R'}\ll qP^{2/3}L .
+\]
+For $r\le R'$ the function $c_q(h)c_r(h)=\sumstar_a\sumstar_be(h(a/q+b/r))$ has period $[q,r]\le P^{1/2}$, and Poisson summation against $c(h/P)$, whose Fourier transform $P\hat c(P\xi)$ decays rapidly, gives
+\[
+\sum_{h\in\Z}c_q(h)c_r(h)c(h/P)=\delta_{q=r}\varphi(q)P\hat w_0^2+O_A(P^{-A}).
+\]
+Removing $h=0$,
+\[
+M_q=\frac{P\hat w_0^2}{\varphi(q)}-\varphi(q)c(0)\fS_{R'}(0)+O(qP^{2/3}L),\qquad \fS_{R'}(0)=\sum_{r\le R'}\frac{\mu^2(r)}{\varphi(r)}.
+\]
+Now $\Sigma_q=\sum_{h\ne0}c_q(h)c(h/P)\Psi_2(X;h)-XM_q$. Inserting \eqref{eq:Gadd}, \eqref{eq:Gchar} and the formula for $M_q$, the term $\hat w_0^2PX/\varphi(q)$ coming from $\chi_0$ cancels the first term of $XM_q$, and
+\begin{multline*}
+\Sigma_q=\frac1{P\varphi(q)}\sum_\chi|\tau(\chi)|^2V_\chi(X,P)-\varphi(q)c(0)\Big[\sum_{X<n\le2X}\Lambda(n)^2-X\fS_{R'}(0)\Big]\\
++O(PXe^{-c\sqrt\cL}+qP^2\cL^3+XqP^{2/3}L).
+\end{multline*}
+The bracket is $X(\cL-L/3+O(1))>0$, so the middle term is negative and may be dropped.
+
+\emph{Assembly.} Multiply by $P\mu^2(q)/\varphi(q)^2$ and sum over $q\le Q$; since $\sum_{q\le Q}q/\varphi(q)^2\ll\log2Q$, the error terms total $\ll P^2Xe^{-c\sqrt\cL}+P^3\cL^3\log Q+XP^{5/3}L\log Q\ll X(P^2L^{-A}+P^{11/6})$. This proves \eqref{eq:Ctarget}, after renaming $A$. \qed
+
+\begin{remark}
+The moduli enter as follows: the Siegel--Walfisz theorem for $q\le L^{A+9}$ in Lemma~\ref{lem:L}, the Bombieri--Vinogradov theorem at level $P^{1/2}L^{-B}$ in Lemma~\ref{lem:variance}, and the sieve and Lemma~\ref{lem:M} for the tail of the singular series beyond $Q$. The only quantity that depends on the zeros of $L$-functions is $V_\chi(X,P)$ for $q\le Q$.
+\end{remark}
+
+\section{The least Goldbach prime under GRH and pair correlation}\label{sec:GRH}
+
+\begin{lemma}\label{lem:VGRH}
+Let $\chi$ be a character modulo $q$, assume GRH for $\chi$, and let $4\le P\le X$. Then $V_\chi(X,P)\ll PX\log^2(qX)$, with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+Since $w$ has compact support in $(\frac14,1)$ and $\int w'=0$, integration by parts gives
+\[
+\psi_w(x,\chi)-\delta_\chi\hat w_0P=-\int w'(t)\,\Delta_{Pt}(x,\chi)\,dt .
+\]
+By Cauchy--Schwarz, $V_\chi(X,P)\le\|w'\|_1^2\max_{P/4\le h\le P}\int_X^{2X}|\Delta_h(x,\chi)|^2dx$, and Lemma~\ref{lem:Schi} gives the claim.
+\end{proof}
+
+Lemma~\ref{lem:VGRH} uses the zeros up to height about $X^2$, through the truncated explicit formula. The next lemma uses only the zeros up to height $X^{1+\eps}/P$, and it converts pair correlation into a smaller variance. We take $w$ symmetric about $\frac58$, that is $w(\frac58+t)=w(\frac58-t)$; the conclusions about $p(N)$ do not depend on $w$.
+
+\begin{lemma}\label{lem:Z}
+Let $\chi$ be primitive modulo $q$ and assume GRH for $\chi$. Let $w$ be symmetric about $\frac58$, $X$ large, $2\le P\le X^{1/2}$ and $\eps\in(0,\frac1{10})$. Then
+\[
+V_\chi(X,P)\ll_{w,\eps}P^2\int_0^{T_0}G(T)F_\chi(X,T)\,dT+P^2X^{4\eps}\log^2(qX),\qquad G(T)=\frac PX\Big(1+\frac{TP}{3X}\Big)^{-3},
+\]
+where $T_0=X^{1+\eps}/P$.
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item $V_\chi(X,P)\ll PX\log^2(qX)$;
+\item if $F_\chi(X,T)\ll_\chi T\log T$ for $X^\eps\le T\le X$ and $\cL\le P\le X^{1/2}$, then $V_\chi(X,P)\ll_\chi PX\cL$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f_x(y)=w((y-x)/P)$ and $\tilde F_x(s)=\int f_x(y)y^{s-1}dy$. By \eqref{eq:explicit}, $\psi_w(x,\chi)=\delta_\chi\tilde F_x(1)-\sum_\rho\tilde F_x(\rho)+O(P/X)$, and $\tilde F_x(1)=\hat w_0P$. Put $x'=x+\frac58P$, $w_0(t)=w(\frac58+t)$, which is even and supported in $|t|<\frac38$, and $A(u)=\int w_0(t)e^{iut}dt$, which is real, even and rapidly decreasing. For $\rho=\frac12+i\gamma$ with $|\gamma|\le T_0$,
+\[
+\tilde F_x(\rho)=Px'^{-1/2+i\gamma}\Big[A\Big(\frac{\gamma P}{x'}\Big)+r_\rho\Big],\qquad|r_\rho|\ll\frac PX+\frac{|\gamma|P^2}{X^2},
+\]
+from $(1+Pt/x')^{\rho-1}=\exp((\rho-1)(Pt/x'+O(P^2/X^2)))$ and $|\gamma|P^2/X^2\le X^{\eps}P/X<1$. For a zero $\rho=\beta+i\gamma$ with $|\gamma|>T_0$, $B$ integrations by parts give $|\tilde F_x(\rho)|\ll_BPX^{\beta-1}(|\gamma|P/X)^{-B}$. With $N(T,\chi)\ll(T+1)\log(q(T+2))$, the zeros with $|\gamma|\le T_0$ give $\sum|r_\rho|\ll X^{2\eps}\log(qX)$, and, for $B$ large in terms of $\eps$, the zeros with $|\gamma|>T_0$ give $\sum|\tilde F_x(\rho)|\ll PX^{-3/2}\log(qX)$. Hence
+\[
+\psi_w(x,\chi)-\delta_\chi\hat w_0P=-Px'^{-1/2}\sum_{|\gamma|\le T_0}A\Big(\frac{\gamma P}{x'}\Big)x'^{i\gamma}+O\big(PX^{-1/2+2\eps}\log(qX)\big),
+\]
+and, since $x'\in[X,2.01X]$,
+\[
+V_\chi(X,P)\le2P^2\int_X^{2.01X}\Big|\sum_{|\gamma|\le T_0}A\Big(\frac{\gamma P}{x'}\Big)x'^{i\gamma}\Big|^2\frac{dx'}{x'}+O\big(P^2X^{4\eps}\log^2(qX)\big).
+\]
+Since $A$ is even, $A(\gamma P/x')=\int_{|\gamma|}^{T_0}g_{x'}(T)dT+A(T_0P/x')$ with $g_{x'}(T)=-(P/x')A'(TP/x')$, and $|g_{x'}(T)|\ll G(T)$ uniformly for $x'\in[X,2.01X]$, $\int_0^\infty G\ll1$. Hence, with $S_T(x')=\sum_{|\gamma|\le T}x'^{i\gamma}$,
+\[
+\sum_{|\gamma|\le T_0}A\Big(\frac{\gamma P}{x'}\Big)x'^{i\gamma}=\int_0^{T_0}g_{x'}(T)S_T(x')dT+A\Big(\frac{T_0P}{x'}\Big)S_{T_0}(x').
+\]
+The last term is $\ll X^{-1}\log(qX)$, since $A(u)\ll_B|u|^{-B}$, $T_0P/x'\ge X^{\eps}/2.01$ and $|S_{T_0}|\le N(T_0,\chi)$; it is absorbed in the error term. By Cauchy--Schwarz the square of the integral is $\ll\int_0^{T_0}G(T)|S_T(x')|^2dT$. Finally $4/(4+u^2)=\int e^{-2|t|}e^{iut}dt$ gives $F_\chi(X,T)=\int e^{-2|t|}|S_T(Xe^t)|^2dt\ge e^{-1.4}\int_X^{2.01X}|S_T(x')|^2dx'/x'$, which proves the main inequality.
+
+(i) By \eqref{eq:localcount}, $F_\chi(X,T)\le\sum_{|\gamma|\le T}\sum_{\gamma'}\frac4{4+(\gamma-\gamma')^2}\ll(T+1)\log^2(q(T+2))$. With $T=uX/P$ the integral is $\ll(X/P)\log^2(qX)$, and $P^2X^{4\eps}\le PX$.
+(ii) On $X^\eps\le T\le X$ the hypothesis gives $P^2\int G(T)T\log T\,dT\ll P^2(P/X)\cL(X/P)^2=PX\cL$. On $X<T\le T_0$ the bound of (i) gives $\ll X\log^2(qX)$, and on $T<X^\eps$ it gives $\ll P^3X^{2\eps-1}\log^2(qX)$. These terms and $P^2X^{4\eps}\log^2(qX)$ are $\ll_\chi PX\cL$ for $\cL\le P\le X^{1/2}$.
+\end{proof}
+
+\begin{remark}\label{rem:height}
+In the proof of Lemma~\ref{lem:Z} a zero $\beta+i\gamma$ with $|\gamma|>T_0=X^{1+\eps}/P$ enters only through the bound $|\tilde F_x(\rho)|\ll PX^{\beta-1}(|\gamma|P/X)^{-B}$, which holds for every $\beta\le1$; GRH is used only for the zeros with $|\gamma|\le T_0$. So at height $X$, Lemma~\ref{lem:Z}(i) in place of Lemma~\ref{lem:VGRH}, together with $|\psi_w(x,\chi)-\psi_w(x,\chi^*)|\le\log q$ for imprimitive $\chi$, gives Corollary~\ref{cor:C1} from GRH for the characters of modulus $q\le Q$ and their zeros of height at most $X^{1+\eps}$. In the setting of Corollary~\ref{cor:C1}, where $P=\xi\cL^2\le\cL^3$, finitely many zeros off the critical line for each $\chi$ do no harm: such a zero with $|\gamma|\le T_0$ adds $O(PX^{\beta-1})$ to $\psi_w(x,\chi)$, hence $O(P^2X^{2\beta-1})$ to $V_\chi(X,P)$, which is $\ll_\chi PX$ since $\beta<1$. As the implied constants then depend on $\chi$, this gives only the first statement of Corollary~\ref{cor:C1}, with $Q(X)\to\infty$ slowly as in the proof of Corollary~\ref{cor:C2}; the second statement needs a bound uniform in $\chi$. For larger $P$ this argument fails.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:C1}}
+Let $1\le\xi\le\cL$, $P=\xi\cL^2$ and $Q=\min(e^{\sqrt\xi},P^{1/6})$. Lemma~\ref{lem:VGRH} gives $V_\chi(X,P)\ll PX\cL^2$ for every $\chi$ modulo $q\le Q$. Since $\sum_{q\le Q}\mu^2(q)/\varphi(q)\ll\log2Q$, Theorem~\ref{thm:C} gives
+\[
+\frac{E_P(X)}X\ll\frac{\cL L}P+L^{-A}+\frac1Q+P^{-1/6}+\frac{\cL^2\log2Q}P\ll\xi^{-1/2}+L^{-A}.
+\]
+This is the second statement. For the first, let $\xi^*(N)=\min(\inf_{M\ge N}\xi(M),\log\log N)$; it is non-decreasing, tends to infinity and satisfies $\xi^*\le\xi$. For $N\in(X,2X]$ we have $\xi(N)(\log N)^2\ge\xi^*(X)\cL^2$, so the even $N\in(X,2X]$ with $p(N)>\xi(N)(\log N)^2$ number at most $E_{P(X)}(X)$ with $P(X)=\xi^*(X)\cL^2$. Summing over $X=x/2^j$, $j\le\frac12\log_2x$, the number of such $N\le x$ is at most $x\sup_{X\ge\sqrt x}E_{P(X)}(X)/X+\sqrt x=o(x)$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:C2}}
+By Lemma~\ref{lem:Z}(ii) and $|\psi_w(x,\chi)-\psi_w(x,\chi^*)|\le\log q$, for every $\chi$ there are $C_\chi$ and $X_\chi$ with $V_\chi(X,P)\le C_\chi PX\cL$ for $X\ge X_\chi$ and $\cL\le P\le X^{1/2}$. Choose $Q=Q(X)\to\infty$ so slowly that $X\ge X_\chi$ and $C_\chi\log2Q\le\log\log\cL$ for every $\chi$ of modulus $q\le Q(X)$. Let $\xi\le\log\cL$ tend to infinity and $P=\xi\cL\log\cL$, so that $L=(1+o(1))\log\cL$. Theorem~\ref{thm:C} gives
+\[
+\frac{E_P(X)}X\ll\frac{\cL L}P+L^{-A}+\frac1Q+P^{-1/6}+\frac{\cL\log\log\cL}P=o(1).
+\]
+The passage to almost all $N$ is as in the proof of Corollary~\ref{cor:C1}. \qed
+
+\section{Elementary bounds}\label{sec:elementary}
+
+\begin{proof}[Proof of Proposition~\ref{prop:elementary}]
+(a) Let $P=c\log(2X)\log\log(2X)$. Every even $N\in(X,2X]$ with $p(N)\le P$ has $N-p$ prime for some prime $3\le p\le P$, so their number is at most $\pi(P)(\pi(2X)-\pi(X-P))=(1+o(1))\frac P{\log P}\frac X{\log X}=(1+o(1))cX$. There are $X/2+O(1)$ even $N$ in $(X,2X]$, and $P\ge c\log N\log\log N$ for each of them.
+
+(b) Let $y\in(X,2X-P-2]$ be an integer and let $N$ be the even number in $\{y+P+1,y+P+2\}$, so $N\in(X,2X]$. Every odd prime $m\le P$ has $N-m\in[N-P,N-3]\subset(y,y+P]$. If this interval contains no prime, then $p(N)>P$. The map $y\mapsto N$ is at most two-to-one.
+
+(c) Let $b=1$ and let $y\in(X,2X-P-6]$ be such that $(y,y+P+3]$ contains no prime $\equiv1\pmod3$. Choose $N\in(y+P,y+P+6]$ with $N\equiv2\pmod6$. If $m\le P$ is an odd prime with $N-m$ prime, then $N-m\in[N-P,N-3]\subset(y,y+P+3]$ and $N-m\ne3$ because $N-3>P$. Hence $N-m\equiv2\pmod3$, so $3\mid m$ and $m=3$. Thus $p(N)>P$ or $N-3$ is prime. Each $N$ arises from at most six values of $y$. For $b=2$ take $N\equiv4\pmod6$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:converse}]
+Let $N=M+1$ and $N=p_1+p_2+p_3$ with $p_3\le U(N)$. If $p_3$ is odd, then $N-p_3=p_1+p_2$ lies in $[N-U(N),N-3]\subset[M+1-U(M+1),M]$. If $p_3=2$, then $p_1+p_2=N-2$ is odd, so one of $p_1,p_2$ equals $2$ and $N=4+p$ with $p$ prime; then $M=p+3$ is a sum of two primes.
+\end{proof}
+
+\section{A prime third summand under GRH}\label{sec:ternary}
+
+From now on $N$ is a large odd integer, $\cL=\log N$, $\ell=\log\cL$, $U=U(N)$ and $L=\log U$. Fix $w\in C_c^\infty((\frac14,1))$ and $\omega\in C_c^\infty((0.3,0.6))$ with $0\le w,\omega\le1$, $w\not\equiv0$ and $\omega\ge\frac12$ on $[0.35,0.55]$; then $c(\omega):=\int\omega(t)\omega(1-t)dt\ge0.025$. Put $\hat w_0=\int w$ and
+\begin{gather*}
+S(\alpha)=\sum_n\Lambda(n)\omega(n/N)e(n\alpha),\qquad V(\beta)=\sum_n\omega(n/N)e(n\beta),\\
+S_w(\alpha)=\sum_m\Lambda(m)w(m/U)e(m\alpha),\qquad W(\beta)=\sum_mw(m/U)e(m\beta),\\
+\wt W(\beta)=\int w(y/U)e(\beta y)dy,\\
+\tilde r(M)=\sum_{n_1+n_2=M}\Lambda(n_1)\Lambda(n_2)\omega\Big(\frac{n_1}N\Big)\omega\Big(\frac{n_2}N\Big),\qquad I_2(M)=\sum_{n_1+n_2=M}\omega\Big(\frac{n_1}N\Big)\omega\Big(\frac{n_2}N\Big),\\
+\mathcal R(N)=\sum_mw(m/U)\Lambda(m)\tilde r(N-m)=\int_0^1S_w(\alpha)S(\alpha)^2e(-N\alpha)d\alpha,\\
+J=\sum_mw(m/U)I_2(N-m)=\int_0^1W(\beta)V(\beta)^2e(-N\beta)d\beta.
+\end{gather*}
+Since $I_2(M)=N\int\omega(t)\omega(M/N-t)dt+O(1)$, we have $J=\hat w_0c(\omega)UN(1+o(1))$ when $U=o(N)$. The ternary singular series is
+\[
+\fS_3(N)=\sum_{q\ge1}\frac{\mu(q)c_q(N)}{\varphi(q)^3}=2\prod_{p\mid N,\,p>2}\Big(1-\frac1{(p-1)^2}\Big)\prod_{p\nmid N,\,p>2}\Big(1+\frac1{(p-1)^3}\Big)\ge2C_2>1.32,
+\]
+and $\fS_{3,K}(N)$ is its truncation to $q\le K$. By Poisson summation, for $|\beta|\le\frac12$ and every $A$, $|W(\beta)|+|\wt W(\beta)|\ll_AU(1+U|\beta|)^{-A}$, $|W(\beta)-\wt W(\beta)|\ll_AU^{-A}$ and $|V(\beta)|\ll_AN(1+N|\beta|)^{-A}$.
+
+\subsection{The small prime sum}
+
+\begin{lemma}\label{lem:G}
+Let $q\ge1$, $(a,q)=1$, $|\beta|\le\frac12$, $\lambda=2\pi\beta U$ and $U\ge8$, and assume GRH for every $L(s,\chi)$ with $\chi$ modulo $q$. For every $T>0$,
+\[
+\Big|S_w\Big(\frac aq+\beta\Big)-\frac{\mu(q)}{\varphi(q)}\wt W(\beta)\Big|\le2\log q+\sqrt q\Big(\frac12U^{1/2}B(q,\lambda;T)+\int\frac{w(t)}tdt+\frac8U+2\log q\Big),
+\]
+where $B$ is the bound of Lemma~\ref{lem:E1} for the profile $v=w$. In particular the left side is $\ll\sqrt{qU}\,(1+|\beta|U)^{1/2}\log(q(2+|\beta|U))$.
+\end{lemma}
+
+\begin{proof}
+The terms with $(m,q)>1$ are powers $p^j\in(U/4,U)$ of primes $p\mid q$: at most two for $p\in\{2,3\}$ and one for $p\ge5$, so they contribute at most $2\log q$. For $(m,q)=1$, \eqref{eq:gauss} gives $\sum_{(m,q)=1}\Lambda(m)f(m)e(am/q)=\varphi(q)^{-1}\sum_\chi\chi(a)\tau(\bar\chi)\psi_f(\chi)$ with $f(y)=w(y/U)e(\beta y)$ and $\psi_f(\chi)=\sum_m\Lambda(m)\chi(m)f(m)$, and $|\psi_f(\chi)-\psi_f(\chi^*)|\le2\log q$ by the same count. By \eqref{eq:explicit}, $\psi_f(\chi^*)=\delta_{\chi^*}\wt W(\beta)-\sum_\rho F(\rho)-\sum_{\rm trivial}F(\rho)$. The trivial zeros contribute at most $|F(0)|+\sum_{m\ge1}|F(-m)|\le\int w(t)dt/t+\sum_{m\ge1}(U/4)^{-m}/m\le\int w(t)dt/t+8/U$. Since $\tau(\bar\chi_0)=\mu(q)$, the principal character gives the main term. By \eqref{eq:Frho}, $|F(\rho)|=U^{1/2}|\hat h_\lambda(\gamma)|$.
+
+The map $\chi\mapsto\bar\chi$ permutes the characters modulo $q$, $(\bar\chi)^*=\overline{\chi^*}$, and the zeros of $L(s,\overline{\chi^*})$ are the conjugates of those of $L(s,\chi^*)$. For a pair $\chi\ne\bar\chi$ we get
+\begin{multline*}
+|\tau(\bar\chi)|\sum_{\rho(\chi^*)}|\hat h_\lambda(\gamma)|+|\tau(\chi)|\sum_{\rho(\overline{\chi^*})}|\hat h_\lambda(\gamma)|\\
+=|\tau(\chi)|\int_{[0,\infty)}G\,dN(\cdot,\chi^*)\le\sqrt q\,B(q,\lambda;T);
+\end{multline*}
+for real $\chi$ the zeros are symmetric about the real axis, and the same bound holds for the quantity $2|\tau(\chi)|\sum_\rho|\hat h_\lambda(\gamma)|$. Dividing by $\varphi(q)$ after summing over $\chi$ gives the term $\frac12\sqrt qU^{1/2}B$. The last statement follows from Lemma~\ref{lem:E1} with $T=1+|\lambda|$.
+\end{proof}
+
+\subsection{The long prime sums near rationals}
+Write $\Delta_S(a/q+\beta)=S(a/q+\beta)-\mu(q)V(\beta)/\varphi(q)$.
+
+\begin{lemma}\label{lem:LMS}
+Let $1\le q\le U\le N^{1/2}$ with $U\ge4$, and assume GRH for every $L(s,\chi)$ with $\chi$ modulo $q$.
+\begin{enumerate}[label=(\roman*)]
+\item For $\Omega\in\{W,\wt W\}$, $\sumstar_{a\bmod q}\int_{-1/2}^{1/2}|\Omega(\beta)|^2|\Delta_S(a/q+\beta)|^2d\beta\ll qUN\cL^2$.
+\item For $1\le T\le U/2$,
+\[
+Y(T):=\sumstar_{a\bmod q}\int_{|\beta|\le T/U}\Big|\Delta_S\Big(\frac aq+\beta\Big)\Big|^2d\beta\ll\frac TU\,qN\cL^2,
+\]
+and for $\Omega\in\{W,\wt W\}$, $\sumstar_a\int_{-1/2}^{1/2}|\Omega(\beta)||\Delta_S(a/q+\beta)|^2d\beta\ll qN\cL^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $c_n=(\Lambda(n)e(an/q)-\mu(q)/\varphi(q))\omega(n/N)$, so that $\Delta_S(a/q+\beta)=\sum_nc_ne(n\beta)$. By \eqref{eq:gauss} and $\tau(\bar\chi_0)=\mu(q)$,
+\begin{equation}\label{eq:cnchar}
+c_n=\frac1{\varphi(q)}\sum_\chi\chi(a)\tau(\bar\chi)\big(\Lambda(n)\chi(n)-\delta_\chi\big)\omega(n/N)+b_n,
+\end{equation}
+where $b_n=0$ unless $n$ is a power of a prime dividing $q$, and $|b_n|\le\Lambda(n)\omega(n/N)$. The interval $(0.3N,0.6N)$ contains at most one power of each prime.
+
+(i) Since $|W-\wt W|\ll U^{-1}$ and $\sumstar_a\int_0^1|\Delta_S|^2\ll qN\cL$, it suffices to take $\Omega=\wt W$. As $w$ is real, $|\wt W(\beta)|=|\wt W(-\beta)|$, and $\wt W(-\beta)\sum_nc_ne(n\beta)$ is the Fourier transform of $x\mapsto\sum_nc_nw((n-x)/U)$. Extending the integral to $\R$, Plancherel's theorem gives
+\[
+\int_{-1/2}^{1/2}|\wt W(\beta)|^2|\Delta_S(a/q+\beta)|^2d\beta\le\int_\R\Big|\sum_nc_nw\Big(\frac{n-x}U\Big)\Big|^2dx .
+\]
+By \eqref{eq:cnchar}, $\sum_nc_nw((n-x)/U)=\varphi(q)^{-1}\sum_\chi\chi(a)\tau(\bar\chi)D_\chi(x)+B(x)$ with
+\[
+D_\chi(x)=\sum_n\big(\Lambda(n)\chi(n)-\delta_\chi\big)\omega(n/N)\,w\Big(\frac{n-x}U\Big),
+\]
+$|B(x)|\le\log q$, and $B(x)\ne0$ only on a set of measure at most $\nu(q)U$. By \eqref{eq:orth} and $|\tau(\chi)|^2\le q$, the sum over $a$ of $|\varphi(q)^{-1}\sum_\chi\chi(a)\tau(\bar\chi)D_\chi(x)|^2$ is at most $(q/\varphi(q))\sum_\chi|D_\chi(x)|^2$. For $n$ in the support of $w((n-x)/U)$ we have $\omega(n/N)=\omega(x/N)+O(U/N)$, and $\sum_nw((n-x)/U)=\hat w_0U+O(1)$, so $D_\chi(x)=\omega(x/N)\big(\psi_w(x,\chi)-\delta_\chi\hat w_0U\big)+O(U^2\cL/N+1)$, where $\psi_w$ is formed with $U$ in place of $P$; and $D_\chi(x)=0$ unless $x\in[0.29N,0.6N]$. Lemma~\ref{lem:VGRH}, whose proof applies to the present $w$, with $P=U$ on $[0.29N,0.58N]$ and $[0.58N,1.16N]$ gives $\int|D_\chi|^2\ll UN\cL^2$. Summing over $\chi$ and $a$,
+\[
+\sumstar_a\int_{-1/2}^{1/2}|\wt W|^2|\Delta_S|^2\ll\frac q{\varphi(q)}\varphi(q)UN\cL^2+\varphi(q)\nu(q)U\log^2q\ll qUN\cL^2 .
+\]
+
+(ii) Gallagher's lemma \cite[Lemma~1.9]{Mo71} gives $\int_{|\beta|\le\eta}|\sum_nc_ne(n\beta)|^2d\beta\ll\eta^2\int_\R|\sum_{x<n\le x+h}c_n|^2dx$ with $h=1/(2\eta)$. Take $\eta=T/U$. By \eqref{eq:cnchar},
+\begin{gather*}
+\sum_{x<n\le x+h}c_n=\frac1{\varphi(q)}\sum_\chi\chi(a)\tau(\bar\chi)E_\chi(x)+B(x),\
+E_\chi(x)=\sum_{x<n\le x+h}(\Lambda(n)\chi(n)-\delta_\chi)\omega(n/N),
+\end{gather*}
+where $|B(x)|\le\log q$, and $B(x)\ne0$ only on a set of measure $\ll\nu(q)h\cL$. By \eqref{eq:orth},
+\[
+\sumstar_a\Big|\frac1{\varphi(q)}\sum_\chi\chi(a)\tau(\bar\chi)E_\chi\Big|^2\le\frac q{\varphi(q)}\sum_\chi|E_\chi|^2 .
+\]
+Next $E_\chi(x)=\omega(x/N)\Delta_h(x,\chi)+O(h^2\cL/N+1)$, and $E_\chi$ vanishes unless $x\in[0.29N,1.16N]$. Lemma~\ref{lem:Schi} on two dyadic ranges gives $\int|\Delta_h(x,\chi)|^2dx\ll hN\cL^2$ there. Altogether
+\[
+\sumstar_a\int\Big|\sum_{x<n\le x+h}c_n\Big|^2dx\ll qhN\cL^2,\qquad\text{hence}\qquad Y(T)\ll\Big(\frac TU\Big)^2qhN\cL^2\ll\frac TU\,qN\cL^2 .
+\]
+For the weighted form split $|\beta|\le1/U$ and $2^{j-1}/U<|\beta|\le2^j/U$, where $|\Omega|\ll U2^{-2j}$, and bound the range $|\beta|>\frac14$ by $\sumstar_a\int_0^1|\Delta_S|^2\ll qN\cL$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:T4}}
+Let $A_0,A_1$ be constants with $A_1>2A_0^2$ and put
+\[
+K=A_0(\cL\ell)^2,\qquad U=A_1(\cL\ell)^4,\qquad Q_0=U/K=(A_1/A_0)(\cL\ell)^2 .
+\]
+For $q\le K$ and $(a,q)=1$ let $\fB(q,a)=\{\alpha:\ \|\alpha-a/q\|\le K/(qU)\}$. These boxes are disjoint, because $\|a/q-a'/q'\|\ge1/(qq')>K(q+q')/(qq'U)$ when $K(q+q')\le2K^2<U$. Let $\fm$ be the complement of their union. For $\alpha\in\fm$ Dirichlet's theorem at level $Q_0$ gives $(a,q)=1$, $q\le Q_0$ and $|\alpha-a/q|\le K/(qU)$; since $\alpha\notin\fB(q,a)$ we have $q>K$, and then $|\beta|U\le K/q<1$.
+
+\emph{Minor arcs.} By Lemma~\ref{lem:G} with $|\beta|U<1$ and $K<q\le Q_0$, and $\varphi(q)\gg q/\ell$,
+\[
+|S_w(\alpha)|\le\frac U{\varphi(q)}+O\big(\sqrt{Q_0U}\log Q_0\big)\ll\frac{U\ell}{\sqrt K}\qquad(\alpha\in\fm).
+\]
+With $\int_0^1|S|^2=\sum_n\Lambda(n)^2\omega(n/N)^2\le(0.6+o(1))N\cL$,
+\[
+\Big|\int_\fm S_wS^2e(-N\alpha)d\alpha\Big|\le\sup_\fm|S_w|\int_0^1|S|^2\ll\frac{UN\cL\ell}{\sqrt K}=UN\,A_0^{-1/2}.
+\]
+
+\emph{Boxes: the small primes.} On $\fB(q,a)$ we have $q(1+|\beta|U)\le2K$, so Lemma~\ref{lem:G} gives $S_w=\mu(q)\wt W(\beta)/\varphi(q)+\Delta_w$ with $|\Delta_w|\ll\sqrt{KU}\ell$. Since the boxes are disjoint, their contribution of $\Delta_wS^2$ is $\ll\sqrt{KU}\ell\cdot N\cL=UN(A_0/A_1)^{1/2}$.
+
+\emph{Boxes: the main term.} It remains to treat
+\[
+\mathcal M=\sum_{q\le K}\frac{\mu(q)}{\varphi(q)}\sumstar_a\int_{|\beta|\le\frac K{qU}}\wt W(\beta)S\Big(\frac aq+\beta\Big)^2e\Big(-N\Big(\frac aq+\beta\Big)\Big)d\beta .
+\]
+Replacing $S$ by $\mu(q)V/\varphi(q)$ and using $\sumstar_ae(-Na/q)=c_q(N)$ gives
+\[
+\sum_{q\le K}\frac{\mu(q)c_q(N)}{\varphi(q)^3}\int_{|\beta|\le K/(qU)}\wt W(\beta)V(\beta)^2e(-N\beta)d\beta .
+\]
+The half-width of each box is at least $1/U\ge N^{-1/2}$, so completing the integral to $|\beta|\le\frac12$ costs $O(N^{-A})$, and replacing $\wt W$ by $W$ costs $O(U^{-A}N)$. Hence this part equals $\fS_{3,K}(N)J+O(NU^{-A})$. Since $|c_q(N)|=\varphi((q,N))$ for squarefree $q$, $|\fS_3(N)-\fS_{3,K}(N)|\ll K^{-1+\eps}$.
+
+For the rest write $S^2-\mu^2V^2/\varphi^2=\Delta_S(S+\mu V/\varphi)$ and apply Cauchy--Schwarz over $(q,a,\beta)$:
+\begin{multline*}
+\sum_{q\le K}\frac1{\varphi(q)}\sumstar_a\int_{\rm box}|\wt W||\Delta_S||S+\mu V/\varphi|\\
+\le\Big(\sum_{q\le K}\frac1{\varphi(q)^2}\sumstar_a\int|\wt W|^2|\Delta_S|^2\Big)^{1/2}\Big(\sum_{q\le K}\sumstar_a\int_{\rm box}|S+\mu V/\varphi|^2\Big)^{1/2}.
+\end{multline*}
+By Lemma~\ref{lem:LMS}(i) the first factor is $\ll(UN\cL^2\sum_{q\le K}q/\varphi(q)^2)^{1/2}\ll(UN\cL^2\log K)^{1/2}$. The boxes are disjoint, so the second factor is $\ll(N\cL+N\log K)^{1/2}$. The product is $\ll U^{1/2}N\cL^{3/2}\ell^{1/2}=o(UN)$.
+
+\emph{Conclusion.} We have shown $\mathcal R(N)=\fS_3(N)J+O(UN[A_0^{-1/2}+(A_0/A_1)^{1/2}])+o(UN)$, and $\fS_3(N)J\ge1.32\,\hat w_0c(\omega)UN(1+o(1))$. Choose $A_0$ so that the term $A_0^{-1/2}$ is at most a tenth of the main term, and then $A_1\ge2A_0^2+1$ so that the term $(A_0/A_1)^{1/2}$ is as well. Then $\mathcal R(N)\ge\frac12\fS_3(N)J$ for large $N$. Representations in which $n_1$ or $n_2$ is a proper prime power contribute $\ll UL N^{1/2}\cL^2$. Those in which $m$ is a proper prime power contribute $\ll\sum_{m=p^j\le U,\,j\ge2}\Lambda(m)\tilde r(N-m)\ll U^{1/2}L\cdot N\ell$, by the upper-bound sieve $\tilde r(M)\ll\fS(M)N\ll N\ell$. Both are $o(UN)$, so some prime $p_3\in(U/4,U)$ has $N-p_3=p_1+p_2$ with primes $p_1,p_2\in(0.3N,0.6N)$. GRH was used for the moduli $q\le\max(Q_0,K)=Q_0=(A_1/A_0)(\cL\ell)^2$. \qed
+
+Each of the two applications of Lemma~\ref{lem:G} loses a factor $\log(q(2+|\beta|U))\asymp\ell$, which is the origin of the factor $(\log\log N)^4$ in $U$.
+
+\begin{corollary}\label{cor:T4asym}
+Let $N$ be a large odd integer and $U=U(N)$ with $(\cL\ell)^4=o(U)$ and $U\le N^{1/2}$. Assume GRH for every Dirichlet $L$-function of modulus at most $2U^{1/2}$. Then
+\[
+\mathcal R(N)=(1+o(1))\,\fS_3(N)\,\hat w_0\,c(\omega)\,UN,
+\]
+and the same holds for the part of $\mathcal R(N)$ in which $m$, $n_1$ and $n_2$ are primes.
+\end{corollary}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:T4} with $K=U^{1/2}/2$ and $Q_0=U/K=2U^{1/2}$; then $2K^2<U$, so the boxes are disjoint, and $\log Q_0\asymp\log K\asymp\log U$. The minor arcs contribute $\ll UN\cL\log U\,K^{-1/2}$ and the term $\Delta_w$ on the boxes contributes $\ll\sqrt{KU}\,N\cL\log U$; both are $\ll UN\cL\log U\,U^{-1/4}=o(UN)$, since $(\cL\ell)^4=o(U)$. The Cauchy--Schwarz term on the boxes is $\ll U^{1/2}N\cL^{3/2}(\log U)^{1/2}=o(UN)$. Since $U\le N^{1/2}$, Lemma~\ref{lem:LMS} applies and the box integrals can be completed as before; replacing $\wt W$ by $W$ costs $O(NU^{-A})$, the tail of the singular series is $\ll K^{-1+\eps}$, and the prime powers contribute $o(UN)$. Finally $J=\hat w_0c(\omega)UN(1+o(1))$.
+\end{proof}
+
+For instance $U=(\log\log\log N)(\cL\ell)^4$ gives an asymptotic formula with $p_3$ below $(\log N)^{4+\eps}$ for every fixed $\eps>0$ (compare \cite{Ha}, where $p_1$ lies in a short interval). This concerns the fixed weights $w,\omega$ above, with $n_1,n_2$ in $(0.3N,0.6N)$.
+
+\section{Explicit constants}\label{sec:explicit}
+
+\subsection{Choices}
+We run the proof of Theorem~\ref{thm:T4} with the weights
+\[
+w(t)=(1-x^4)^2,\ x=\frac{8t-5}3\ \ (\tfrac14\le t\le1),\qquad \omega(t)=(1-y^2)^3,\ y=10t-5\ \ (\tfrac25\le t\le\tfrac35),
+\]
+extended by $0$. Then $w\in C^1$ and $\omega\in C^2$ with $w'',\omega'''\in L^1$, which is all that \eqref{eq:explicit} and the integrations by parts below need. The weight $\omega$ is symmetric about $\frac12$, so $\int\omega(t)\omega(1-t)dt=\int\omega^2=1024/15015$, and the autocorrelation
+\begin{multline*}
+c(\delta)=\int\omega(t)\omega(t+\delta)dt=\frac{1024}{15015}-\frac{1024}{77}\delta^2+\frac{25600}{21}\delta^4-\frac{640000}7\delta^6\\
++\frac{3200000}7\delta^7-\frac{80000000}{21}\delta^9+\frac{2\cdot10^9}{77}\delta^{11}-\frac{2.5\cdot10^{11}}{3003}\delta^{13}
+\end{multline*}
+is non-increasing on $[0,\frac15]$: $c'(\delta)=-\frac{1024}{231}\delta(5\delta-1)^6g(\delta)$ with $g(\delta)=15625\delta^5+18750\delta^4+9000\delta^3+2050\delta^2+180\delta+6>0$. We take
+\[
+A_0=3296.76,\quad A_1=10^{7.5},\quad K=A_0(\cL\ell)^2,\quad U=A_1(\cL\ell)^4,\quad Q_0=U/K,\quad\delta=U/N,
+\]
+so that $A_1>2A_0^2$ and $Q_0=C_0(\cL\ell)^2$ with $C_0=A_1/A_0=9592.07\ldots\le9.6\cdot10^3$. The boxes $\fB(q,a)$ and the minor arcs $\fm$ are those of Section~\ref{sec:ternary}. Write $r(q)=e^\gamma\log\log q+2.50637/\log\log q$; by \cite[Thm.~15, (3.41)--(3.42)]{RS62}, $q/\varphi(q)<r(q)$ for every $q\ge3$. We also use $\theta(x)<1.01624x$ and $\psi(x)<1.03883x$ for $x>0$ \cite[Thms.~9, 12]{RS62}, and, under the Riemann Hypothesis, $|\psi(x)-x|<\sqrt x\log^2x/(8\pi)$ for $x>73.2$ \cite[Thm.~10]{Sch76}. For $q\ge1$, $\lambda\in\R$ and $T>0$ let
+\[
+\Delta_G(q,\lambda;T)=2\log q+\sqrt q\Big(\frac12U^{1/2}B(q,\lambda;T)+\int\frac{w(t)}tdt+\frac8U+2\log q\Big),
+\]
+the bound of Lemma~\ref{lem:G}. For fixed $T$ it is non-decreasing in $q$ and in $|\lambda|$.
+
+\subsection{The explicit lemmas}
+Let $\mathcal P=\int_0^1|S|^2$.
+
+\begin{lemma}\label{lem:E4}
+Assume the Riemann Hypothesis. Then $\mathcal P\le\log(0.6N)\big(N\int\omega^2+\frac12N^{1/2}B_\zeta+1\big)$, where $B_\zeta=B(1,0;10)$ is the bound of Lemma~\ref{lem:E1} for the profile $v=\omega^2$.
+\end{lemma}
+
+\begin{proof}
+$\mathcal P=\sum_n\Lambda(n)^2\omega(n/N)^2\le\log(0.6N)\sum_n\Lambda(n)\omega(n/N)^2$. Apply \eqref{eq:explicit} to $f(y)=\omega(y/N)^2$: $F(1)=N\int\omega^2$, the zeros of $\zeta$ are symmetric about the real axis, so $\sum_\rho|F(\rho)|\le\frac12N^{1/2}B_\zeta$ by \eqref{eq:Frho} and Lemma~\ref{lem:E1}, and the trivial zeros contribute at most $\sum_k(0.4N)^{-2k}/(2k)\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:E35}
+Assume GRH for every Dirichlet $L$-function of modulus at most $Q_0$. For $\alpha\in\fm$, $|S_w(\alpha)|\le\hat w_0Ur(K)/K+\Delta_G(Q_0,2\pi;4.16)$. For $\alpha\in\fB(q,a)$, $|S_w(\alpha)-\mu(q)\wt W(\beta)/\varphi(q)|\le\Delta_G(K,2\pi;4.15)$.
+\end{lemma}
+
+\begin{proof}
+On $\fm$ we have $K<q\le Q_0$ and $|\lambda|<2\pi$. Since $r(q)/q$ is decreasing, $|\mu(q)\wt W(\beta)|/\varphi(q)\le\hat w_0Ur(K)/K$, and Lemma~\ref{lem:G} with $T=4.16$ together with the monotonicity of $\Delta_G$ gives the first claim. On $\fB(q,a)$ we have $q\le K$ and $|\lambda|\le2\pi K/q$. Apply Lemma~\ref{lem:G} with $T=4.15K/q$. Then $qT/2\pi$ does not depend on $q$, so $\Lambda_T$ and $\log(qT)$ are constant, and $q\big(n_0T+(n_1+\lambda^2n_2)/T\big)$ with $\lambda=2\pi K/q$ equals $4.15Kn_0+n_1q^2/(4.15K)+(2\pi)^2Kn_2/4.15$, which increases with $q$; the same holds for the second root, and the remaining terms of $\Delta_G$ increase with $q$. So $\Delta_G(q,2\pi K/q;4.15K/q)\le\Delta_G(K,2\pi;4.15)$.
+\end{proof}
+
+\begin{lemma}\label{lem:E6}
+Let $\mathcal M_0=\sum_{q\le K}\mu(q)c_q(N)\varphi(q)^{-3}\int_{|\beta|\le K/(qU)}\wt WV^2e(-N\beta)d\beta$ and $R(\sigma)=\prod_p(1+p^\sigma(p-1)^{-2})$, $R_0=R(0)$. Then $\mathcal M_0\ge\fS_{3,K}(N)J-E_{\rm cmp}-E_{WW}$, where
+\begin{gather*}
+E_{\rm cmp}=4R_0\hat w_0U\min_{1\le A\le3}\Big(\frac{N^2\|\omega^{(A)}\|_1^2}{(2\pi N)^{2A}}\frac{U^{2A-1}}{2A-1}\Big)+4R_0\hat w_0U\Big(\frac{\|\omega''\|_1}{4N}\Big)^2,\\
+E_{WW}=R_0\frac{\|w''\|_1}{4U}\Big(N\int\omega^2+1\Big),
+\end{gather*}
+$\fS_{3,K}(N)\ge2C_2-\min_{\sigma\in\{1/2,3/4,9/10\}}R(\sigma)K^{-\sigma}$ with $2C_2\ge1.32032$, and
+\[
+J\ge\Big(\hat w_0U-\frac{\|w''\|_1}{12U}\Big)N\Big(c(\delta)-\frac{\|\omega''\|_1+\|\omega'\|_2^2}{6N^2}\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+For squarefree $q$, $|c_q(N)|/\varphi(q)^3\le\varphi(q)^{-2}$, so $\sum_q\mu^2(q)|c_q(N)|/\varphi(q)^3\le R_0$, and by Rankin's trick $|\fS_3(N)-\fS_{3,K}(N)|\le K^{-\sigma}R(\sigma)$. Poisson summation gives
+\[
+|V(\beta)|\le N\|\omega^{(A)}\|_1(2\pi N|\beta|)^{-A}+\frac{\|\omega''\|_1}{4N},\qquad|W-\wt W|\le\frac{\|w''\|_1}{4U},\qquad|\wt W|\le\hat w_0U.
+\]
+Completing each integral from $|\beta|\le K/(qU)$, whose half-width is at least $1/U$, to $|\beta|\le\frac12$, and replacing $\wt W$ by $W$, gives $E_{\rm cmp}$ and $E_{WW}$, using $\sum_n\omega(n/N)^2\le N\int\omega^2+1$. Finally $J=\sum_mw(m/U)I_2(N-m)$, $\sum_mw(m/U)\ge\hat w_0U-\|w''\|_1/(12U)$ and, since $\omega(1-x)=\omega(x)$, $I_2(N-m)\ge N\big(c(m/N)-(\|\omega''\|_1+\|\omega'\|_2^2)/(6N^2)\big)$ by the Euler--Maclaurin formula; $c$ is non-increasing and $m/N\le\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:E7}
+Assume GRH for every Dirichlet $L$-function of modulus at most $K$. Then the long-prime error
+\[
+E_{\rm long}=\sum_{q\le K}\frac1{\varphi(q)}\sumstar_a\int_{\rm box}|\wt W||\Delta_S||S+\mu V/\varphi|
+\]
+of Section~\ref{sec:ternary} satisfies $E_{\rm long}\le\sqrt{Y}\sqrt{X_2}$, where $X_2\le\big(\mathcal P^{1/2}+(P_1(1+\log K)(N\int\omega^2+1))^{1/2}\big)^2$ and
+\begin{gather*}
+\sqrt Y\le\sqrt{P_2(1+\log K)}\,M_K+\sqrt{P_1(1+\log K)}\,\log K\,\|w\|_2U^{1/2},\\
+M_K=Z_L+Z_H+(\eps_N+\log K)\|w\|_2U^{1/2},
+\end{gather*}
+with $P_1=\zeta(2)\zeta(3)/\zeta(6)$, $P_2=\prod_p\big(1+\frac{2p-1}{p(p-1)^2}\big)$, $\eps_N=\|\omega''\|_1/(4N)+\int\omega(t)dt/t+3/N$, and $Z_L$, $Z_H$ as defined in the proof.
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz $E_{\rm long}\le\sqrt Y\sqrt{X_2}$ with $Y=\sum_{q\le K}\varphi(q)^{-2}\sumstar_a\int|\wt W|^2|\Delta_S|^2$ and $X_2=\sum_{q\le K}\sumstar_a\int_{\rm box}|S+\mu V/\varphi|^2$; the bound for $X_2$ follows from Minkowski's inequality, the disjointness of the boxes and $\sum_{q\le x}1/\varphi(q)\le P_1(1+\log x)$. All norms below are in $L^2(|\wt W|^2d\beta)$ over $|\beta|\le\frac12$, summed over $a$.
+
+Summing \eqref{eq:cnchar} against $e(n\beta)$ gives $\Delta_S=\varphi(q)^{-1}\sum_\chi\chi(a)\tau(\bar\chi)E_\chi+B$ with $|B|\le\log q$, where now $E_\chi(\beta)=\sum_n\Lambda(n)\chi(n)\omega(n/N)e(n\beta)-\delta_\chi V(\beta)$. By \eqref{eq:orth},
+\[
+\sumstar_a\int|\wt W|^2|\Delta_S-B|^2=\frac1{\varphi(q)}\sum_\chi|\tau(\chi)|^2\int|\wt W|^2|E_\chi|^2\le q\max_\chi\int|\wt W|^2|E_\chi|^2 .
+\]
+Moreover $|E_\chi-E_{\chi^*}|\le\log q$ and, by \eqref{eq:explicit} with $f(y)=\omega(y/N)e(\beta y)$, $E_{\chi^*}=\delta_\chi(\wt V-V)-Z-(\text{trivial zeros})$ with $\wt V(\beta)=\int\omega(y/N)e(\beta y)dy$, $|\wt V-V|\le\|\omega''\|_1/(4N)$, trivial zeros at most $\int\omega(t)dt/t+3/N$, and $Z(\beta)=\sum_\rho G_\rho(\beta)$, $G_\rho(\beta)=\int\omega(y/N)y^{\rho-1}e(\beta y)dy$. Since $\|\wt W\|_2=(U\int w^2)^{1/2}$, Minkowski's inequality and $\sum_{q\le x}q/\varphi(q)^2\le P_2(1+\log x)$ reduce the claim to the bound $\|Z\|\le Z_L+Z_H$, uniformly for $\chi^*$ of conductor at most $K$.
+
+Let $c=8$, $T_1=cN/U$, $a=\log1.5$, $s=2\pi/a$, and for $T>0$
+\[
+\mathcal W(T)=2(N_1+E_1)+\frac s\pi\log\frac{K(T+s)}{2\pi}+4E(K,T+s),
+\]
+with $N_1,E_1$ as in Lemma~\ref{lem:E1} at $q=K$. By \eqref{eq:BMOR} and partial summation, for every zero $\gamma$ with $|\gamma|\le T$ we have $\sum_{\gamma'}(1-|\gamma-\gamma'|/s)_+\le\mathcal W(T)$.
+
+\emph{Low zeros} $|\gamma|\le T_1$. Let $Z_{\rm low}$ be their part of $Z$. Then $\int|\wt W|^2|Z_{\rm low}|^2\le(\hat w_0U)^2\int_\R|Z_{\rm low}|^2$, and by Plancherel in $y$ and $u=\log y$, $\int_\R|Z_{\rm low}|^2=\int\Phi(u)|\sum_{|\gamma|\le T_1}e^{i\gamma u}|^2du$ with $\Phi(u)=\omega(e^u/N)^2\le\mathbf 1_I(u)$, $|I|=a$. Since $\mathbf 1_I(u)\le\frac{\pi^2}4\big(\frac{\sin(\pi(u-u_0)/a)}{\pi(u-u_0)/a}\big)^2$ for the centre $u_0$ of $I$, and the right side has Fourier transform $\frac{\pi^2}4a(1-a|\xi|/2\pi)_+\ge0$,
+\[
+\int_\R|Z_{\rm low}|^2\le\frac{\pi^2}4a\,N(T_1,\chi^*)\,\mathcal W(T_1),\qquad\text{so}\qquad \|Z_{\rm low}\|\le Z_L:=\hat w_0U\Big(\frac{\pi^2}4a\,\mathcal N_L\,\mathcal W(T_1)\Big)^{1/2},
+\]
+where $\mathcal N_L=\frac{T_1}\pi\log\frac{KT_1}{2\pi e}+E(K,T_1)\ge N(T_1,\chi^*)$.
+
+\emph{Bands} $2^jT_1<|\gamma|\le2^{j+1}T_1$, $j\ge0$. The number of zeros in a band is at most $\mathcal N_j=\frac{2^jT_1}\pi\big(\log\frac{K2^jT_1}{2\pi e}+2\log2\big)+2E(K,2^{j+1}T_1)$. Split at $|\beta|=b_j=\kappa_02^jT_1/(2\pi N)$ with $\kappa_0=0.8$. For $|\beta|>b_j$, $|\wt W(\beta)|\le U\cdot WA_j$ with $WA_j=\min\big(\hat w_0,\min_{A\in\{1,2\}}\|w^{(A)}\|_1(\kappa_0c2^j)^{-A}\big)$, and the Fej\'er bound above applies to the band. For $|\beta|\le b_j$ the phase $\gamma\log t+2\pi\beta Nt$ of $G_\rho(\beta)=N^{\rho}\int\omega(t)t^{\rho-1}e(\beta Nt)dt$ has derivative at least $\kappa_1|\gamma|$ on $[0.4,0.6]$, $\kappa_1=1/0.6-\kappa_0$, and second and third derivatives at most $6.25|\gamma|$ and $31.25|\gamma|$. Two integrations by parts, with $\omega,\omega',\omega''$ vanishing at the ends, give $|G_\rho(\beta)|\le N^{1/2}C_2^{\rm ibp}\gamma^{-2}$, where, with $a_\omega(t)=\omega(t)t^{-1/2}$,
+\[
+C_2^{\rm ibp}=\frac{\|a_\omega''\|_1}{\kappa_1^2}+\frac{18.75\|a_\omega'\|_1}{\kappa_1^3}+\|a_\omega\|_1\Big(\frac{31.25}{\kappa_1^3}+\frac{117.1875}{\kappa_1^4}\Big).
+\]
+Hence the band contributes at most $U\,WA_j\big(\frac{\pi^2}4a\mathcal N_j\mathcal W(2^{j+1}T_1)\big)^{1/2}+\|w\|_2U^{1/2}N^{1/2}C_2^{\rm ibp}\mathcal N_j(2^jT_1)^{-2}$, and $Z_H$ is the sum of these bounds over $j\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:E8}
+Assume the Riemann Hypothesis. The representations in $\mathcal R(N)$ in which $m$ is a proper prime power contribute at most
+\[
+E_{pp,m}=1.01624\big(U^{1/2}+U^{1/3}\log_2U\big)\log(0.6N)\Big(0.2N+\frac{2\sqrt{0.6N}\log^2(0.6N)}{8\pi}\Big),
+\]
+and those in which $n_1$ or $n_2$ is a proper prime power at most $E_{pp,n}=2\cdot1.03883\,U\log(0.6N)\cdot1.01624\big(\sqrt{0.6N}+N^{1/3}\cL/\log2\big)$.
+\end{lemma}
+
+\begin{proof}
+Use $\psi(x)-\theta(x)\le\theta(\sqrt x)+\theta(x^{1/3})\log_2x$, $\theta(x)<1.01624x$, $\psi(x)<1.03883x$, and $\tilde r(M)\le\log(0.6N)(\psi(0.6N)-\psi(0.4N))$ together with Schoenfeld's bound at both ends.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:T4E}}
+By the decomposition of Section~\ref{sec:ternary} and Lemmas~\ref{lem:E4}--\ref{lem:E8}, the part of $\mathcal R(N)$ coming from triples of primes is at least
+\[
+\fS_{3,K}(N)J-E_{\rm cmp}-E_{WW}-E_{\rm minor}-E_{\rm box}-E_{\rm long}-E_{pp,m}-E_{pp,n},
+\]
+with $E_{\rm minor}=\big(\hat w_0Ur(K)/K+\Delta_G(Q_0,2\pi;4.16)\big)\mathcal P$ and $E_{\rm box}=\Delta_G(K,2\pi;4.15)\mathcal P$. GRH is used for the moduli $q\le Q_0$ (minor arcs), $q\le K$ (boxes and Lemma~\ref{lem:E7}) and for $\zeta$ (Lemmas~\ref{lem:E4}, \ref{lem:E8}). After division by $UN$ every term is an explicit function of $\cL$. Appendix~\ref{app:constants} lists this function $F(\cL)$, the constants that enter it, and the small changes made in the version that was verified; each change can only decrease $F$. If $F(\cL)>0$, some prime $p_3\in(U/4,U)$ has $N-p_3=p_1+p_2$ with primes $p_1,p_2\in(0.4N,0.6N)$.
+
+\begin{proposition}\label{prop:Fpos}
+$F(\cL)>0$ for every $\cL\ge41.614$.
+\end{proposition}
+
+This is a computer-assisted statement; Appendix~\ref{app:constants} describes the two verifications. Theorem~\ref{thm:T4E} follows.
+
+\begin{proof}[Proof of Corollary~\ref{cor:T4E}]
+For odd $7\le N\le4\cdot10^{18}+3$, $N-3$ is an even number in $[4,4\cdot10^{18}]$, hence a sum of two primes \cite{OHP}, and $3\le10^{7.5}(\log N\log\log N)^4$. For $N\ge e^{41.614}$, which is less than $1.2\cdot10^{18}$, apply Theorem~\ref{thm:T4E}.
+\end{proof}
+
+\begin{remark}
+At $\cL=41.614$ the terms of $F$, in units of $UN$, are approximately: main term $0.0458$, minor arcs $0.0292$, boxes $0.0165$, long primes $3\cdot10^{-5}$, prime powers $10^{-7}$, completion below $10^{-6}$. The threshold $N_0$ is set by the two applications of Lemma~\ref{lem:G} and by the factor $c(\delta)$ in the main term, which differs from $c(0)$ by $4.6\%$ at $N_0$ because $U/N=e^{-4.2}$ there. In Lemma~\ref{lem:G} the error term $E(q,T)$ of \eqref{eq:BMOR} exceeds the main density $\frac1\pi\log(qT/2\pi)$ at the relevant heights $T\approx4$ and moduli $q\approx10^8$.
+\end{remark}
+
+\section{Type I sums for the small summand}\label{sec:T1}
+
+We keep the notation of Section~\ref{sec:ternary}, with $U=(\log N)^k$ for a fixed $k>2$. For odd $N$ let
+\[
+g_N(d)=\sum_{q\mid d}\frac{\mu^2(q)c_q(N)}{\varphi(q)^2}\qquad(d\text{ squarefree}).
+\]
+This is multiplicative, with $g_N(2)=0$, $g_N(p)=1-(p-1)^{-2}$ for $p\nmid N$ and $g_N(p)=p/(p-1)$ for $p\mid N$, $p>2$. For every prime $p$,
+\begin{equation}\label{eq:localidentity}
+1-\frac{g_N(p)}p=\Big(1-\frac1p\Big)\cdot\big(\text{the factor of }\fS_3(N)\text{ at }p\big),
+\end{equation}
+both sides being $1$ at $p=2$, $1-\frac1p+\frac1{p(p-1)^2}$ for $p\nmid N$, $p>2$, and $\frac{p-2}{p-1}$ for $p\mid N$, $p>2$. With Mertens' theorem this gives $\prod_{p<z}(1-g_N(p)/p)=\fS_3(N)e^{-\gamma}(\log z)^{-1}(1+o(1))$ uniformly in $N$.
+
+\begin{lemma}\label{lem:T1}
+Let $d\le U\le N^{1/2}$ be squarefree and assume GRH for every $L(s,\chi)$ with $\chi$ modulo a divisor of $d$. Then
+\[
+A_d:=\sum_{m\equiv0\,(d)}w(m/U)\tilde r(N-m)=\frac{g_N(d)}dJ+r_d,\qquad|r_d|\ll\frac1d\sum_{q\mid d}\Big(N\cL\Big(\frac{qU}{\varphi(q)}\Big)^{1/2}+qN\cL^2\Big).
+\]
+Consequently, for $2\le D\le U$,
+\[
+\sum_{d\le D}\mu^2(d)3^{\nu(d)}|r_d|\ll N\cL\sqrt U(\log D)^6+DN\cL^2(\log D)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathbf 1_{d\mid m}=d^{-1}\sum_{q\mid d}\sumstar_{a\bmod q}e(am/q)$. Since $\tilde r(M)=\int_0^1S^2e(-M\cdot)$, after the substitution $\alpha=\beta-a/q$ and $a\mapsto-a$,
+\[
+A_d=\frac1d\sum_{q\mid d}\sumstar_ae\Big(-\frac{Na}q\Big)\int_{-1/2}^{1/2}W(\beta)S\Big(\frac aq+\beta\Big)^2e(-N\beta)d\beta .
+\]
+No dissection is needed: $W$ localises each integral near $\beta=0$. Write $S=\mu(q)V/\varphi(q)+\Delta_S$. The term $\mu^2V^2/\varphi^2$ gives $\mu^2(q)\varphi(q)^{-2}e(-Na/q)\int WV^2e(-N\cdot)=\mu^2(q)\varphi(q)^{-2}e(-Na/q)J$ exactly, and summing over $a$ and $q$ gives $(g_N(d)/d)J$. Since $S^2-\mu^2V^2/\varphi^2=\Delta_S(\Delta_S+2\mu V/\varphi)$, the rest is at most
+\begin{multline*}
+\sumstar_a\int|W||\Delta_S|^2+\frac2{\varphi(q)}\Big(\sumstar_a\int|W||\Delta_S|^2\Big)^{1/2}\Big(\sumstar_a\int|W||V|^2\Big)^{1/2}\\
+\ll qN\cL^2+N\cL\Big(\frac{qU}{\varphi(q)}\Big)^{1/2},
+\end{multline*}
+by Lemma~\ref{lem:LMS}(ii) and $\sumstar_a\int|W||V|^2\le\varphi(q)\sup|W|\int|V|^2\ll\varphi(q)UN$. For the sum over $d$ write $d=qe$:
+\[
+\sum_{d\le D}\frac{\mu^2(d)3^{\nu(d)}}d\sum_{q\mid d}\Big(\frac q{\varphi(q)}\Big)^{1/2}\le\sum_{q\le D}\frac{3^{\nu(q)}}q\Big(\frac q{\varphi(q)}\Big)^{1/2}\sum_{e\le D/q}\frac{\mu^2(e)3^{\nu(e)}}e\ll(\log D)^6,
+\]
+and $\sum_{d\le D}3^{\nu(d)}\sigma(d)/d\ll D(\log D)^2$.
+\end{proof}
+
+The level of distribution in $m$ is therefore $D=U/(\cL^2(\log U)^{O(1)})$, that is $U^{1-2/k-o(1)}$; the $\cL^2$ comes from Lemma~\ref{lem:Schi}. For $d=1$ the lemma gives a sum of two primes in every interval $[N-U,N]$ with $U\ge C(\log N)^2$, under the Riemann Hypothesis, which is the classical statement \cite{Ka67,MV75}.
+
+For part (c) of Theorem~\ref{thm:almostprimes} we need the same statement without weights on $n_1,n_2$. Let $r(M)=\sum_{n_1+n_2=M}\Lambda(n_1)\Lambda(n_2)$ and $J^\sharp=\sum_mw(m/U)(N-m-1)=\hat w_0UN(1+o(1))$.
+
+\begin{lemma}\label{lem:T1sharp}
+Under the hypotheses of Lemma~\ref{lem:T1}, $\sum_{m\equiv0\,(d)}w(m/U)r(N-m)=(g_N(d)/d)J^\sharp+r_d^\sharp$, where $r_d^\sharp$ satisfies the bounds of Lemma~\ref{lem:T1}.
+\end{lemma}
+
+\begin{proof}
+Let $S^\sharp(\alpha)=\sum_{n\le N}\Lambda(n)e(n\alpha)$ and $V^\sharp(\beta)=\sum_{n\le N}e(n\beta)$. For $M<N$ we have $r(M)=\int_0^1S^{\sharp2}e(-M\cdot)$, since $n_1+n_2=M$ forces $n_i<N$, and $\int WV^{\sharp2}e(-N\cdot)=J^\sharp$. The proof of Lemma~\ref{lem:T1} uses $\omega$ only through Lemma~\ref{lem:LMS}(ii), $\int|V|^2\ll N$ and $\int|S|^2\ll N\cL$. In the proof of Lemma~\ref{lem:LMS}(ii) with $c_n=(\Lambda(n)e(an/q)-\mu(q)/\varphi(q))\mathbf 1_{[1,N]}(n)$, a window $(x,x+h]\subset[1,N]$ gives exactly the character sums $\Delta_h(x,\chi)$, so no smoothing step is needed; windows meeting $0$ or $N$ contribute $\ll qh^3\cL^2$ after summing over $a$, which is $\ll qhN\cL^2$ since $h\le U\le N^{1/2}$. The rest of the proof is unchanged.
+\end{proof}
+
+\section{Almost-prime third summands}\label{sec:almostprimes}
+
+\subsection{The sieve set-up}
+Let $U=(\log N)^k$ with $k>2$ fixed. For $m\in(U/4,U)$ put $a_m=w(m/U)\tilde r(N-m)/N\ge0$, and let $\mathcal X=J/N=\hat w_0c(\omega)U(1+o(1))$. For squarefree $d$, $|\cA_d|:=\sum_{d\mid m}a_m=\mathcal Xg_N(d)/d+R_d$ with $R_d=r_d/N$. The density satisfies $0\le g_N(p)/p\le\frac12$ for every $p$ (the extreme case is $p=3\mid N$), and $\sum_{w\le p<z}g_N(p)p^{-1}\log p=\log(z/w)+O(1)$ uniformly in $N$, since $g_N(p)/p-1/p=O(p^{-2})$. Fix $\alpha<1-2/k$ and put $D=U^\alpha$. By Lemma~\ref{lem:T1},
+\[
+\sum_{d<D}\mu^2(d)3^{\nu(d)}|R_d|\ll\cL\sqrt U L^6+D\cL^2L^2\le\mathcal X/L^3
+\]
+for large $N$, and every modulus used is less than $D<(\log N)^{k-2}$. Let $F,f$ be the functions of the linear sieve: $F(s)=2e^\gamma/s$ for $0<s\le3$, $f(s)=2e^\gamma\log(s-1)/s$ for $2\le s\le4$, $(sF(s))'=f(s-1)$ for $s>3$, $(sf(s))'=F(s-1)$ for $s>2$. Write $V(z)=\prod_{p<z}(1-g_N(p)/p)$ and $S(\cA,z)=\sum_{(m,P(z))=1}a_m$. The linear sieve \cite{Iw80}, \cite[Thm.~11.13]{FI} gives, for $z\le D$ and $s=\log D/\log z$,
+\[
+\mathcal XV(z)(f(s)-o(1))-\sum_{d<D,\,d\mid P(z)}|R_d|\le S(\cA,z)\le\mathcal XV(z)(F(s)+o(1))+\sum_{d<D,\,d\mid P(z)}|R_d|,
+\]
+and the upper bound holds with $F(s)=2e^\gamma/s$ also for $s<1$, since $S(\cA,z)\le S(\cA,D)$ and $V(D)=V(z)s^{-1}(1+o(1))$.
+
+\subsection{Proof of Theorem~\ref{thm:almostprimes}(a)}
+Let $1<u<v$, $z=D^{1/v}$, $y=D^{1/u}$, $\lambda>0$, and
+\begin{align*}
+\mathcal W&=\sum_{(m,P(z))=1}a_m\Big(1-\lambda\sum_{\substack{z\le p<y\\ p\mid m}}\Big(1-\frac{\log p}{\log y}\Big)\Big)\\
+&=S(\cA,z)-\lambda\sum_{z\le p<y}\Big(1-\frac{\log p}{\log y}\Big)S(\cA_p,z).
+\end{align*}
+Apply the lower bound to $S(\cA,z)$ with $s=v$, and the upper bound to $S(\cA_p,z)$, whose level is $D/p$; there $s=v(1-t_p)$ with $t_p=\log p/\log D$. The remainders total at most $2\sum_{n<D}\mu^2(n)\tau(n)|R_n|\ll\mathcal X/L^3$. By Mertens' theorem,
+\[
+\mathcal W\ge\mathcal XV(z)\Big[f(v)-\lambda\int_u^vF\Big(v-\frac v\sigma\Big)\Big(1-\frac u\sigma\Big)\frac{d\sigma}\sigma-o(1)\Big]-O(\mathcal X/L^3).
+\]
+For $v\le4$ every argument $v-v/\sigma$ lies in $(0,3]$, and the integral equals $\frac{2e^\gamma}v\big[u\log\frac vu-(u-1)\log\frac{v-1}{u-1}\big]$.
+
+\emph{Positivity forces few prime factors.} Let $U=D^\mu$ with $\mu=1/\alpha$, and let $m<U$ be squarefree with all prime factors at least $z$. The primes $p\ge y$ dividing $m$ have $1-\log p/\log y\le0$, so
+\[
+\sum_{\substack{z\le p<y\\ p\mid m}}\Big(1-\frac{\log p}{\log y}\Big)\ge\nu(m)-\frac{\log m}{\log y}>\nu(m)-\mu u .
+\]
+With $\lambda=1/(r+1-\mu u)>0$, a positive weight therefore forces $\nu(m)<\mu u+1/\lambda=r+1$.
+
+\emph{The threshold.} At $v=4$ the bracket equals $\frac{e^\gamma}2\big[\log3-\lambda G(u)\big]$ with $G(u)=u\log(4/u)-(u-1)\log(3/(u-1))$, so it is positive if and only if $(r+1-\mu u)\log3>G(u)$, that is $r+1>\mu u+G(u)/\log3$. Since $G'(u)=\log(4(u-1)/(3u))$, the right side is minimal at $u=4/(4-c)$ with $c=3^{1-\mu}$, where it equals $\mu+\log(4-c)/\log3$. This is increasing in $\mu$ and equals $r+1$ exactly when $3^{1-\mu}(3^r+1)=4$, that is $\mu=\Lambda_r$. At the optimum $1<u<4$ and $\lambda>0$. Hence a choice of $(u,\lambda)$ with positive bracket exists if and only if $\mu<\Lambda_r$. Since $\mu=1/\alpha$ can be taken arbitrarily close to $k/(k-2)$, the condition is $k/(k-2)<\Lambda_r$, that is $k>2\Lambda_r/(\Lambda_r-1)$.
+
+\emph{Conclusion.} For such $(u,v,\lambda)$ we get $\mathcal W\gg\mathcal XV(z)\gg\mathcal X/L$. The sifted $m$ that are not squarefree contribute $\ll\sum_{p\ge z}|\cA_{p^2}|\ll\sum_{z\le p\le\sqrt U}(U/p^2+1)L=o(\mathcal X/L)$, since the weights are bounded and $\tilde r(M)/N\ll\fS(M)\ll L$; representations in which $n_1$ or $n_2$ is a proper prime power contribute $o(1)$. So some squarefree $m\in(U/4,U)$ with $(m,P(z))=1$ and positive weight has $N-m=p_1+p_2$ with primes $p_1,p_2\in(0.3N,0.6N)$. Then $\Omega(m)\le r$, $m$ is odd, and its prime factors are at least $z=(\log N)^{k\alpha/v}$. \qed
+
+\begin{remark}\label{rem:A1numerics}
+Allowing $v>4$ and the exact $F,f$, a numerical optimisation over $(u,v,\lambda)$ gives the thresholds $k>4.3150$, $3.0922$, $2.7083$, $2.5233$ for $r=2,3,4,5$, against the closed forms $4.39796$, $3.12915$, $2.72746$, $2.53449$. These values were computed in floating point by three independent programs, which agree to $10^{-4}$; they are not certified. With $\lambda=0$ the argument gives $\Omega(m)\le r$ for $k>2(r+1)/(r-1)$.
+\end{remark}
+
+\subsection{Chen's switching at the second scale}
+Let $0<\zeta<\beta\le\frac13$ with $\beta>\max(\frac14,(1-\zeta)/4)$, $z=U^\zeta$, $y=U^\beta$, and
+\begin{gather*}
+\cM_3^\beta=\{p_1p_2p_3:\ z\le p_1<y\le p_2<p_3\},\qquad \cM_4^\beta=\{p_1p_2p_3p_4:\ z\le p_1<y\le p_2<p_3<p_4\},\\
+\cM_3^0=\{p_1p_2p_3:\ y\le p_1<p_2<p_3\}.
+\end{gather*}
+For $m$ with $(m,P(z))=1$ put
+\[
+\mathsf W(m)=1-\tfrac12\#\{p\mid m:\ z\le p<y\}-\tfrac12\mathbf 1[m\in\cM_3^\beta\cup\cM_4^\beta]-\mathbf 1[m\in\cM_3^0].
+\]
+
+\begin{lemma}\label{lem:B1}
+If $m\in(U/4,U)$ is squarefree, $(m,P(z))=1$ and $\mathsf W(m)>0$, then $m$ is a prime or a product of two primes.
+\end{lemma}
+
+\begin{proof}
+Let $n$ be the number of prime factors of $m$ in $[z,y)$. If $n\ge2$ then $\mathsf W(m)\le0$. If $n=1$, the other $j$ factors are at least $U^\beta$ and their product is less than $U^{1-\zeta}$, so $j\beta<1-\zeta<4\beta$ and $j\le3$; if $j\in\{2,3\}$ then $m\in\cM_3^\beta\cup\cM_4^\beta$ and $\mathsf W(m)=0$. If $n=0$, all factors are at least $U^\beta>U^{1/4}$, so $\Omega(m)\le3$, and $\Omega(m)=3$ means $m\in\cM_3^0$ and $\mathsf W(m)=0$.
+\end{proof}
+
+Thus $\sum_{(m,P(z))=1}a_m\mathsf W(m)=S_1-\frac12S_2-\frac12S_3^\beta-\frac12S_4^\beta-S_3^0$ with $S_1=S(\cA,z)$, $S_2=\sum_{z\le p<y}S(\cA_p,z)$ and $S_{\mathcal S}=\sum_{m\in\mathcal S}a_m$. Put $\mathfrak U=\mathcal X\fS_3(N)/L$, so that $\mathcal XV(z)=\mathfrak Ue^{-\gamma}\zeta^{-1}(1+o(1))$, and let $D=U^\theta$ with $\beta<\theta<1-2/k$. The linear sieve and Mertens' theorem give
+\[
+S_1\ge\mathcal XV(z)(f(\theta/\zeta)-o(1)),\qquad S_2\le\mathfrak U\frac{e^{-\gamma}}\zeta\int_\zeta^\beta F\Big(\frac{\theta-t}\zeta\Big)\frac{dt}t+o(\mathfrak U),
+\]
+up to remainders $O(\mathcal X/L^3)$.
+
+\begin{lemma}\label{lem:binary}
+Uniformly for even $M\in[N-U,N]$, $\tilde r(M)\le(4+o(1))\fS(M)I_2(M)$.
+\end{lemma}
+
+\begin{proof}
+Representations with $n_1$ or $n_2$ a proper prime power contribute $O(\sqrt N\cL^2)$. Otherwise $n_1=M-n_2\ge0.3N$ is a prime, so it has no prime factor below $D'=N^{1/2}\cL^{-B}$, and $\Lambda(n_1)\le\cL$. Sift the sequence $n_1=M-n_2$ with weights $\Lambda(n_2)\omega(n_2/N)\omega((M-n_2)/N)$. The density of $p\mid n_1$ is $1/(p-1)$ for $p\nmid M$ and $0$ for $p\mid M$, and by the Bombieri--Vinogradov theorem the remainders up to level $D'$ total $\ll N\cL^{-A}$, uniformly in $M$. The upper-bound linear sieve with $s=1$ gives $\tilde r(M)\le\cL\cdot I_2(M)\prod_{2<p<D',\,p\nmid M}(1-\frac1{p-1})\cdot(2e^\gamma+o(1))$, and the product is $\fS(M)e^{-\gamma}(\log D')^{-1}(1+o(1))$.
+\end{proof}
+
+\begin{lemma}\label{lem:B2}
+Let $\mathcal S\in\{\cM_3^\beta,\cM_4^\beta,\cM_3^0\}$ and assume $\beta k>1$. Then
+\[
+\sum_{m\in\mathcal S}w(m/U)\fS(N-m)\le(1+o(1))\fS_3(N)T_{\mathcal S}+o(U/L),\qquad T_{\mathcal S}=\sum_{m\in\mathcal S}w(m/U)=\frac{\hat w_0U}L\mu_{\mathcal S}(1+o(1)),
+\]
+where
+\begin{gather*}
+\mu_3^\beta=\int_\zeta^{\min(\beta,1-2\beta)}\log\frac{1-a-\beta}\beta\frac{da}{a(1-a)},\qquad
+\mu_3^0=\int_\beta^{1/3}\log\frac{1-2a}a\frac{da}{a(1-a)},\\
+\mu_4^\beta=\int_\zeta^{\min(\beta,1-3\beta)}\frac1a\int_\beta^{(1-a)/3}\log\frac{1-a-2b}b\frac{db}{b(1-a-b)}\,da .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+The formula for $T_{\mathcal S}$ is the prime number theorem. Let $P^*=\prod_{2<p\le\cL}p$ and $h(d)=\prod_{p\mid d}(p-2)$. A number $M\le N$ has $\ll\cL/\ell$ prime factors above $\cL$, each changing $\fS(M)$ by a factor at most $1+2/\cL$, so $\fS(M)\le(1+O(1/\ell))\,2C_2\sum_{d\mid(M,P^*)}\mu^2(d)/h(d)$. Hence the sum is at most $(1+o(1))2C_2\sum_{d\mid P^*}h(d)^{-1}T(d)$ with $T(d)=\sum_{m\in\mathcal S,\,m\equiv N\,(d)}w(m/U)$. The $d>L^3$ contribute $o(U/L)$ by $T(d)\le U/d+1$. For $d\le L^3$ fix all prime factors of $m$ except the largest, which is at least $U^{0.23}$. The prime factors other than the smallest are at least $y=(\log N)^{\beta k}>\cL$, so they do not divide $d$, and only the smallest factor $p_1$ can (for $\cM_3^0$ none can). With $e=(d,p_1)$ the congruence requires $e\mid N$ and $(N,d/e)=1$ and fixes the largest factor in one reduced class modulo $d/e$; the Siegel--Walfisz theorem gives $T(d)=\sum\mathbf 1[e\mid N]\mathbf 1[(N,d/e)=1]\varphi(d/e)^{-1}T'+O(UL^{-A})$, where $T'$ counts the largest factor. Summing over $d\mid P^*$ gives, for fixed $p_1$, the factor $(1+\mathbf 1[p_1\mid N]/(p_1-2))\prod_{2<p\le\cL,\,p\nmid N,\,p\ne p_1}(1+\frac1{(p-1)(p-2)})$, which is at most $(1+2/z)\prod_{2<p\le\cL,\,p\nmid N}(1+\frac1{(p-1)(p-2)})$. Finally $(1-(p-1)^{-2})(1+\frac1{(p-1)(p-2)})=1+(p-1)^{-3}$ gives $2C_2\prod_{2<p\le\cL,\,p\nmid N}(1+\frac1{(p-1)(p-2)})\le\fS_3(N)$.
+\end{proof}
+
+By Lemmas~\ref{lem:binary} and \ref{lem:B2}, using $I_2(N-m)=I_2(N)(1+O(U/N))$ and $\mathcal X=\hat w_0UI_2(N)N^{-1}(1+o(1))$, we get $S_{\mathcal S}\le(4+o(1))\mathfrak U\mu_{\mathcal S}$. Altogether
+\[
+\sum_{(m,P(z))=1}a_m\mathsf W(m)\ge\mathfrak U\big(\Phi_B(\theta,\zeta,\beta;4)-o(1)\big),
+\]
+\[
+\Phi_B(\theta,\zeta,\beta;c)=\frac{e^{-\gamma}}\zeta\Big[f\Big(\frac\theta\zeta\Big)-\frac12\int_\zeta^\beta F\Big(\frac{\theta-t}\zeta\Big)\frac{dt}t\Big]-c\Big(\frac12\mu_3^\beta+\frac12\mu_4^\beta+\mu_3^0\Big).
+\]
+$\Phi_B$ is increasing in $\theta$, since $f$ is increasing and $F$ decreasing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:almostprimes}(b)]
+Take $\zeta=0.0908$, $\beta=0.2837$ and $\theta=0.4635902$. Then $\beta>\max(\frac14,(1-\zeta)/4)$, $\theta<1-2/k$ for $k\ge3.7285$, $\beta k\ge1.057>1$, and $\Phi_B(\theta,\zeta,\beta;4)>6.11\cdot10^{-5}$. Non-squarefree $m$ and prime powers among $n_1,n_2$ are removed as in part (a), using $|\mathsf W(m)|\le\frac12+\frac1{2\zeta}+O(1)$ on sifted $m$. Some squarefree sifted $m\in(U/4,U)$ with $\mathsf W(m)>0$ then has $N-m=p_1+p_2$ with primes $p_1,p_2\in(0.3N,0.6N)$, and Lemma~\ref{lem:B1} applies.
+\end{proof}
+
+The value of $\Phi_B$ at this point is $6.1193\cdot10^{-5}$, and at the point used in part~(c) it is $9.9039\cdot10^{-5}$; both values were certified in ball arithmetic (Arb, 128 bits). On the ranges needed, $F$ and $f$ are given by the delay equations in closed form up to one quadrature, using $\int_2^x\log(v-1)\,dv/v=\frac12\log^2x+\mathrm{Li}_2(1/x)-\pi^2/12$; the inner integral of $\mu_4^\beta$ is likewise explicit, and the remaining one-dimensional integrals were computed by rigorous Gauss--Legendre quadrature with error bounds, giving enclosures of radius below $10^{-32}$. The script is included with the source files of this paper. The best threshold found numerically for $c=4$ is $k^*=3.728456$, at $\theta^*=0.4635849$ (floating point, not certified). At $k=3.73$ the same choice gives $\Phi_B=2.54\cdot10^{-3}$. With $\beta=\frac13$ the sets $\cM_4^\beta,\cM_3^0$ are empty and the threshold is $k^*=3.789286$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:almostprimes}(c)]
+Chen \cite{Chen78} proved that for every sufficiently large even $M$
+\[
+\#\{p\le M:\ M-p\text{ prime}\}\le7.8342\,C_M\frac M{(\log M)^2},\qquad C_M=\prod_{p>2}\Big(1-\frac1{(p-1)^2}\Big)\prod_{p\mid M,\,p>2}\frac{p-1}{p-2}.
+\]
+Since $\fS(M)=2C_M$, this gives $r(M)\le(3.9171+o(1))\fS(M)M$ uniformly for even $M\in[N-U,N]$. Run the argument of part (b) with $a_m^\sharp=w(m/U)r(N-m)/N$, Lemma~\ref{lem:T1sharp} in place of Lemma~\ref{lem:T1}, and this bound in place of Lemma~\ref{lem:binary}; Lemma~\ref{lem:B2} applies with $N-m-1=N(1+O(U/N))$ in place of $I_2(N-m)$. The switched terms are then bounded by $(3.9171+o(1))\mathfrak U^\sharp\mu_{\mathcal S}$, and the choice $\zeta=0.0902$, $\beta=0.2791$, $\theta=1-2/3.7032-10^{-6}$ gives $\Phi_B(\theta,\zeta,\beta;3.9171)>9.90\cdot10^{-5}$, with $\beta k>1$. The location of $p_1,p_2$ is lost because $r(M)$ counts all representations.
+\end{proof}
+
+The threshold for $c=3.9171$ is $3.703133$. Wu \cite{Wu04} gave the constant $7.8209$ in place of $7.8342$; with it the same argument gives $k\ge3.7011$.
+
+\appendix
+
+\section{The explicit inequality and its verification}\label{app:constants}
+
+\subsection{Constants}
+The weights of Section~\ref{sec:explicit} are polynomials with rational coefficients on their supports. The quantities below were computed with outward rounding: integrals of polynomials, also against $\log t$, $\log^2t$, $1/t$ and $t^{-1/2}$, in closed form; $L^1$ norms of derivatives by isolating the real roots of the derivative of one order higher and summing the absolute differences of the antiderivative between consecutive roots. Upper ends of intervals are shown where only an upper bound is used.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+quantity & value \\
+\midrule
+$\hat w_0=\int w$ & $8/15$ \\
+$n_0,n_1,n_2$ for $w$ & $0.4633484163$, $4.3504939505$, $0.1908382640$ \\
+$n_3,n_4,n_5$ for $w$ & $0.1431482339$, $0.8658422534$, $0.0381205322$ \\
+$h_1$, $\int w(t)dt/t$ & $0.6945401454$, $0.9236583354$ \\
+$\|w'\|_1$, $\|w''\|_1$ & $\le2$, $\le25.8284338578$ \\
+$\int\omega^2$ & $1024/15015$ \\
+$\int\omega(t)dt/t$, $\|\omega'\|_2^2$ & $0.1836788461$, $26.5974025975$ \\
+$\|\omega'\|_1$, $\|\omega''\|_1$, $\|\omega'''\|_1$ & $\le2$, $\le68.6920082688$, $\le3120$ \\
+profile $\omega^2$: $n_0,n_1,n_3,n_4,h_1$ & $0.0496338703$, $8.4885198528$, $0.0239716288$, $4.0689183145$, $0.0965441467$ \\
+$\|a_\omega\|_1$, $\|a_\omega'\|_1$, $\|a_\omega''\|_1$ & $0.1295167613$, $\le2.8307927051$, $\le97.2028384669$ \\
+$C_2^{\rm ibp}$ ($\kappa_0=0.8$) & $\le244.0691933$ \\
+$R_0$; $R(\frac12)$, $R(\frac34)$, $R(\frac9{10})$ & $\le2.8264226$; $\le5.0509362$, $\le10.332042$, $\le230.19676$ \\
+$P_1$, $P_2$ & $\le1.9435982487$, $\le4.4310860913$ \\
+$2C_2$ & $\ge1.3203224008$ \\
+$B_\zeta=B(1,0;10)$ for $\omega^2$ & $\le28.06931$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Euler products were evaluated over $p\le10^6$ with explicit bounds for the tails. The autocorrelation $c(\delta)$ is the polynomial of Section~\ref{sec:explicit}.
+
+\subsection{The function $F$}
+Let $\cL\ge41.614$, $\ell=\log\cL$, $N=e^\cL$, and $K,U,Q_0,\delta$ as in Section~\ref{sec:explicit}. In units of $UN$, $F(\cL)$ is
+\[
+F=\mathrm{main}-E_{\rm cmp}-E_{WW}-E_{\rm minor}-E_{\rm box}-E_{\rm long}-E_{pp,m}-E_{pp,n},
+\]
+where each term is the corresponding bound of Lemmas~\ref{lem:E4}--\ref{lem:E8} divided by $UN$, with these specifications:
+\begin{itemize}
+\item $\mathrm{main}=\fS^-\,J_w\,J_\omega$ with $\fS^-=1.32032-\min_{\sigma\in\{1/2,3/4,9/10\}}R(\sigma)K^{-\sigma}$, $J_w=\hat w_0(1-10^{-6})-\|w''\|_1/(12U^2)$ and $J_\omega=c(\delta)(1-10^{-6})-(\|\omega''\|_1+\|\omega'\|_2^2)/(6N^2)$;
+\item $\mathcal P/N\le\log(0.6N)\big((1+10^{-6})\int\omega^2+\frac12N^{-1/2}B_\zeta+N^{-1}\big)$;
+\item in $E_{\rm minor}$ and $E_{\rm box}$, $\Delta_G$ is used with its zero term $\frac12\sqrt qU^{1/2}B$ multiplied by $1+10^{-6}$, with $T=4.16$ at $(q,\lambda)=(Q_0,2\pi)$ and $T=4.15$ at $(K,2\pi)$;
+\item in $E_{\rm long}$, $Z_L$ and $Z_H$ are multiplied by $1+10^{-6}$, $c=8$, $\kappa_0=0.8$, $a=\log1.5$, $s=2\pi/a$, and the band sum is taken over all $j\ge0$;
+\item $E_{pp,n}$ uses $\log_2(0.6N)(0.6N)^{1/3}\le N^{1/3}\cL/\log2$.
+\end{itemize}
+Each specification can only decrease $F$ relative to the lemmas, so $F(\cL)>0$ implies Theorem~\ref{thm:T4E} at $N=e^\cL$.
+
+\subsection{Verification of Proposition~\ref{prop:Fpos}}
+Two programs were written independently from the description above.
+
+\emph{First program} (interval arithmetic, \texttt{mpmath} at 40 decimal digits; real roots isolated with \texttt{sympy}). On $[42.83,1000]$ the interval was divided into $6303$ cells of ratio $1.0005$, and on $[41.614,42.83]$ into $58$ cells. On each cell $F$ was enclosed through the nine functions
+\[
+\cL^{-1},\ e^{-\cL/2},\ \ell^{-1},\ \ell^{-1}\log\ell,\ \ell/\cL,\ (\cL\ell)^{-1},\ \delta=A_1(\cL\ell)^4e^{-\cL},\ (\log\log K)^{-1},\ \cL^2e^{-\cL/2},
+\]
+each positive and decreasing on $[41,\infty)$, so that its range on a cell is the hull of its endpoint values; $F$ is an explicit expression in these variables, and $c(\delta)$ was evaluated at the upper end of $\delta$, using that $c$ is non-increasing. In the band sum of $Z_H$ the terms $j<10$ were evaluated and the terms $j\ge10$ bounded by a geometric majorant. For $\cL\ge1000$ each variable lies in $[0,v_i(1000)]$, and one interval evaluation over this box gave $F\ge0.01578$ for all $\cL\ge1000$. Every cell gave a positive lower bound, with no subdivision. The smallest ratio of the lower bound of $F$ to the upper bound of the main term was $0.546\%$, on $[41.614,41.635]$, and $5.01\%$ on $[42.83,42.851]$.
+
+\emph{Second program} (ball arithmetic in \textsc{Arb} through \texttt{python-flint}, 128 bits). Constants were recomputed by rigorous numerical integration and root isolation, and the Euler products over $p\le2\cdot10^6$. The interval $[41.614,1000]$ was covered by $9193$ cells with rational endpoints, of widths $1/500$ on $[41.614,43]$, $1/100$ on $[43,60]$, $1/20$ on $[60,200]$ and $1/5$ on $[200,1000]$, with $F$ evaluated in the natural variables and $c(\delta)$ evaluated directly on the ball of $\delta$. The terms $j<12$ of the band sum were evaluated and the rest majorised. Every cell gave a positive lower bound, with no subdivision; the smallest ratio was $0.528\%$, on $[41.614,41.616]$, and $4.998\%$ on $[42.83,42.832]$. Tail evaluations gave $F\ge0.01544$ for $\cL\ge1000$ and $F\ge1.18\cdot10^{-3}$ for $\cL\ge42.83$.
+
+The two programs agree term by term at sample points to within their enclosures, and a third, floating-point evaluation at $406$ points between $\cL=41.614$ and $\cL=10^{100}$ agrees with both. The verification takes the inputs \eqref{eq:BMOR}, \cite{RS62}, \cite{Sch76} and \cite{OHP} as given.
+
+\begin{thebibliography}{99}
+
+\bibitem{BMOR} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, \emph{Explicit bounds for primes in arithmetic progressions}, Illinois J. Math. \textbf{62} (2018), 427--532.
+
+\bibitem{BKS} H. M. Bui, J. P. Keating and D. J. Smith, \emph{On the variance of sums of arithmetic functions over primes in short intervals and pair correlation for $L$-functions in the Selberg class}, J. Lond. Math. Soc. (2) \textbf{94} (2016), 161--185.
+
+\bibitem{Cai} Y. Cai, Funct. Approx. Comment. Math. \textbf{48} (2013).
+
+\bibitem{Chen73} J. R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{Chen78} J. R. Chen, \emph{On the Goldbach's problem and the sieve methods}, Sci. Sinica \textbf{21} (1978), 701--739.
+
+\bibitem{CH} A. Chirre and M. V. Hagen, preprint, arXiv:2512.23534, 2025.
+
+\bibitem{Da} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Grad. Texts in Math. 74, Springer, New York, 2000.
+
+\bibitem{DETZ} J.-M. Deshouillers, G. Effinger, H. te Riele and D. Zinoviev, \emph{A complete Vinogradov 3-primes theorem under the Riemann hypothesis}, Electron. Res. Announc. Amer. Math. Soc. \textbf{3} (1997), 99--104.
+
+\bibitem{Du} Dufner, \emph{Bin\"ares Goldbachproblem mit Einschr\"ankung an die Summanden}, Period. Math. Hungar. \textbf{30} (1995), 105--134.
+
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. 57, Providence, RI, 2010.
+
+\bibitem{Go90} D. A. Goldston, \emph{Linnik's theorem on Goldbach numbers in short intervals}, Glasgow Math. J. \textbf{32} (1990), 285--297.
+
+\bibitem{GM87} D. A. Goldston and H. L. Montgomery, \emph{Pair correlation of zeros and primes in short intervals}, in: Analytic Number Theory and Diophantine Problems (Stillwater, 1984), Progr. Math. 70, Birkh\"auser, Boston, 1987, 183--203.
+
+\bibitem{HR} H. Halberstam and H.-E. Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
+
+\bibitem{Ha} M. Harm, \emph{On the Goldbach problem with restricted primes}, preprint, arXiv:2605.19566, 2026.
+
+\bibitem{HB82} D. R. Heath-Brown, \emph{Gaps between primes, and the pair correlation of zeros of the zeta-function}, Acta Arith. \textbf{41} (1982), 85--99.
+
+\bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. \textbf{36} (1980), 171--202.
+
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. 53, Providence, RI, 2004.
+
+\bibitem{Ka67} I. K\'atai, Magyar Tud. Akad. Mat. Fiz. Oszt. K\"ozl. \textbf{17} (1967).
+
+\bibitem{La98} A. Languasco, Acta Arith. \textbf{83} (1998), 93--103.
+
+\bibitem{LP94} A. Languasco and A. Perelli, \emph{On Linnik's theorem on Goldbach numbers in short intervals and related problems}, Ann. Inst. Fourier (Grenoble) \textbf{44} (1994), 307--322.
+
+\bibitem{LP96} A. Languasco and A. Perelli, \emph{A pair correlation hypothesis and the exceptional set in Goldbach's problem}, Mathematika \textbf{43} (1996), 349--361.
+
+\bibitem{Mo71} H. L. Montgomery, \emph{Topics in Multiplicative Number Theory}, Lecture Notes in Math. 227, Springer, Berlin, 1971.
+
+\bibitem{Mo73} H. L. Montgomery, \emph{The pair correlation of zeros of the zeta function}, in: Analytic Number Theory, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., Providence, RI, 1973, 181--193.
+
+\bibitem{MV75} H. L. Montgomery and R. C. Vaughan, \emph{The exceptional set in Goldbach's problem}, Acta Arith. \textbf{27} (1975), 353--370.
+
+\bibitem{MV07} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Stud. Adv. Math. 97, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{OHP} T. Oliveira e Silva, S. Herzog and S. Pardi, \emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$}, Math. Comp. \textbf{83} (2014), 2033--2060.
+
+\bibitem{Pr64} K. Prachar, Monatsh. Math. \textbf{68} (1964), 409--420.
+
+\bibitem{Pr65} K. Prachar, Monatsh. Math. \textbf{69} (1965), 62--68.
+
+\bibitem{Pr76} K. Prachar, \emph{Generalisation of a theorem of A. Selberg on primes in short intervals}, in: Topics in Number Theory (Debrecen, 1974), Colloq. Math. Soc. J\'anos Bolyai 13, North-Holland, Amsterdam, 1976, 267--280.
+
+\bibitem{RS62} J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SV77} B. Saffari and R. C. Vaughan, \emph{On the fractional parts of $x/n$ and related sequences. II}, Ann. Inst. Fourier (Grenoble) \textbf{27} (1977), 1--30.
+
+\bibitem{Sch76} L. Schoenfeld, \emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp. \textbf{30} (1976), 337--360.
+
+\bibitem{Se43} A. Selberg, \emph{On the normal density of primes in small intervals, and the difference between consecutive primes}, Arch. Math. Naturvid. \textbf{47} (1943), 87--105.
+
+\bibitem{WZ} D. Wolke and T. Zhan, Arch. Math. (Basel) \textbf{61} (1993), 241--249.
+
+\bibitem{Wu04} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith. \textbf{114} (2004), 215--273.
+
+\end{thebibliography}
+
+\end{document}

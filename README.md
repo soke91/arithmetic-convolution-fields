@@ -20,6 +20,7 @@ run, or moved on its own.
 | [`P7-parity-separation-tends-to-zero/`](P7-parity-separation-tends-to-zero/) | The parity-separation constant of level-$Q$ divisor weights tends to zero | not submitted; release tag `P7-v1` |
 | [`P10-short-variable-mobius/`](P10-short-variable-mobius/) | A ternary Möbius sum with one short variable | not submitted; release tag `P10-v1` |
 | [`P14-liouville-self-correlation/`](P14-liouville-self-correlation/) | A constant saving in the binary additive problem for the Liouville function | not submitted; release tag `P14-v1` |
+| [`P15-small-primes-goldbach/`](P15-small-primes-goldbach/) | Small prime summands in the binary and ternary Goldbach problems | not submitted; release tag `P15-v1` |
 
 **Why one paper has an `-r1` directory and the others do not.** The cell-mean
 paper is with a journal, and a paper under review has to stay citable as the
