@@ -3,21 +3,21 @@
   "paper_id": "P14-liouville-self-correlation",
   "public_directory": "P14-liouville-self-correlation",
   "public_repository": "https://github.com/soke91/arithmetic-convolution-fields",
-  "source_snapshot": "b406df7ad81696452fa8c11e64c83e84056867ad",
+  "source_snapshot": "be42d89a44c0126c401d192ecebb9c2ffb412d28",
   "paper_source": "P14-liouville-self-correlation.tex",
   "paper_pdf": "P14-liouville-self-correlation.pdf",
   "paper_files": [
     {
       "path": "P14-liouville-self-correlation.tex",
-      "sha256": "5f296b9b9eade0f4c902b4baaf1a09913e6b1d908532a1895de4bfe60b43a3bc",
+      "sha256": "82253d27b1c3f281c123b49741dc133cde985f1820045fd26718c0071428c629",
       "imported_from": "generations/v3/paper/liouville_self_correlation.tex",
-      "source_commit": "b406df7a"
+      "source_commit": "be42d89a"
     },
     {
       "path": "P14-liouville-self-correlation.pdf",
-      "sha256": "b032237f1d05536cd670b29b737f12d3845ee960aa4a3f83c97daa165a75f0d2",
-      "imported_from": "pdflatex x3 of the .tex in texlive/texlive:latest-small (errors 0, undefined 0, overfull 0, 36 pp.)",
-      "source_commit": "b406df7a"
+      "sha256": "2cc524577cc4795ad008801362deab8035d25b4282ebff2a847f59fa05f75379",
+      "imported_from": "generations/v3/paper/liouville_self_correlation.pdf, pdflatex x3 of the .tex (44 pp.); a rebuild of the .tex in texlive/texlive:latest-small gives errors 0, undefined 0, overfull 0 and the same text on all 44 pages",
+      "source_commit": "be42d89a"
     }
   ],
   "projection_sources": [
@@ -26,7 +26,7 @@
   "artifacts": [],
   "formalization": {
     "status": "library-in-packet",
-    "note": "A standalone Lean 4 / mathlib v4.33.1 project (lean/) formalizing the elementary steps of the paper: the reduction of R(N) to coprime pairs, the divisor tower, the reflection and two-reflection identities, the class-sum inequalities and their arithmetic, the digit-lemma ingredients and the index bound T(b) = b!, the Euler-factor and last-range bounds, the class splitting and Markov count for the almost-all-multiples corollary, the reflected function of Proposition 10.13, the binomial and counting steps of Lemma 11.2, and the sign-pair identity behind Corollaries 1.2 and 1.8. No sorry; axioms in lean/axioms.txt (propext, Classical.choice, Quot.sound only). Analytic inputs enter only as explicit hypotheses; no main theorem is formalized, and lean/README.md states the boundary statement by statement.",
+    "note": "A standalone Lean 4 / mathlib v4.33.1 project (lean/) formalizing the elementary steps of the paper: the reduction of R(N) to coprime pairs, the divisor tower, the reflection and two-reflection identities, the class-sum inequalities and their arithmetic, the digit-lemma ingredients and the index bound T(b) = b!, the Euler-factor and last-range bounds, the divisor step |R(N)| <= N - N/h + |R(N/h)| of Corollary 6.6, the level recursion R(2^k) = R(2^{k-1}) + 2^{k-1} u_k and the identity and counting inequality of Lemma 7.7, the window arguments that give Theorem 7.3 from Theorem 7.2 and Corollary 7.4(i), (iii) from (ii), the elementary steps of Lemmas 7.5-7.6 and the arithmetic of Theorem 7.2 and Corollary 7.4, the construction of Remark 7.9 and the identity of Remark 7.13, the class splitting and Markov count for the almost-all-multiples corollary, the reflected function of Proposition 10.13, the binomial and counting steps of Lemma 11.2, and the sign-pair identity behind Corollaries 1.2 and 1.8. No sorry; axioms in lean/axioms.txt (propext, Classical.choice, Quot.sound only). Analytic inputs enter only as explicit hypotheses; no main theorem is formalized, and lean/README.md states the boundary statement by statement.",
     "files": [
       {
         "path": "lean/LiouvilleCK/Basic.lean",
@@ -49,19 +49,34 @@
         "sha256": "f0bd694cc6f5067b0a092014cf2c4ec2bf0260bfca4995cc33aed6528c6fcba0"
       },
       {
+        "path": "lean/LiouvilleCK/Divisor.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/Divisor.lean",
+        "sha256": "50fe95e9c541b32dab948dce06119be953e0b1dcba54f5153166ecf145eed1fe"
+      },
+      {
+        "path": "lean/LiouvilleCK/Levels.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/Levels.lean",
+        "sha256": "0ca6c5664ff8edda50ac8f1ca4542b73f216c81b2c7d3ee25c35431193f7e78d"
+      },
+      {
+        "path": "lean/LiouvilleCK/LevelRemarks.lean",
+        "source": "generations/v3/lean_p14/LiouvilleCK/LevelRemarks.lean",
+        "sha256": "2b0a285d107639275fd57aa770c2c199fc3141b3a5f8aeaf3d74a08b4a2ef571"
+      },
+      {
         "path": "lean/LiouvilleCK.lean",
         "source": "generations/v3/lean_p14/LiouvilleCK.lean",
-        "sha256": "b3b3b8477f5cae759632f2ff155f186245745fc980b5a74ab8a04ab52416c773"
+        "sha256": "80e2948a9b5d9407e3125fe85973c86f3f83385b607fd5efb3f112534e15b0f4"
       },
       {
         "path": "lean/Axioms.lean",
         "source": "generations/v3/lean_p14/Axioms.lean",
-        "sha256": "8de13277f61aa4557a547d127f7e6152fa579e1dfa7b9bda6ad7d58fdfa4db10"
+        "sha256": "9c4c227dcf51107341189f9ed43cbf8d55da707a1d67b211a71e79f533d7ff64"
       },
       {
         "path": "lean/axioms.txt",
         "source": "generations/v3/lean_p14/axioms.txt",
-        "sha256": "e059273a213b185a1c8d1ba3466a0e85422bd641c0715ddff5d50b71e640ed9d"
+        "sha256": "46a3b9d236ecca0560e8ca02bb497726b3f9026b9e0b653957f8c4b6b6f96d1b"
       },
       {
         "path": "lean/lean-toolchain",
@@ -81,7 +96,7 @@
       {
         "path": "lean/README.md",
         "source": "generations/v3/lean_p14/README.md",
-        "sha256": "b330850e222517ace87cac311897cb4416247f13e19076bd2359504e63be2b91"
+        "sha256": "20d7ad20e79dac7cfd9f5daf26387cab6fdec61158891c5ffa3625743477753e"
       }
     ]
   }

@@ -2,6 +2,9 @@ import LiouvilleCK.Basic
 import LiouvilleCK.Family
 import LiouvilleCK.Multiplicity
 import LiouvilleCK.SignPairs
+import LiouvilleCK.Divisor
+import LiouvilleCK.Levels
+import LiouvilleCK.LevelRemarks
 
 #print axioms LiouvilleCK.R_eq
 #print axioms LiouvilleCK.tower_term
@@ -43,3 +46,41 @@ import LiouvilleCK.SignPairs
 #print axioms LiouvilleCK.sum_reflect
 #print axioms LiouvilleCK.pair_term
 #print axioms LiouvilleCK.sign_pair_count
+#print axioms LiouvilleCK.card_bad_div_le
+#print axioms LiouvilleCK.R_div_le
+#print axioms LiouvilleCK.skip_arith
+#print axioms LiouvilleCK.R_rec
+#print axioms LiouvilleCK.R_two_pow
+#print axioms LiouvilleCK.U_eq
+#print axioms LiouvilleCK.card_badOdd
+#print axioms LiouvilleCK.abs_u_le_one
+#print axioms LiouvilleCK.D_nonneg
+#print axioms LiouvilleCK.badOdd_half
+#print axioms LiouvilleCK.three_levels_identity
+#print axioms LiouvilleCK.three_levels_count
+#print axioms LiouvilleCK.three_levels
+#print axioms LiouvilleCK.three_levels_D
+#print axioms LiouvilleCK.window_dichotomy
+#print axioms LiouvilleCK.window_of_levelsign
+#print axioms LiouvilleCK.levels_window
+#print axioms LiouvilleCK.levels_R_bound
+#print axioms LiouvilleCK.oddtower_step
+#print axioms LiouvilleCK.oddtower_sum
+#print axioms LiouvilleCK.rawwindow_arith
+#print axioms LiouvilleCK.sqrt_window_bound
+#print axioms LiouvilleCK.levelsign_poly
+#print axioms LiouvilleCK.levelsign_h_bound
+#print axioms LiouvilleCK.levelsign_h_value
+#print axioms LiouvilleCK.levelsign_variance_identity
+#print axioms LiouvilleCK.levelsign_real_case
+#print axioms LiouvilleCK.levels_energy_arith
+#print axioms LiouvilleCK.levels_constants
+#print axioms LiouvilleCK.Hfun_sign
+#print axioms LiouvilleCK.Hfun_pair
+#print axioms LiouvilleCK.Hfun_level
+#print axioms LiouvilleCK.U_Hfun_other
+#print axioms LiouvilleCK.u_Hfun_other
+#print axioms LiouvilleCK.u_Hfun_level
+#print axioms LiouvilleCK.U_half
+#print axioms LiouvilleCK.U_shared
+#print axioms LiouvilleCK.U_shared_image

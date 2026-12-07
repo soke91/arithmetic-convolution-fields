@@ -36,7 +36,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $\lambda$ be the Liouville function and $R(N)=\sum_{n<N}\lambda(n)\lambda(N-n)$, so that $|R(N)|\le N-1$. Corr\'adi and K\'atai conjectured that $R(N)=o(N)$. For every fixed $P$ there is $c_P>0$ such that $|R(N)|\le(1-c_P)N$ for all sufficiently large $P$-smooth $N$. Assuming the Generalized Riemann Hypothesis for Dirichlet $L$-functions, every large $N$ satisfies $|R(N)|\le(1-c(\log N)^{-2}(\log\log N)^{-B})N$ with absolute $c,B>0$, and $|R(N)|\le N-1-c(p-1)$ whenever $N$ is divisible by a prime $p\ge N_0$; in particular every large prime $N$ and every $N=2p$ has a saving proportional to $N$. Unconditionally, $|R(N)|\le(1-c)N$ for every large $N$ outside two explicitly described sets, one of small density and one of density zero. A separate argument, based on a bound for the variance of $\lambda$ in residue classes modulo $Q$ twisted by additive characters, gives $|R(mQ)|\le\varepsilon mQ$ for all but $\frac32\varepsilon M$ of the $m\le M$, for large $M$, uniformly in sufficiently large $Q$ composed of primes from a fixed finite set. The proofs combine elementary identities for $f(n)f(N-n)$, valid for every completely multiplicative $f\colon\N\to\{\pm1\}$, with the variance bounds of Klurman, Mangerel and Ter\"av\"ainen for multiplicative functions in progressions.
+Let $\lambda$ be the Liouville function and $R(N)=\sum_{n<N}\lambda(n)\lambda(N-n)$, so that $|R(N)|\le N-1$. Corr\'adi and K\'atai conjectured that $R(N)=o(N)$. For every fixed $P$ there is $c_P>0$ such that $|R(N)|\le(1-c_P)N$ for all sufficiently large $P$-smooth $N$. For $N=2^k$ write $R(2^k)-R(2^{k-1})=2^{k-1}u_k$, the contribution of odd $n$; there is an absolute constant $J$ such that $\sum_{k-J<i\le k}(1-|u_i|)\ge1/3-o(1)$, so $u_k$ cannot stay near $\pm1$ on $J$ consecutive levels, and the same holds with $\lambda$ replaced by any completely multiplicative $f\colon\N\to\{\pm1\}$ with $\sum_p(1-f(p)\psi(p))/p=\infty$ for each real character $\psi$ modulo $8$. Assuming the Generalized Riemann Hypothesis for Dirichlet $L$-functions, every large $N$ satisfies $|R(N)|\le(1-c(\log N)^{-2}(\log\log N)^{-B})N$ with absolute $c,B>0$, and $|R(N)|\le N-1-c(p-1)$ whenever $N$ is divisible by a prime $p\ge N_0$; in particular every large prime $N$ and every $N=2p$ has a saving proportional to $N$. Unconditionally, $|R(N)|\le(1-c)N$ for every large $N$ outside two explicitly described sets, one of small density and one of density zero. A separate argument, based on a bound for the variance of $\lambda$ in residue classes modulo $Q$ twisted by additive characters, gives $|R(mQ)|\le\varepsilon mQ$ for all but $\frac32\varepsilon M$ of the $m\le M$, for large $M$, uniformly in sufficiently large $Q$ composed of primes from a fixed finite set. The proofs combine elementary identities for $f(n)f(N-n)$, valid for every completely multiplicative $f\colon\N\to\{\pm1\}$, with the variance bounds of Klurman, Mangerel and Ter\"av\"ainen for multiplicative functions in progressions.
 \end{abstract}
 \maketitle
 
@@ -70,6 +70,12 @@ Summing $(1+\sigma\lambda(n))(1+\tau\lambda(N-n))$ over $n<N$ gives $4A_{\sigma,
 \end{proof}
 
 Pouly \cite{Pou} states, for every fixed $\delta>0$, the bound $A_{\sigma,\tau}(N)\ge c_\delta N^{1-\delta}$ for all large $N$; Corollary~\ref{cor:signs} gives a linear lower bound, but only for $P$-smooth $N$ with $P$ fixed.
+
+For $N=2^k$ there is also a statement about consecutive levels. Let
+\[
+u_k=2^{1-k}\sum_{\substack{n<2^k\\ n\text{ odd}}}\lambda(n)\lambda(2^k-n),
+\]
+so that $R(2^k)=R(2^{k-1})+2^{k-1}u_k$. There is an absolute constant $J_*$ such that $\sum_{i=k-J_*-1}^{k}(1-|u_i|)\ge1/3-2^{J_*+1-k}$ for all large $k$ (Corollary~\ref{cor:levels}). The proof combines a variance bound at the modulus $2^{k-J_*}$ with an identity linking three consecutive levels (Lemma~\ref{lem:three}); for every completely multiplicative $f\colon\N\to\{\pm1\}$ the same argument gives a window bound in which the alternative is a correlation of $f$ with a real character modulo $8$ (Theorem~\ref{thm:window}).
 
 \begin{theorem}\label{thm:grh}
 Assume the Generalized Riemann Hypothesis for Dirichlet $L$-functions. There are absolute constants $c>0$ and $N_0$ such that
@@ -106,7 +112,7 @@ The number of $N\le x$ divisible by an element of $\cE_x$ is $\ll x(\log x)^{-A'
 
 The set $\cE_x$ is described in Section~\ref{sec:good}: it consists of the conductors of primitive characters having a zero in a region $\operatorname{Re}s\ge1-M\log\log X/\log X$ at a dyadic level $X\in[x^{1/3}/8,8s_0x]$, and of the conductor of the possible exceptional character of Lemma~\ref{lem:LP} for $Z=x^{\eps_1^{20}}$. Both exceptional sets are described by arithmetic conditions; this does not make them effectively computable. The lower bound $(\log x)^{A'}$ for the possible exceptional element rests on Siegel's theorem, so $x_0(A')$ is ineffective. The constants $c,\eta_0,\theta_0,A,s_0$ depend on the implied constants of the estimates of \cite{KMT} used in Lemma~\ref{lem:K} and of \cite[Theorem~7]{Gal}, which are not given numerically there. Assuming GRH, $\cE_x$ is empty for large $x$ (Corollary~\ref{cor:grhmain}).
 
-Since $\Lambda_{s}(m)\le\eta_0$ whenever $\omega(m)\le s^{\eps}$ (Lemma~\ref{lem:light}), Theorem~\ref{thm:main} applies to every large $N$ with $\omega(N)\le s_0^{\eps}$ that is divisible by no element of $\cE_x$; for instance to $N=2p_1p_2$, $N=2^ap$ and $N=4p_1p_2p_3$ with primes $p_i$, under that divisibility condition.
+Since $\Lambda_{s}(m)\le\eta_0$ whenever $\omega(m)\le s^{\eps}$ (Lemma~\ref{lem:light}), Theorem~\ref{thm:main} applies to every large $N$ with $\omega(N)\le s_0^{\eps}$ that is divisible by no element of $\cE_x$; for instance to $N=2p_1p_2$, $N=2^ap$ and $N=4p_1p_2p_3$ with primes $p_i$, under that divisibility condition. Corollary~\ref{cor:skip} in Section~\ref{sec:proofs} extends part (ii): the terms $\sigma_j(m;s_0)$ of any set of pairwise non-consecutive indices $j\ge2$ may be omitted from $\Lambda_{s_0}(m)$, and if this weaker condition holds only for the odd part of $N/h$, where $h\le H$ divides $N$, the saving $c/h$ remains, outside an exceptional set made of $\lceil\log_2H\rceil+1$ sets of the type $\cE_x$.
 
 Letting the parameter $s$ grow with $x$ gives a saving that depends on $N$ through an arithmetic quantity.
 
@@ -676,14 +682,89 @@ Apply Proposition~\ref{prop:dich} at $M=p$ (which satisfies (K) and (C) by Lemma
 \begin{remark}\label{rem:alt}
 Theorems~\ref{thm:main} and~\ref{thm:graded} and Corollary~\ref{cor:graded} can also be proved from Lemma~\ref{lem:KMT92} as stated, without Lemma~\ref{lem:K}, with the condition $\Lambda_s(m)\le\eta_0$ replaced by $\Delta(m,s^{\eps''})\le1/6$ for a suitable absolute $\eps''\in(0,1)$, with $\eps''$ in place of $\eps$ in the definition of $\cB_x(S)$, and with other absolute constants (the counting statements of Theorem~\ref{thm:main} and the exponent in Corollary~\ref{cor:graded}(a) change accordingly). If $K\mid2^im$ and $s^{\eps''}>2$, then $\omega_{[z,2z]}(K)\le\omega_{[z,2z]}(m)$ for $z\ge s^{\eps''}$, so $\Delta(K,s^{\eps''})\le\Delta(m,s^{\eps''})\le1/6$, and Lemma~\ref{lem:KMT92} with $x=sK$ and $q=Q=K$ gives $V(\chi_1)\le C_1\eps''^{1/2}\varphi(K)s^2$, which is at most $0.025\,\varphi(K)s^2$ when $C_1\eps''^{1/2}\le0.025$. This replaces \eqref{eq:Vbound} in Propositions~\ref{prop:dich} and~\ref{prop:core}. The condition $\Delta(m,s^{\eps''})>1/6$ says that some interval $[z,2z]$ with $z\ge s^{\eps''}$ contains more than $z/(6\log z)$ prime factors of $m$.
 
-Since $\eps''$ is only required to be small, we may take $\eps''\le\eps$, and $s_0$ so large that item (d) of \S\ref{sec:constants}.1 holds also with $\eps''$ in place of $\eps$ (every requirement on $s_0$ is a lower bound). Then the condition (K) is the weaker one. Indeed, let $\Delta(m,s^{\eps''})\le1/6$. Each interval $[u,2u]$ with $u\ge s^{\eps''}$ contains at most $u/(6\log u)$ prime factors of $m$, whose reciprocals add up to at most $1/(6\log u)$. Covering $I_j(s)\subset[s^{\eps''},\infty)$ by the intervals $[2^kP_j,2^{k+1}P_j]$ with $2^kP_j\le Q_j$, and using $\log Q_j/\log P_j=j^2/\eps$, we get
+Since $\eps''$ is only required to be small, we may take $\eps''\le\eps$, and $s_0$ so large that item (d) of \S\ref{sec:constants}.1 holds also with $\eps''$ in place of $\eps$ (every requirement on $s_0$ is a lower bound). Then the condition (K) is the weaker one. To see this, let $\Delta(m,s^{\eps''})\le1/6$. Each interval $[u,2u]$ with $u\ge s^{\eps''}$ contains at most $u/(6\log u)$ prime factors of $m$, whose reciprocals add up to at most $1/(6\log u)$. Covering $I_j(s)\subset[s^{\eps''},\infty)$ by the intervals $[2^kP_j,2^{k+1}P_j]$ with $2^kP_j\le Q_j$, and using $\log Q_j/\log P_j=j^2/\eps$, we get
 \[
 \sum_{\substack{p\mid m\\ p\in I_j(s)}}\frac1p\le\frac1{\log P_j}+\frac1{6\log2}\log\frac{j^2}\eps,
 \]
 so, as $1/(6\log2)<0.241$, $\sigma_j(m;s)\le(1+o(1))(\eps/j^2)^{0.759}$ and $\Lambda_s(m)\le(1+o(1))\zeta(1.518)\eps^{0.759}\le2.6(1+o(1))\eps^{0.759}$, with $o(1)$ uniform in $m$ as $s\to\infty$. Since $\eps\le(\eta_0/3)^{4/3}$ (Section~\ref{sec:constants}), $\eps^{0.759}\le\eta_0/3$, and hence $\Lambda_s(m)<\eta_0$ for $s\ge s_0$. Conversely, an odd $m$ divisible by every prime in an interval $[z,2z]$ with $z\ge s^{\eps''}$ large, and by no other prime $\ge s^\eps$, has $\Delta(m,s^{\eps''})>1/6$, while $\sum_{p\mid m,\,p\ge s^\eps}1/p\le2/\log z$, so that $\Lambda_s(m)\le2\Lambda_s(1)\le\eta_0$. So (K) is strictly weaker than $\Delta(m,s^{\eps''})\le1/6$. Since $\eps''\le\eps$, the set $\cB_x(S)$ formed with $\eps''$ contains the one formed with $\eps$. Hence the route through Lemma~\ref{lem:K} excludes strictly fewer $N$: every $N$ excluded in Theorem~\ref{thm:main} is also excluded by the $\Delta$-condition, while for $m$ as above with $s=s_0$ and $x$ large all $N=2mp$ with $p$ a prime in $(x/(4m),x/(2m)]$ are excluded by the $\Delta$-condition, $\Lambda_{s_0}(mp)\le2\Lambda_{s_0}(1)\le\eta_0$ as well, and all but at most $(\log x)^A+1$ of them satisfy the hypotheses of Theorem~\ref{thm:main}, because an element of $\cE_x$ dividing $2mp$ exceeds $2m$, so it is divisible by $p$, and it has at most one prime factor in $(x/(4m),x/(2m)]$. Without $\eps''\le\eps$ the $\Delta$-condition does not see the primes in $[s^\eps,s^{\eps''})$, and the comparison depends on the constants. We use $\Lambda_s$ for this reason, because it records the sieve factors that enter the proof of Lemma~\ref{lem:K}, and because Problem~\ref{prob:RV} is stated in its terms.
 \end{remark}
 
-\section{Smooth \texorpdfstring{$N$}{N}: proof of Theorem~\ref{thm:smooth}}\label{sec:smooth}
+For a power of two $s$ as in \eqref{eq:ranges} and an integer $m$ let
+\[
+\Lambda^*_s(m)=\inf_{\mathcal D}\sum_{\substack{j\ge1\\ j\notin\mathcal D}}\sigma_j(m;s),
+\]
+the infimum running over the sets $\mathcal D\subset\{2,3,\dots\}$ that contain no two consecutive integers. Thus $\Lambda^*_s(m)\le\Lambda_s(m)$, and $\Lambda^*_s(m')\le\Lambda^*_s(m)$ whenever $m'\mid2^im$, since then $\sigma_j(m';s)\le\sigma_j(m;s)$ for every $j$, as in the proof of Lemma~\ref{lem:light}(i).
+
+\begin{lemma}\label{lem:Kskip}
+Under the hypotheses of Lemma~\ref{lem:K}, and with $J$ as defined before it, let $\mathcal D\subset\{2,\dots,J-1\}$ contain no two consecutive integers. Then
+\[
+\sum_{\chi\ne\chi_1}\Big|\sum_{n\le x}f(n)\overline\chi(n)\Big|^2\le C_0'\Big(\eps+\sum_{\substack{1\le j\le J-1\\ j\notin\mathcal D}}\sigma_j(q;s)\Big)\Big(\frac{\varphi(q)}qx\Big)^2.
+\]
+Hence Lemma~\ref{lem:K} holds with $\Lambda^*_s(q)$ in place of $\Lambda_s(q)$, and \eqref{eq:Vbound} holds with $\Lambda^*_s(K)$ in place of $\Lambda_s(K)$.
+\end{lemma}
+
+We take the constants $C_0'$ and $\eps_K$ of Lemma~\ref{lem:K} such that Lemma~\ref{lem:Kskip} holds with the same constants. This is possible because enlarging $C_0'$ and decreasing $\eps_K$ keep Lemma~\ref{lem:K} true; the constants of Section~\ref{sec:constants} are then chosen as described there.
+
+\begin{proof}
+We indicate the changes in the proof of Lemma~\ref{lem:K}. Let $\mathcal J=\{1,\dots,J-1\}\setminus\mathcal D$, so that $1\in\mathcal J$. The sets $\mathcal X_j$ are defined only for $j\in\mathcal J$: a character $\chi\ne\chi_1$ lies in $\mathcal X_j$ if $|Q_{v,H_j}(\chi)|\le e^{(1-\alpha_j)v/H_j}$ for all $v\in\mathcal I_j$ and $\chi$ lies in no $\mathcal X_i$ with $i\in\mathcal J$, $i<j$. The set $\mathcal U$ consists of the remaining characters $\chi\ne\chi_1$. \cite[Lemma~6.7]{KMT} is applied as before, but only for $j\in\mathcal J$, so the sieve factors that occur are the $\sigma_j(q;s)$ with $j\in\mathcal J$. The bounds for the terms $1/H_j$ and $1/P_j$ and for $E_1$ do not change.
+
+\emph{The sets $\mathcal X_j$ with $j\ge2$.} Let $j\in\mathcal J$, $j\ge2$, and let $j'$ be the largest element of $\mathcal J$ below $j$. Since $\mathcal D$ contains no two consecutive integers, $j'\in\{j-1,j-2\}$. A character in $\mathcal X_j$ lies in no $\mathcal X_i$ with $i\in\mathcal J$, $i\le j'$, so $|Q_{r,H_{j'}}(\chi)|>e^{(1-\alpha_{j'})r/H_{j'}}$ for some $r\in\mathcal I_{j'}$. The bound for $E_j$ in \cite[\S9.3]{KMT}, which \cite[\S9.4]{KMT} uses with the second statement of \cite[Lemma~6.6]{KMT}, uses the range $j-1$ only through this property, through $|\mathcal I_{j-1}|\le H_j\log Q_j+1$, and through the inequalities
+\begin{equation}\label{eq:skip}
+\begin{gathered}
+\frac{\log\log Q_j}{\log P_{j'}-1}\le\frac{0.01}{4j^2},\qquad\alpha_{j'}-\alpha_j\le-\frac{0.01}{2j^2},\\
+\log Q_j\le Q_{j'}^{1/24},\qquad\frac{0.01}{j^2}\log P_j\ge8\log Q_{j'}+16\log j
+\end{gathered}
+\end{equation}
+with $j'=j-1$. With $j'$ in place of $j-1$, and since $e^{r/H_{j'}}\le Q_{j'}$ for $r\in\mathcal I_{j'}$ and $v/H_j\ge\log P_j-1$ for $v\in\mathcal I_j$, it gives
+\[
+E_j\ll H_j^3(\log Q_j)^5Q_{j'}^2P_j^{-0.01/(2j^2)}Y^2\ll j^6Q_{j'}^3P_j^{-0.01/(2j^2)}Y^2\ll\frac{Y^2}{j^2Q_{j'}}\le\frac{Y^2}{j^2P_1}:
+\]
+the first bound uses the first two inequalities in \eqref{eq:skip}, the second uses $H_j=j^2P_1^{0.1}\le j^2Q_{j'}^{0.1}$ and the third, and the last uses the fourth in the form $P_j^{-0.01/(2j^2)}\le j^{-8}Q_{j'}^{-4}$. So the sum of the $E_j$ over $j\in\mathcal J$, $j\ge2$, is $\ll P_1^{-1}Y^2$ as before. Also $|\mathcal I_{j'}|\le H_j\log Q_j+1$, since $H_{j'}\le H_j$ and $Q_{j'}\le Q_j$. For $j'=j-1$, \eqref{eq:skip} is \cite[(52)]{KMT} together with the choice of $\alpha_j$. Let $j'=j-2$, so that $j\ge3$, and put $L=\log s$. Then $L\ge\eps^{-200}$, so $\eps L\ge L^{0.995}$, and $\log P_i=\eps i^{4i}L^i$, $\log Q_i=i^{4i+2}L^i$ for $i\le J-1$. The second inequality in \eqref{eq:skip} holds since $\alpha_{j-2}-\alpha_j=-0.01/(j(j-2))$, and the fourth follows from its case $j'=j-1$, since $Q_{j-2}\le Q_{j-1}$. For $j=3$ the first and the third read $14\log3+3\log L\le(\eps L-1)/3600$ and $3^{14}L^3\le e^{L/24}$. For $j\ge4$ we have $\log P_{j-2}\ge(j-2)^{4j-8}L^{j-2.005}$ and $\log Q_{j-2}\ge L^{j-2}$, whereas $\log\log Q_j=(4j+2)\log j+j\log L$. So \eqref{eq:skip} holds for $j'=j-2$, uniformly in $j\ge3$, once $L$ is large, that is, once $\eps_K$ is small.
+
+\emph{The set $\mathcal U$.} The treatment of $\mathcal U$ in the proof of Lemma~\ref{lem:K} does not use the definition of $\mathcal U$, except in the bound $|\mathcal U_S|\ll x^{0.49}$. There \cite{KMT} use that every $\chi\in\mathcal U$ has $|Q_{v',H_{J-1}}(\chi)|>e^{(1-\alpha_{J-1})v'/H_{J-1}}$ for some $v'\in\mathcal I_{J-1}$. If $J-1\in\mathcal J$ this still holds. Otherwise $J-1\in\mathcal D$, so $J\ge3$ and $J-2\in\mathcal J$, and the same holds with $J-2$ in place of $J-1$. Then \cite[Lemma~6.5]{KMT} with $\mathcal T=\{0\}$, applied for each $v'\in\mathcal I_{J-2}$ to the primes in $[e^{v'/H_{J-2}},e^{(v'+1)/H_{J-2}})$, gives
+\[
+|\mathcal U_S|\ll|\mathcal I_{J-2}|\,x^{2\alpha_{J-2}}\Big(Q_{J-2}^{2\alpha_{J-2}}+\exp\Big(100\,\frac{\log2x}{\log P_{J-2}-1}\log\log2x\Big)\Big).
+\]
+Here $\alpha_{J-2}\le0.24$, and $Q_{J-2}\le Q_{J-1}\le\exp((\log x)^{1/2})$ by the minimality of $J$, as $J-1\ge2$. Also $J\ll\log\log x$, $H_{J-2}\le\max(\eps^{-1},J^2s^{0.1\eps})$ and $\eps^{-1}\le(\log x)^{1/200}$, so $|\mathcal I_{J-2}|\le x^{0.1\eps+o(1)}$. Finally $\log P_{J-2}\ge2\cdot10^4\log\log2x$ once $L$ is large: by the minimality of $J$, $\frac12\log\log x<(4J+2)\log J+J\log L$, while $\log P_1=\eps L\ge L^{0.995}$ if $J=3$ and $\log P_{J-2}\ge(J-2)^{4J-8}L^{J-2.005}$ if $J\ge4$. Hence $|\mathcal U_S|\ll x^{0.48+0.1\eps+0.005+o(1)}\ll x^{0.49}$ for $\eps\le\eps_K\le0.04$. The rest of the argument for $\mathcal U_S$, and the argument for $\mathcal U_L$, which uses only $q\in\cQ_{x,\eps^6,\eps^{-80}}$ and the size of $Q_{v_0,H}$, do not change.
+
+Adding the contributions proves the displayed bound. If $\mathcal D'\subset\{2,3,\dots\}$ contains no two consecutive integers, then so does $\mathcal D=\mathcal D'\cap\{2,\dots,J-1\}$, and
+\[
+\sum_{\substack{j\le J-1\\ j\notin\mathcal D}}\sigma_j(q;s)\le\sum_{\substack{j\ge1\\ j\notin\mathcal D'}}\sigma_j(q;s);
+\]
+taking the infimum over $\mathcal D'$ gives the bound with $\Lambda^*_s(q)$. The statement about \eqref{eq:Vbound} follows as \eqref{eq:Vbound} follows from Lemma~\ref{lem:K}.
+\end{proof}
+
+\begin{corollary}\label{cor:skip}
+Let $c,\eta_0,\theta_0,A,s_0$ and $x_0(A')$ be as in Theorem~\ref{thm:main}, let $H\ge1$, and for $x\ge2Hx_0(A')$ put
+\[
+\tilde\cE_x=\bigcup_{0\le i\le\lceil\log_2H\rceil}\cE_{x/2^i}.
+\]
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $|\tilde\cE_x|\le(\lceil\log_2H\rceil+1)((\log x)^A+1)$; every element of $\tilde\cE_x$ except at most $\lceil\log_2H\rceil+1$ of them is $\ge(x/2H)^{\theta_0}$, and these exceptions exceed $(\log(x/2H))^{A'}$.
+\item Let $N\in(x/2,x]$ be divisible by no element of $\tilde\cE_x$, and let $h\le H$ be a divisor of $N$ such that the odd part $m_h$ of $N/h$ satisfies $\Lambda^*_{s_0}(m_h)\le\eta_0$. Then
+\[
+|R(N)|\le\Big(1-\frac ch\Big)N.
+\]
+\end{enumerate}
+\end{corollary}
+
+For $H=1$, part (ii) contains part (ii) of Theorem~\ref{thm:main} for $x\ge2x_0(A')$, since $\Lambda^*_{s_0}\le\Lambda_{s_0}$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:skip}]
+(i) For $0\le i\le\lceil\log_2H\rceil$ we have $x/2^i>x/(2H)\ge x_0(A')$, and (i) follows from Lemma~\ref{lem:Ecount}(i), (ii) at the levels $x/2^i$.
+
+(ii) Say that $m$ satisfies (K$^*$) at $s$ if $\Lambda^*_s(m)\le\eta_0$; by the monotonicity of $\Lambda^*_s$, (K$^*$) passes to every $m'\mid2^im$. In the proofs of Propositions~\ref{prop:dich} and~\ref{prop:core}, (K) enters only through Lemma~\ref{lem:light}(i) and through \eqref{eq:Vbound} at divisors of $N$, and \eqref{eq:Vbound} holds with $\Lambda^*_s$ in place of $\Lambda_s$ by Lemma~\ref{lem:Kskip}. So both propositions hold with (K$^*$) in place of (K), and the proof of Theorem~\ref{thm:main} gives $|R(N')|\le(1-c)N'$ for every $x'\ge x_0(A')$ and every $N'\in(x'/2,x']$ that is divisible by no element of $\cE_{x'}$ and whose odd part satisfies (K$^*$) at $s_0$.
+
+Now let $N$ and $h$ be as in (ii); then $h<N$, since $N>x/2\ge H$. Let $i\ge0$ be such that $x/2^{i+1}<N/h\le x/2^i$. As $N/h>x/(2h)$, we have $2^i<2h$, so $i\le\lceil\log_2H\rceil$ and $x'=x/2^i\ge x_0(A')$. No element of $\cE_{x'}\subseteq\tilde\cE_x$ divides $N/h$, so $|R(N/h)|\le(1-c)N/h$. By Lemma~\ref{lem:divisor}, $B_N(\epsilon)\cap h\Z=h\cdot B_{N/h}(\epsilon)$, so $|B_N(\epsilon)|\ge|B_{N/h}(\epsilon)|$ for both $\epsilon$, and Lemma~\ref{lem:Rformula} at $N$ and at $N/h$ gives
+\begin{equation}\label{eq:hdiv}
+|R(N)|\le N-1-2\min_\epsilon|B_{N/h}(\epsilon)|=N-\frac Nh+|R(N/h)|.
+\end{equation}
+Hence $|R(N)|\le N-N/h+(1-c)N/h=(1-c/h)N$.
+\end{proof}
+
+The condition $\Lambda^*_{s_0}(m)\le\eta_0$ holds, for instance, if $\sigma_1(m;s_0)\le\eta_0/3$ and no $j\ge2$ has both $\sigma_j(m;s_0)>0.4\eta_0/j^2$ and $\sigma_{j+1}(m;s_0)>0.4\eta_0/(j+1)^2$: omit the $j\ge2$ with $\sigma_j(m;s_0)>0.4\eta_0/j^2$, and use $1/3+0.4(\zeta(2)-1)<1$. Let $D$ be the product of the primes in $I_2(s_0)$, and let $N=2Dpp'\in(x/2,x]$ with odd primes $p<p'$ not dividing $D$. Then $\sigma_2(Dpp';s_0)=1>\eta_0$, so Theorem~\ref{thm:main} does not apply to $N$. The ranges $I_j(s_0)$ are pairwise disjoint, so $\sigma_j(Dpp';s_0)\le2\sigma_j(1;s_0)$ for $j\ne2$, and Lemma~\ref{lem:light}(ii) gives $\Lambda^*_{s_0}(Dpp')\le2\Lambda_{s_0}(1)\le10\eps<\eta_0$. So Corollary~\ref{cor:skip} with $H=1$ gives $|R(N)|\le(1-c)N$ whenever $N$ is divisible by no element of $\cE_x$. If $N$ is also divisible by no element of $\cE'_x$, Theorem~\ref{thm:graded} applies to $N$ at every power of two $s\in[s_0,S_x]$ with $\eps\log s>2^{10}(\log s_0)^2$, since all prime factors of $D$ are then below $s^\eps$ and $\Lambda_s(Dpp')\le2\Lambda_s(1)\le10\eps$; for these $N$ the corollary replaces the saving $s^{-1003}$ by $c$.
+
+\section{Smooth \texorpdfstring{$N$}{N}}\label{sec:smooth}
 
 Fix $P\ge2$ and let $\eps_2>0$ satisfy $C_0\eps_2\le0.025$, with $C_0$ from Lemma~\ref{lem:KMT13}. Choose $S_0=S_0(P)$ so large that $(\log S_0)^{-1/220}\le\eps_2$ and $\pi(z)\ge100\pi(P)$ for every $z\ge S_0^{\eps_2^2}$, and let $S^*=\max_{S_0\le s\le PS_0}M_s(M_s+1)/2$, with $M_s=s!$ as in Theorem~\ref{thm:digit}.
 
@@ -707,6 +788,198 @@ Hence $|B_N(\epsilon)|\ge\big(0.0688\prod_{p\le P}(1-1/p)N-M_s^2/2\big)/S^*$ for
 
 \begin{remark}
 The same argument applies to every completely multiplicative $f\colon\N\to\{\pm1\}$ and gives: if $|R_f(N)|>(1-c_P)N$ for a large $P$-smooth $N$, then $|\ghat_f(\chi)|>0.71$ for some real character $\chi$ modulo $Q=N/s$, of conductor dividing $8\prod_{p\le P}p$. The functions $F_D$ of the introduction attain this alternative. No Siegel-type input is needed, because the characters involved have moduli dividing $8\prod_{p\le P}p$, a finite set fixed with $P$. The constant $c_P$ depends on $P$ and on the constant $C_0$ of Lemma~\ref{lem:KMT13}, which is not given numerically in \cite{KMT}; $N_0(P)$ depends in addition on the rate of convergence in Lemma~\ref{lem:wirsing} for the finitely many characters $\psi$.
+\end{remark}
+
+\subsection{Windows of levels at powers of two}\label{sec:levels}
+In this subsection $f\colon\N\to\{\pm1\}$ is completely multiplicative and $\epsilon\in\{\pm1\}$. For $k\ge1$ put
+\[
+U_k(f)=\sum_{\substack{n<2^k\\ n\text{ odd}}}f(n)f(2^k-n),\qquad u_k=u_k(f)=\frac{U_k(f)}{2^{k-1}},\qquad D_k(f)=1-|u_k(f)|.
+\]
+For $m\ge3$ and a real character $\psi$ modulo $8$ put
+\[
+\ghat_f(\psi;2^m)=\frac1{2^{m-1}}\sum_{\substack{b<2^m\\ b\text{ odd}}}f(b)\psi(b),
+\]
+which is $\ghat(\psi)$ of Lemma~\ref{lem:classsum} at $K=2^m$. For $m\ge3$ the real characters modulo $2^m$ are exactly the four characters $b\mapsto\psi(b)$ with $\psi$ real modulo $8$, since the squares of the units modulo $2^m$ are the units $\equiv1\pmod 8$.
+
+\begin{theorem}\label{thm:levelsign}
+There are absolute constants $J_*\ge10$ and $k_*$ such that for every completely multiplicative $f\colon\N\to\{\pm1\}$, every $\epsilon\in\{\pm1\}$ and every $k\ge k_*$, at least one of the following holds:
+\begin{enumerate}[label=\upshape(\alph*)]
+\item $\displaystyle\sum_{i=k-J_*}^{k}\big(1-\epsilon u_i(f)\big)\ge0.2248$;
+\item $|\ghat_f(\psi;2^{k-J_*})|>0.71$ for some real character $\psi$ modulo $8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:window}
+With $J_*,k_*$ as in Theorem~\ref{thm:levelsign}, for every completely multiplicative $f\colon\N\to\{\pm1\}$ and every $k\ge k_*+J_*+5$, at least one of the following holds:
+\begin{enumerate}[label=\upshape(\alph*)]
+\item $\displaystyle\sum_{i=k-J_*-1}^{k}D_i(f)\ge0.2248$;
+\item $|\ghat_f(\psi;2^{k-J_*})|>0.71$ for some real character $\psi$ modulo $8$.
+\end{enumerate}
+\end{theorem}
+
+By Proposition~\ref{prop:fake}(i), the functions $F_D$ with $D\in\{-4,8,-8\}$ satisfy $u_k(F_D)=\chi_D(-1)$ for $k\ge3$, so (a) fails for them, and (b) holds with $|\ghat_{F_D}(\chi_D;2^m)|=1$. The Thue--Morse sequence $t(n)=(-1)^{s_2(n)}$, where $s_2(n)$ is the sum of the binary digits of $n$, is not multiplicative. It has $u_k(t)=(-1)^{k+1}$, so $D_k(t)=0$ for all $k$, while $\ghat_t(\psi;2^m)=0$ for $m\ge4$; it is excluded by Lemma~\ref{lem:three} below and not by the analytic input.
+
+\begin{corollary}\label{cor:levels}
+Write $u_k=u_k(\lambda)$. There is $k_\lambda$ such that for every $k\ge k_\lambda$:
+\begin{enumerate}[label=\upshape(\roman*)]
+\item $\sum_{i=k-J_*-1}^{k}(1-|u_i|)\ge1/3-2^{J_*+1-k}$;
+\item $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge0.776$ for both signs $\epsilon$;
+\item $|R(2^k)|\le(1-0.388\cdot2^{-J_*})\,2^k$.
+\end{enumerate}
+Consequently $\liminf_{K\to\infty}K^{-1}\sum_{j\le K}(1-|u_j|)\ge(1/3)/(J_*+2)$, and for every $c<1/3$ the set of $j$ with $|u_j|\le1-c/(J_*+2)$ has lower density at least $1/(J_*+2)$.
+\end{corollary}
+
+Part (iii) is the case $P=2$ of Theorem~\ref{thm:smooth}, with the constant $0.388\cdot2^{-J_*}$; here it is deduced from (ii), without Theorem~\ref{thm:digit}. Part (i) concerns the odd part $u_k$ alone, which (iii) does not control: since $2^{k-1}u_k=R(2^k)-R(2^{k-1})$ by \eqref{eq:Rrec} below, the bound (iii) gives no bound for $|u_k|$ below $1$.
+
+The constants $J_*$ and $k_*$ depend on the constants $C_0$ and $x_0(\eps)$ of Lemma~\ref{lem:KMT13}, which are not given numerically in \cite{KMT}, so they are not explicit; $k_\lambda$ depends in addition on the rate of convergence in Lemma~\ref{lem:wirsing} for the characters modulo $8$. The variance input is Lemma~\ref{lem:KMT13} at a fixed accuracy, with the adjustments to the proof in \cite{KMT} described after its statement. No bound $|u_k(\lambda)|\le1-c$ at a single level is obtained; see Remark~\ref{rem:levels}.
+
+For $j\ge2$ the odd integers below $2^j$ are the units modulo $2^j$, so $B^*_{2^j}(\epsilon)=\{n<2^j\text{ odd}:\ f(n)f(2^j-n)\ne\epsilon\}$. Each odd $n<2^j$ contributes $\epsilon$ to $U_j(f)$ if $n\notin B^*_{2^j}(\epsilon)$ and $-\epsilon$ otherwise, so
+\begin{equation}\label{eq:Bsize}
+|B^*_{2^j}(\epsilon)|=2^{j-2}\big(1-\epsilon u_j\big).
+\end{equation}
+The set $B^*_{2^j}(\epsilon)$ is invariant under $n\mapsto2^j-n$, which has no odd fixed point; hence $|B^*_{2^j}(\epsilon)\cap[1,2^{j-1})|=|B^*_{2^j}(\epsilon)|/2$. The following form of Lemma~\ref{lem:tower} with $m'=1$ counts odd integers only and keeps the defects of the individual levels.
+
+\begin{lemma}\label{lem:oddtower}
+Let $J\ge1$ and $k-J\ge2$, and put $N=2^k$ and $Q=2^{k-J}$. Let $E^*_Q(2^J)=\{n<N\text{ odd}:\ f(n)\ne f(\tilde n)\}$ be as in Lemma~\ref{lem:classsum}, with $\tilde n$ the residue modulo $Q$. Then for each $\epsilon$
+\[
+|E^*_Q(2^J)|\le\frac N4\sum_{i=k-J}^{k}\big(1-\epsilon u_i\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For $k-J<j\le k$ let $T_j=\{v<2^{j-1}\text{ odd}:\ f(v+2^{j-1})\ne f(v)\}$. Let $v\in T_j$ and $n=2^{j-1}-v$, an odd integer in $[1,2^{j-1})$. If $n\notin B^*_{2^j}(\epsilon)$ and $v\notin B^*_{2^{j-1}}(\epsilon)$, then $f(2^{j-1}+v)=f(2^j-n)=\epsilon f(n)=\epsilon f(2^{j-1}-v)=\epsilon^2f(v)=f(v)$, a contradiction. The maps $v\mapsto n$ and $v\mapsto v$ are injective, and $j-1\ge2$, so by \eqref{eq:Bsize}
+\[
+|T_j|\le|B^*_{2^j}(\epsilon)\cap[1,2^{j-1})|+|B^*_{2^{j-1}}(\epsilon)|=2^{j-3}\big((1-\epsilon u_j)+(1-\epsilon u_{j-1})\big).
+\]
+Now let $n<N$ be odd and $n_j=n\bmod2^j$, so that $n_k=n$ and $n_{k-J}=\tilde n$. For $k-J<j\le k$, either $n_j=n_{j-1}$, or $n_j=2^{j-1}+n_{j-1}$ with $n_{j-1}$ odd and less than $2^{j-1}$; in the second case $f(n_j)\ne f(n_{j-1})$ forces $n_{j-1}\in T_j$. If $f(n)\ne f(\tilde n)$, this happens for some $j$. For fixed $j$ and $v\in T_j$, the odd $n<N$ with $n_j=2^{j-1}+v$ number $2^{k-j}$. Hence
+\[
+|E^*_Q(2^J)|\le\sum_{j=k-J+1}^{k}2^{k-j}|T_j|\le2^{k-3}\sum_{j=k-J+1}^{k}\big((1-\epsilon u_j)+(1-\epsilon u_{j-1})\big)\le2^{k-2}\sum_{i=k-J}^{k}(1-\epsilon u_i).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:rawwindow}
+Let $J\ge1$ and $k-J\ge2$, put $N=2^k$, $Q=2^{k-J}$ and $s=2^J$, and let $A_b=\sum_{0\le t<s}f(b+tQ)$ for odd $b<Q$. Then for each $\epsilon$
+\[
+\sum_{i=k-J}^{k}\big(1-\epsilon u_i(f)\big)\ge1-\Big(\frac{\sum_bA_b^2}{\varphi(Q)s^2}\Big)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\delta=|E^*_Q(s)|/(\varphi(Q)s)$. The proof of Lemma~\ref{lem:classsum}(ii) gives $\sum_bA_b^2\ge\varphi(Q)s^2(1-2\delta)_+^2$, so $2\delta\ge1-(\sum_bA_b^2/(\varphi(Q)s^2))^{1/2}$. Since $\varphi(Q)s=N/2$, Lemma~\ref{lem:oddtower} gives $2\delta\le\sum_{i=k-J}^{k}(1-\epsilon u_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:levelsign}]
+Choose $\eps_*\in(0,1/2]$ with $C_0\eps_*\le0.025$, where $C_0$ is the constant of Lemma~\ref{lem:KMT13}, and let $J_*$ be the least integer with $J_*\log2\ge\eps_*^{-220}$; then $J_*\ge10$. Let $k_*$ be so large that for $k\ge k_*$ we have $2^k\ge x_0(\eps_*)$, $(k-J_*)\exp(-\eps_*^{-3})\ge1$ and $k-J_*\ge3$.
+
+Let $k\ge k_*$, $N=2^k$, $s=2^{J_*}$ and $Q=2^{k-J_*}$. We apply Lemma~\ref{lem:KMT13} with $x=N$, $q=Q$ in the role of both $Q$ and $q$, and $\eps=\eps_*$. Its hypotheses hold: $Q\le x/10$ since $s\ge1024$; $\log(x/Q)=J_*\log2\ge\eps_*^{-220}$; $x\ge x_0(\eps_*)$; $P^+(q)=2\le q^{\eps'}$ since $(k-J_*)\eps'\ge1$; and $q$ is $(x/Q)^{\eps_*^2}$-typical, because only the prime $2$ divides $q$, $\pi(z)\ge100$ for $z\ge541$, and $(x/Q)^{\eps_*^2}\ge\exp(\eps_*^{-218})\ge\exp(2^{218})>541$ as $\eps_*\le1/2$. As $N$ is not a unit modulo $Q$, the left side of Lemma~\ref{lem:KMT13} is $V(\chi_1)$ at modulus $Q$ and ratio $s$, so
+\[
+V(\chi_1)\le C_0\eps_*\varphi(Q)s^2\le0.025\,\varphi(Q)s^2.
+\]
+If $\chi_1$ is not real, then $\overline{\chi_1}\ne\chi_1$ and $|S(\overline{\chi_1})|=|S(\chi_1)|$, as $f$ is real, so Lemma~\ref{lem:classsum}(i) gives $|S(\chi_1)|^2\le\varphi(Q)V(\chi_1)$ and $\sum_bA_b^2\le2V(\chi_1)\le0.05\,\varphi(Q)s^2$. Lemma~\ref{lem:rawwindow} gives $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge1-0.05^{1/2}>0.776$, which is (a).
+
+Now let $\chi_1$ be real. Since $k-J_*\ge3$, $\chi_1$ is the restriction to the odd integers of a real character $\psi$ modulo $8$. Suppose that (b) fails; then $\gamma=\ghat_f(\psi;2^{k-J_*})$ satisfies $|\gamma|\le0.71$. Let $\delta=|E^*_Q(s)|/(\varphi(Q)s)$. Since $\varphi(Q)s=N/2$, Lemma~\ref{lem:oddtower} with $J=J_*$ gives $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge2\delta$. For odd $b<Q$ put $x_b=f(b)A_b/s\in[-1,1]$ and $g_b=f(b)\psi(b)$. Since $f(b)A_b=s-2\#(E^*_Q(s)\cap\{b+tQ:0\le t<s\})$, the mean of the $x_b$ is $1-2\delta$. Let $p$ be the proportion of the $b$ with $g_b=1$, so that $\gamma=2p-1$; as $|\gamma|<1$, both values of $g_b$ occur. Let $X_+$ and $X_-$ be the means of the $x_b$ over the $b$ with $g_b=1$ and with $g_b=-1$, so that $1-2\delta=pX_++(1-p)X_-$. Since $\psi(b)^2=1$ and $\psi(b)A_b=sg_bx_b$, we have $S(\chi_1)=\sum_b\psi(b)A_b=\varphi(Q)sc$ with $c=pX_+-(1-p)X_-$, and $V(\chi_1)=\sum_b\big(\psi(b)A_b-S(\chi_1)/\varphi(Q)\big)^2=s^2\sum_b(g_bx_b-c)^2$. This sum does not increase if each $g_bx_b$ is replaced by its mean over the $b$ with the same $g_b$, so
+\[
+0.025\,\varphi(Q)s^2\ge V(\chi_1)\ge\varphi(Q)s^2\big(p(X_+-c)^2+(1-p)(X_-+c)^2\big)=\varphi(Q)s^2\,p(1-p)(X_++X_-)^2.
+\]
+Let $\mu=\min(p,1-p)=(1-|\gamma|)/2$, and let $X=X_+$ if $p\ge1/2$ and $X=X_-$ otherwise. Then $1-2\delta=|\gamma|X+\mu(X_++X_-)$, and since $X\le1$,
+\[
+1-2\delta\le|\gamma|+\Big(0.025\,\frac{\mu}{1-\mu}\Big)^{1/2}=|\gamma|+\Big(0.025\,\frac{1-|\gamma|}{1+|\gamma|}\Big)^{1/2}\le0.71+\Big(0.025\cdot\frac{0.29}{1.71}\Big)^{1/2}<0.7752.
+\]
+For the last step, the middle expression increases with $|\gamma|$ on $[0,0.71]$: its derivative in $\gamma=|\gamma|$ is $1-0.025^{1/2}(1+\gamma)^{-3/2}(1-\gamma)^{-1/2}$, and $(1+\gamma)^3(1-\gamma)=1+\gamma(2-2\gamma^2-\gamma^3)\ge1$ for $0\le\gamma\le0.71$. Hence $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge2\delta>0.2248$, which is (a).
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $i\ge2$ and let $m$ be odd with $3m<2^i$. Then
+\begin{multline*}
+\big[f(m)f(2^i-m)\big]\big[f(3m)f(2^i-3m)\big]\\
+\times\big[f(2^i+m)f(2^{i+1}-(2^i+m))\big]\big[f(3\cdot2^i+3m)f(2^{i+2}-(3\cdot2^i+3m))\big]=1,
+\end{multline*}
+the four brackets being terms of $U_i(f)$, $U_i(f)$, $U_{i+1}(f)$ and $U_{i+2}(f)$. Consequently, if $u_{i+1}u_{i+2}<0$, then
+\[
+9D_i(f)+6D_{i+1}(f)+12D_{i+2}(f)\ge4-12\cdot2^{-i}.
+\]
+\end{lemma}
+
+\begin{proof}
+The points $m$, $3m$, $2^i+m$, $3\cdot2^i+3m$ are odd and lie below $2^i$, $2^i$, $2^{i+1}$, $2^{i+2}$ respectively, and $2^{i+1}-(2^i+m)=2^i-m$, $2^{i+2}-(3\cdot2^i+3m)=2^i-3m$. So the product is $f(m)f(3m)f(2^i+m)f(3(2^i+m))\,f(2^i-m)^2f(2^i-3m)^2=f(3)^2=1$.
+
+Write $D_a=D_a(f)$, and let $\epsilon_a=\operatorname{sign}u_a$ for $a=i,i+1,i+2$, with $\epsilon_i=1$ if $u_i=0$; then $D_a=1-\epsilon_au_a$, and $\epsilon_{i+1}\epsilon_{i+2}=-1$. If none of $m\in B^*_{2^i}(\epsilon_i)$, $3m\in B^*_{2^i}(\epsilon_i)$, $2^i+m\in B^*_{2^{i+1}}(\epsilon_{i+1})$, $3\cdot2^i+3m\in B^*_{2^{i+2}}(\epsilon_{i+2})$ held, the four brackets would be $\epsilon_i,\epsilon_i,\epsilon_{i+1},\epsilon_{i+2}$, with product $-1$. So every odd $m<2^i/3$ lies in one of four sets, of sizes at most $|B^*_{2^i}(\epsilon_i)|/2$ (as $m<2^{i-1}$), $|B^*_{2^i}(\epsilon_i)|$, $|B^*_{2^{i+1}}(\epsilon_{i+1})|/2$ (the point $2^i+m$ lies in the upper half of $[1,2^{i+1})$) and $|B^*_{2^{i+2}}(\epsilon_{i+2})|/2$ (the point $3\cdot2^i+3m$ lies in the upper half of $[1,2^{i+2})$), the maps involved being injective. The number of odd $m<2^i/3$ is at least $(2^i-3)/6$. By \eqref{eq:Bsize},
+\[
+\tfrac32\,2^{i-2}D_i+\tfrac12\,2^{i-1}D_{i+1}+\tfrac12\,2^iD_{i+2}\ge\frac{2^i-3}6,
+\]
+and multiplying by $24/2^i$ gives the claim.
+\end{proof}
+
+The identity uses only $f(3)^2=1$. The dilation by $3$ combined with a reflection appears, in exact form at a single $N$, in \cite[Lemma~2.2]{Man24}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Let $k\ge k_*+J_*+5$, so that $k-J_*-1\ge4$, write $D_i=D_i(f)$, and suppose that (a) fails: $\sum_{i=k-J_*-1}^{k}D_i<0.2248$. Then $u_i\ne0$ for every $i$ in this window, since otherwise $D_i=1$. Let $k-J_*-1\le i\le k-2$. If $u_{i+1}u_{i+2}<0$, Lemma~\ref{lem:three} with $i\ge4$ gives $12(D_i+D_{i+1}+D_{i+2})\ge4-12/16=13/4$, so the window sum is at least $13/48>0.2248$, a contradiction. Hence $u_{k-J_*},\dots,u_k$ have a common sign $\epsilon$, and $1-\epsilon u_i=D_i$ for these $i$. Then $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)<0.2248$, so (a) of Theorem~\ref{thm:levelsign} fails for this $\epsilon$, and since $k\ge k_*$, (b) holds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:levels}]
+For a real character $\psi$ modulo $8$ let $\psi'$ be $\psi$ viewed as a character modulo $8$ (the principal character modulo $8$ when $\psi$ is trivial). By Lemma~\ref{lem:wirsing} there is $k_\lambda\ge k_*+J_*+5$ such that $|\sum_{n<2^k}\lambda(n)\psi'(n)|\le0.15\cdot2^{k-1}$ for all $k\ge k_\lambda$ and all four $\psi$.
+
+Let $k\ge k_\lambda$, $Q=2^{k-J_*}$ and $s=2^{J_*}$, and form $A_b$, $S(\chi)$ and $V(\chi)$ of Lemma~\ref{lem:classsum} with $f=\lambda$ at modulus $Q$ and ratio $s$. Let $\chi_1$ be as in the proof of Theorem~\ref{thm:levelsign} for $f=\lambda$, so that $V(\chi_1)\le0.025\,\varphi(Q)s^2$. If $\chi_1$ is not real, then $\sum_bA_b^2\le0.05\,\varphi(Q)s^2$, as in the proof of Theorem~\ref{thm:levelsign}. If $\chi_1$ is real, it is a real character $\psi$ modulo $8$ restricted to the odd integers, since $k-J_*\ge3$; then $|S(\chi_1)|=|\sum_{n<2^k}\lambda(n)\psi'(n)|\le0.15\cdot2^{k-1}=0.15\,\varphi(Q)s$, and $\sum_bA_b^2\le(0.025+0.0225)\varphi(Q)s^2$. In both cases Lemma~\ref{lem:rawwindow} gives $\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge1-0.05^{1/2}>0.776$ for both $\epsilon$, which is (ii). Write $D_i=1-|u_i|$ and suppose that $\sum_{i=k-J_*-1}^{k}D_i<1/3-2^{J_*+1-k}$. Then $u_i\ne0$ for every $i$ in this window, since otherwise $D_i=1$. Let $k-J_*-1\le i\le k-2$; then $i\ge4$. If $u_{i+1}u_{i+2}<0$, Lemma~\ref{lem:three} gives $12(D_i+D_{i+1}+D_{i+2})\ge4-12\cdot2^{-i}$, so the window sum is at least $1/3-2^{-i}\ge1/3-2^{J_*+1-k}$, a contradiction. Hence $u_{k-J_*},\dots,u_k$ have a common sign $\epsilon$; then $\sum_{i=k-J_*}^{k}D_i=\sum_{i=k-J_*}^{k}(1-\epsilon u_i)>0.776$ by (ii), again a contradiction. This proves (i).
+
+For (iii), splitting $R_f(2^k)$ into odd and even $n$ and using $f(2n)f(2^k-2n)=f(2)^2f(n)f(2^{k-1}-n)$ gives
+\begin{equation}\label{eq:Rrec}
+R_f(2^k)=R_f(2^{k-1})+2^{k-1}u_k(f)\qquad(k\ge1),
+\end{equation}
+with $R_f(1)=0$. Hence $R(2^k)/2^k=\sum_{i=1}^{k}2^{-(k-i+1)}u_i$ and
+\[
+1-\epsilon\frac{R(2^k)}{2^k}=2^{-k}+\sum_{i=1}^{k}2^{-(k-i+1)}(1-\epsilon u_i)\ge2^{-J_*-1}\sum_{i=k-J_*}^{k}(1-\epsilon u_i)\ge0.776\cdot2^{-J_*-1}
+\]
+for both $\epsilon$, by (ii). So $|R(2^k)|\le(1-0.388\cdot2^{-J_*})2^k$.
+
+For the consequences, cut $[k_\lambda-J_*-1,K]$ into consecutive blocks of $J_*+2$ levels. By (i) the block ending at $k$ has total defect at least $1/3-2^{J_*+1-k}$; these error terms have a bounded sum, which gives the bound for the $\liminf$. For $c<1/3$ and $k$ large in terms of $c$, the block ending at $k$ contains a level $j$ with $1-|u_j|\ge c/(J_*+2)$.
+\end{proof}
+
+\begin{remark}\label{rem:other}
+Two further averaged statements follow from published results. \emph{Short windows of endpoints.} Apply \cite[Theorem~1.6, (1-11)]{MRT} with two functions, $X=N$, $g_1(n)=\lambda(N-n)\mathbf 1_{n<N}$, which is $1$-bounded and need not be multiplicative, $g_2=\lambda$, and $a_j=1$, $b_j=0$. Since $R(N+h)=\sum_{n<N}\lambda(N-n)\lambda(n+h)+O(h)$, this gives
+\[
+\frac1H\sum_{1\le h\le H}|R(N+h)|=o(N)\qquad(N\to\infty,\ H=H(N)\to\infty,\ H=o(N)),
+\]
+with the rate of \cite[Theorem~1.6]{MRT}. The same follows from \cite[Theorem~1.3]{MRT} by a Fej\'er-kernel argument that uses $g_1$ only through $|g_1|\le1$. \emph{Random functions.} For a completely multiplicative $f$ with independent uniform signs $f(p)$, almost surely
+\[
+\limsup_{N\to\infty}\frac{R_f(N)}{\sqrt{N\log N}}=2,\qquad\liminf_{N\to\infty}\frac{R_f(N)}{\sqrt{N\log N}}=-2
+\]
+\cite[Theorem~2.3, (2.6)]{Tia}. With \eqref{eq:Rrec} this gives $u_k(f)=O(\sqrt{k2^{-k}})$ almost surely.
+\end{remark}
+
+Remarks~\ref{rem:levels}--\ref{rem:functions} describe explicit functions; they concern the inputs used above, not every possible argument.
+
+\begin{remark}[Levels]\label{rem:levels}
+Fix $k\ge2$, $K\ge k$ and $\eta\in\{\pm1\}$, and define $H_\eta$ on the odd $n<2^K$ as follows: $H_\eta=\lambda$ on $[1,2^{k-1})$; $H_\eta(n)=\eta\lambda(2^k-n)$ on $(2^{k-1},2^k)$; and, for $i=k+1,\dots,K$ in turn and odd $n<2^{i-1}$, $H_\eta(2^i-n)=H_\eta(n)\lambda(n)\lambda(2^i-n)$. Then $H_\eta(n)H_\eta(2^i-n)=\lambda(n)\lambda(2^i-n)$ for every odd $n<2^i$ and every $i\le K$ with $i\ne k$, while $u_k(H_\eta)=\eta$. (Levels $i<k$ involve only $n<2^{k-1}$; at a level $i>k$ the lower member of each pair is defined before the upper one, and the positions in $(2^{i-1},2^i)$ enter only levels $\ge i$.) So $H_{+1}$ and $H_{-1}$ have the same sign vectors at every level $i\ne k$, $i\le K$, while $u_k(H_{+1})=1$ and $u_k(H_{-1})=-1$: the sign vectors at the levels $i\ne k$ do not determine $u_k$. The proof of Theorem~\ref{thm:window} uses the complete multiplicativity of $f$ through Lemma~\ref{lem:KMT13}, whereas $H_\eta$ is defined only on the odd $n<2^K$, and the construction does not make it the restriction of a completely multiplicative function; so $H_\eta$ is not a counterexample to Theorem~\ref{thm:window}. But no argument whose inputs about $\lambda$ are also satisfied by $H_{+1}$ or by $H_{-1}$ can bound $|u_k(\lambda)|$ below $1$.
+\end{remark}
+
+\begin{remark}[Diagonal-size second moment]\label{rem:G2}
+For odd $n=\sum_{j\ge0}b_j2^j$ put $G(n)=(-1)^{q(n)}$ with
+\[
+q(n)=\sum_{r\ge1}\big(b_{2r}+b_{2r-1}b_{2r}+b_{2r}b_{2r+1}+b_{2r-1}b_{2r+1}\big).
+\]
+Then $u_k(G)=1$ for every even $k\ge2$ and $u_k(G)=0$ for every odd $k\ge3$; for every $Q=2^m\ge4$ and $s=2^J$, with $A_b$ as in Lemma~\ref{lem:rawwindow}, $\sum_bA_b^2=\varphi(Q)s$; and $|\sum_{n<2^k}G(n)\psi'(n)|\le2^{k/2}$ for the four real characters $\psi$ modulo $8$, with $\psi'$ as in the proof of Corollary~\ref{cor:levels}. Here $q$ is a quadratic form in the digits $b_1,b_2,\dots$ whose graph has the edges $\{i,i+1\}$ and $\{2r-1,2r+1\}$. For a vector $d$ of digits, $G(n)G(n\oplus d)=(-1)^{q(d)+\sum_{i\ge1}b_i(Ad)_i}$, where $\oplus$ is the digitwise sum modulo $2$ and $A$ is the adjacency matrix over $\mathbb F_2$; so the sum of $G(n)G(n\oplus d)$ over all values of the digits $b_1,\dots,b_M$ vanishes unless $(Ad)_i=0$ for $1\le i\le M$. For odd $n<2^k$, $2^k-n=n\oplus(2^k-2)$; on $[1,k-1]$ every degree is even and $q(2^k-2)=2(k-2)$ if $k$ is even, and the vertex $k-1$ has degree $1$ if $k$ is odd. For $\sum_bA_b^2$ the vectors $d$ are supported on $[m,m+J-1]$, and if $i\ge2$ is the lowest position of such a $d\ne0$, then $(Ad)_{i-1}=1$ for odd $i$ and $(Ad)_{i-1}+(Ad)_i=1$ for even $i$; so only $d=0$ contributes. The same argument shows that at most two vectors $d$ supported on $[1,k-1]$ have $(Ad)_i=0$ for $1\le i\le k-1$, and since $\psi(1+2b_1+4b_2)=(-1)^{ab_1+cb_2}$ for some $a,c\in\{0,1\}$, this bounds the character sums.
+
+Thus $G$ satisfies, at every large $k$, the variance bound used in the proof of Corollary~\ref{cor:levels} (for every character, since $V(\chi)\le\sum_bA_b^2$ by Lemma~\ref{lem:classsum}(i)), the bounds for the four sums of Lemma~\ref{lem:wirsing} used there, and the inequality of Lemma~\ref{lem:three}, which is vacuous for $G$; the proofs of Lemmas~\ref{lem:oddtower} and~\ref{lem:rawwindow} do not use multiplicativity. Yet $D_k(G)=0$ for every even $k$. So no argument that uses $\lambda$ only through these inputs shows that the levels $j$ with $D_j(\lambda)\ge c$ have lower density greater than $1/2$. The function $G$ is not multiplicative and does not satisfy the identity in Lemma~\ref{lem:three}.
+\end{remark}
+
+\begin{remark}[Endpoints and multipliers]\label{rem:endpoints}
+Let $N\ge2$ and $g(n)=\lambda(N-n)$ for $N/2<n<N$, $g(n)=\lambda(n)$ otherwise; this is the function of Proposition~\ref{prop:O} with $Q=N$, and $R_g(N)=N-1$. For an interval $(y,y+H]\subset(N/2,N)$,
+\[
+\Big|\sum_{y<n\le y+H}g(n)e(n\alpha)\Big|=\Big|\sum_{N-y-H\le m<N-y}\lambda(m)e(-m\alpha)\Big|,
+\]
+so $g$ satisfies the averaged short exponential sum bound of \cite[Theorem~1.3]{MRT} with at most twice the bound for $\lambda$ plus $O(H^2)$ from the windows meeting $N/2$ or $N$. The Fej\'er-kernel deduction in Remark~\ref{rem:other} therefore applies to $g$ as well, while $R_g(N)=N-1$; a single point carries weight at most $1/H$ in the window. For the twisted variances of Section~\ref{sec:family}, Proposition~\ref{prop:O}(ii), (iii) shows that at every modulus $Q'\ge N$, and for even $N$ at every $Q'\mid N/2$, $g$ satisfies a bound of the same form as $\lambda$; see the paragraph after its proof. In both cases $g$ is not multiplicative across $N/2$: for odd $m$ with $3m\in(N/2,N)$, the relation $g(3m)=-g(m)$ holds exactly when $\lambda(3m)\lambda(N-3m)=1$, so $g$ violates it on the pairs $\{3m,N-3m\}$ with $\lambda(3m)\lambda(N-3m)=-1$ (for $N=2^k$ with $14\le k\le22$ a computation gives a proportion close to $1/2$ of the pairs). So no argument whose inputs about $\lambda$ are also satisfied by $g$ can bound $|R(N)|$ below $N-1$.
+\end{remark}
+
+\begin{remark}[Functions]\label{rem:functions}
+The random model of Remark~\ref{rem:other} has $\mathbb E\,f(x)=0$ for every $x$ that is not a square, which no fixed $f$ satisfies. The function $F_{-4}$, which like every completely multiplicative $\pm1$ function equals $1$ at the squares, has $u_k(F_{-4})=-1$ for all $k\ge3$. So a statement about a random $f$ cannot be specialised to a prescribed $f$ without an input that distinguishes $\lambda$ from $F_{-4}$; in Corollary~\ref{cor:levels} that input is Lemma~\ref{lem:wirsing} for the characters modulo $8$.
+The proof of Corollary~\ref{cor:levels} uses $\lambda$ only through Lemma~\ref{lem:wirsing} for the four real characters modulo $8$, and the proof of Lemma~\ref{lem:wirsing} gives $\sum_{n\le y}f(n)\psi(n)=o(y)$ for every completely multiplicative $f\colon\N\to\{\pm1\}$ and real character $\psi$ modulo $8$ with $\sum_p(1-f(p)\psi(p))/p=\infty$. So (i)--(iii) and the density statement of Corollary~\ref{cor:levels} hold, with $u_k(f)$, $R_f$ and some $k_f$ in place of $u_k$, $R$ and $k_\lambda$, for every such $f$ for which this sum diverges for all four $\psi$.
+\end{remark}
+
+\begin{remark}[Terms shared between levels]\label{rem:shared}
+Let $k\ge2$. For odd $n<2^k$ write $n(2^k-n)=d\,v^2$ with $d=d_k(n)$ squarefree, and put $K_k=\{d_k(n):n<2^{k-1}\text{ odd}\}$. Then $U_k(f)=2\sum_{d\in K_k}f(d)$ for every completely multiplicative $f\colon\N\to\{\pm1\}$, the map $n\mapsto d_k(n)$ is injective on the odd $n<2^{k-1}$, $K_2=\{3\}$, and
+\[
+K_j\cap K_k=K_{2+\gcd(j-2,k-2)}\qquad(j,k\ge3).
+\]
+To see this, let $k\ge3$ and $s=2^{k-1}-n$. Then $s^2+dv^2=4^{k-1}$ with $s,v$ odd, so $d\equiv7\pmod 8$ and $2$ splits in $F=\mathbb Q(\sqrt{-d})$. The element $\beta=(s+v\sqrt{-d})/2$ of $\mathcal O_F$ has norm $2^{2(k-2)}$ and is coprime to $\bar\beta$, since $\beta+\bar\beta=s$ is odd; so $(\beta)=\mathfrak p^{2(k-2)}$ for a prime $\mathfrak p$ above $2$. Conversely, a generator $(x+y\sqrt{-d})/2$ of $\mathfrak p^{2(k-2)}$ has $x,y$ odd (otherwise it would lie in $\Z+2\mathcal O_F$ and hence in $\bar{\mathfrak p}$) and gives the point $n=2^{k-1}-|x|$ of level $k$. So $d\in K_k$ if and only if the class of $\mathfrak p$ has order dividing $2(k-2)$, which gives the intersection formula; injectivity holds because $\mathcal O_F^\times=\{\pm1\}$. The terms shared with lower levels number at most $2^{k/2}$. In the model of Remark~\ref{rem:other} this gives $\mathbb E\,u_k(f)^2=2^{2-k}$ and $\mathbb E\,u_j(f)u_k(f)=2^{4-j-k+\gcd(j-2,k-2)}$ for $j,k\ge3$. For an odd prime $p$ the same argument in the order $\Z[2\sqrt{-d}]$ shows that the squarefree parts of $a(p^k-a)$, $1\le a<p^k/2$, $p\nmid a$, are distinct, and that the sets $K_{p,k}$ they form satisfy $K_{p,j}\cap K_{p,k}=K_{p,\gcd(j,k)}$.
 \end{remark}
 
 \section{Under the Generalized Riemann Hypothesis}\label{sec:grh}
@@ -1269,6 +1542,8 @@ This holds for both $\epsilon$, and Lemma~\ref{lem:Rformula} gives
 
 \bibitem{MR} K. Matom\"aki and M. Radziwi\l\l, \emph{Multiplicative functions in short intervals}, Ann. of Math. (2) \textbf{183} (2016), 1015--1056.
 
+\bibitem{MRT} K. Matom\"aki, M. Radziwi\l\l{} and T. Tao, \emph{An averaged form of Chowla's conjecture}, Algebra Number Theory \textbf{9} (2015), 2167--2196.
+
 \bibitem{Men} L. Meng, \emph{All four Liouville sign patterns occur in the binary decompositions of every integer $N\ge11$}, preprint (2026), \url{https://escholarship.org/uc/item/7945n3rh}.
 
 \bibitem{MV07} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Stud. Adv. Math. 97, Cambridge University Press, Cambridge, 2007.
@@ -1276,6 +1551,8 @@ This holds for both $\epsilon$, and Lemma~\ref{lem:Rformula} gives
 \bibitem{Pou} B. Pouly, \emph{Reflected sign patterns of the Liouville function at every large total}, preprint hexagon:2610.00350v1 (2026), \url{https://hexagonmath.org/pdf/2610.00350v1}.
 
 \bibitem{Sie}C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper}, Acta Arith. \textbf{1} (1935), 83--86.
+
+\bibitem{Tia} C. Tian, \emph{A Goldbach-type problem for random multiplicative functions}, preprint, arXiv:2611.29521.
 
 \bibitem{Tit} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, Oxford, 1986.
 
