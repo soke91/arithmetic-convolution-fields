@@ -21,7 +21,7 @@ an explicit hypothesis of the theorem.
 
 | Lean name | paper | status |
 |---|---|---|
-| `R_eq` | Lemma 2.1 | full |
+| `R_eq` | Lemma 2.1, the signed identity `R_f(N) = ε(N − 1 − 2 #B_N(ε))` | full for the signed identity; the second statement (the modulus of `R_f(N)` equals `N − 1 − 2 min_ε #B_N(ε)`) follows from it and is not a separate declaration |
 | `tower_term`, `tower_mem`, `divisor_term` | Lemma 2.2 (pointwise bijection; tower `B_N ∩ eℤ = e·B_{N/e}`) | full (pointwise; the disjoint-union cardinality sum is not formalized) |
 | `reflection_dilation` | Lemma 2.3 (pointwise step) | full |
 | `two_reflections`, `two_reflections_card` | Lemma 2.6 | full (counting form, levels `M = N/d`, `M' = N/d'`) |
