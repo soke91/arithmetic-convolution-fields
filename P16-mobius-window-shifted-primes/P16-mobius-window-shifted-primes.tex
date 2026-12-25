@@ -1,0 +1,1456 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\vt}{\vartheta}
+\newcommand{\Pmin}{P^{-}}
+\newcommand{\Pmax}{P^{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rh}{\varrho}
+
+\title{The negative part of a truncated M\"obius window along shifted primes}
+
+\author{Youngrok Lee}
+\address{Independent researcher, Republic of Korea. ORCID: \href{https://orcid.org/0009-0005-0409-5267}{0009-0005-0409-5267}}
+
+\subjclass[2020]{11N37 (primary); 11P32, 11N25, 11N36}
+\keywords{truncated M\"obius divisor sums, shifted primes, divisors in intervals, upper bound sieve, Goldbach problem}
+
+\begin{document}
+
+\begin{abstract}
+For an even integer $N$ and $0<\eta\le\frac1{20}$ let $K_\mp=N^{1/2\mp\eta}$,
+\[
+F_K(m)=\sum_{d\mid m}\mu(d)\Bigl(\log\frac{m}{Kd}\Bigr)_+,\qquad
+\Lambda_K(m)=\sum_{\substack{d\mid m\\ d\le K}}\mu(d)\log\frac Kd,
+\]
+and $D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m)$. For squarefree $m>1$,
+$D_\eta(m;N)=-\mu(m)(\Lambda_{K_+}(m)-\Lambda_{K_-}(m))$, the change of the truncated von Mangoldt
+function as its level goes from $N^{1/2-\eta}$ to $N^{1/2+\eta}$, up to sign. We prove that there
+are absolute constants $C$ and $\eta_0>0$ such that
+\[
+\sum_{\substack{m<N,\ \mu^2(m)=1\\ m\ \mathrm{composite}}}\Lambda(N-m)\,\bigl|D_\eta(m;N)\bigr|\ \le\ C\,\eta^{1/40}\,\mathfrak S(N)\,N
+\]
+for every $\eta\le\eta_0$ and every even $N\ge N_0(\eta)$, where $\mathfrak S(N)$ is the Goldbach
+singular series. Since $D_\eta(m;N)\ge0$ when $m$ is $1$ or a prime, the negative part of $D_\eta$ along
+the shifted primes $N-p$ is a vanishing proportion of $\mathfrak S(N)N$ as $N\to\infty$ and then
+$\eta\downarrow0$. The proof splits $m$ by its least prime factor $p$, writes $D_\eta$ as an
+integral of band sums of the M\"obius function of logarithmic length $\min(\log p,2\eta\log N)$,
+and bounds the band sums by the Cauchy--Schwarz inequality between a support count and a second
+moment. The support is treated by Erd\H{o}s's method for divisors in an interval, and the second
+moment by sieving the largest prime factor. Only an upper bound sieve and the prime number theorem
+are used. As an application we obtain, for the binary Goldbach sum
+$R(N)=\sum_{n<N}\Lambda(n)\Lambda(N-n)$, a formula with a M\"obius-twisted sum over moduli below
+$N^{1/2-\eta}$ at the single endpoint $N$ and an error $O(\eta^{1/40}\mathfrak S(N)N)$, and a lower
+bound for $R(N)$ under a hypothesis on that sum.
+\end{abstract}
+
+\maketitle
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{The result}
+Let $N$ be an even integer, $L=\log N$, and let $0<\eta\le\frac1{20}$. Put
+\[
+K_-=N^{1/2-\eta},\qquad K_+=N^{1/2+\eta},\qquad K_-K_+=N .
+\]
+For $K\ge1$ and a positive integer $m$ let
+\begin{equation}\label{eq:FK}
+F_K(m)=\sum_{d\mid m}\mu(d)\Bigl(\log\frac{m}{Kd}\Bigr)_+ ,
+\qquad
+D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m),
+\end{equation}
+where $x_+=\max(x,0)$; we also write $x_-=\max(-x,0)$. Let
+\[
+\fS(N)=2C_2\prod_{\substack{\rh\mid N\\ \rh>2}}\frac{\rh-1}{\rh-2},\qquad
+C_2=\prod_{\rh>2}\Bigl(1-\frac{1}{(\rh-1)^2}\Bigr),
+\]
+the products being over primes, and let $\omega(m)$ be the number of prime factors of $m$. We
+study
+\begin{align}
+Y_\eta(N)&=\frac{1}{\fS(N)N}\sum_{\substack{m<N,\ \mu^2(m)=1\\ \omega(m)\ge2}}\Lambda(N-m)\,\bigl|D_\eta(m;N)\bigr| ,\label{eq:Y}\\
+X_\eta(N)&=\frac{1}{\fS(N)N}\sum_{\substack{m<N\\ \mu^2(m)=1}}\Lambda(N-m)\,\bigl(D_\eta(m;N)\bigr)_- .\label{eq:X}
+\end{align}
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C_0$ and $\eta_0\in(0,\frac1{20}]$ with the following property. For
+every $\eta\in(0,\eta_0]$ there is $N_0(\eta)$ such that
+\[
+Y_\eta(N)\le C_0\,\eta^{1/40}\qquad\text{for every even } N\ge N_0(\eta).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:B}
+For every even $N$ and every $\eta\in(0,\frac1{20}]$, $X_\eta(N)\le Y_\eta(N)$. Consequently
+\begin{equation}\label{eq:B}
+\limsup_{\eta\downarrow0}\ \limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ X_\eta(N)=0 .
+\end{equation}
+\end{corollary}
+
+The parameter $\eta$ is fixed before $N\to\infty$; nothing is asserted for $\eta=\eta(N)$. No lower
+bound for $Y_\eta(N)$ or $X_\eta(N)$ is proved. The exponent is not optimised; the proof gives
+$\eta^{3/100}$.
+
+For $K\ge1$ let $\Lambda_K(m)=\sum_{d\mid m,\ d\le K}\mu(d)\log(K/d)$ be the truncated von Mangoldt
+function. For squarefree $m>1$,
+\begin{equation}\label{eq:DLambda}
+D_\eta(m;N)=-\mu(m)\bigl(\Lambda_{K_+}(m)-\Lambda_{K_-}(m)\bigr)
+\end{equation}
+(Lemma~\ref{lem:window}). Theorem~\ref{thm:main} therefore bounds the mean absolute change of
+$\Lambda_K(m)$ on composite squarefree $m=N-p$ as the level $K$ passes from $N^{1/2-\eta}$ to
+$N^{1/2+\eta}$. On primes $m$ the change is $2\eta L$ for $m\ge K_+$, and it is not small in
+absolute value; its total is $O(\eta\,\fS(N)N)$ (see \eqref{eq:primeterms}).
+
+The proof of Theorem~\ref{thm:main} uses the fundamental lemma of the sieve, Mertens' and
+Chebyshev's estimates, two bounds for integers without large prime factors, and the prime number
+theorem in the form $\sum_{n\le x}\mu(n)\ll x(\log x)^{-3}$. It uses no result on primes in
+arithmetic progressions.
+
+\subsection{The Goldbach sum}
+Let
+\[
+R(N)=\sum_{n<N}\Lambda(n)\Lambda(N-n),\qquad C(N)=\sum_{n<N}\Lambda(n)\mu(N-n),
+\qquad
+\cA(N)=\prod_{\substack{\rh>2\\ \rh\nmid N}}\Bigl(1-\frac1{\rh(\rh-1)}\Bigr),
+\]
+and for $k\ge1$ with $(k,N)=1$ and $K\ge1$ let
+\begin{equation}\label{eq:Delta}
+\begin{gathered}
+\Delta(N;k)=\sum_{\substack{n<N\\ n\equiv N\ (\mathrm{mod}\ k)}}\Lambda(n)\mu(N-n)-\frac{C(N)}{\varphi(k)},\\
+Z(N;K)=\sum_{\substack{k<K\\ (k,N)=1}}\mu(k)\log\frac Kk\,\Delta(N;k),\qquad
+E_K(N)=\sum_{\substack{k<K\\ (k,N)=1}}\mu^2(k)\,\bigl|\Delta(N;k)\bigr| .
+\end{gathered}
+\end{equation}
+The sums are over the single endpoint $n<N$ and the single class $N$ modulo $k$.
+
+\begin{theorem}\label{thm:goldbach}
+There is an absolute constant $C_1$ such that for every $\eta\in(0,\eta_0]$ there is $N_1(\eta)$
+with
+\[
+\Bigl|R(N)-\fS(N)\bigl(N-C(N)\bigr)+Z\bigl(N;N^{1/2-\eta}\bigr)\Bigr|\le C_1\,\eta^{1/40}\,\fS(N)N
+\qquad\text{for every even } N\ge N_1(\eta).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:goldbach}
+Let $\eta\in(0,\eta_0]$, let $N\ge N_1(\eta)$ be even, and put $K=N^{1/2-\eta}$. If $\delta>0$ and
+\begin{equation}\label{eq:FE}
+E_K(N)\le\delta\,\frac{\fS(N)N}{L},
+\end{equation}
+then
+\[
+R(N)\ \ge\ \Bigl(1-\cA(N)-2C_1\eta^{1/40}-\frac\delta2\Bigr)\fS(N)N .
+\]
+\end{corollary}
+
+\medskip\noindent\textbf{Hypothesis (FE).} \emph{For a given $\eta\in(0,\frac12)$ and $\delta>0$,
+the inequality \eqref{eq:FE} holds for every sufficiently large even $N$.}
+
+\medskip
+Hypothesis (FE) is not proved here, for any $\eta$ and $\delta$, and no unconditional statement on
+Goldbach's problem is made. The bound of Corollary~\ref{cor:goldbach} is positive only when
+$1-\cA(N)>2C_1\eta^{1/40}+\delta/2$. If $\rh_0$ is the least odd prime not dividing $N$, then
+$1-\cA(N)\ge1/(\rh_0(\rh_0-1))$; so for a given $a>0$ the corollary applies, with $\eta$ and
+$\delta$ chosen in terms of $a$, to the even $N$ with $1-\cA(N)\ge a$, and it gives
+$R(N)\ge\frac a2\fS(N)N$ for those $N$ under (FE). It does not apply to all even $N$ with one
+choice of $\eta$. The thresholds $N_1(\eta)$ are not effective, because the proof of
+Theorem~\ref{thm:goldbach} uses the Bombieri--Vinogradov theorem.
+
+The quantity $E_K(N)$ is non-decreasing in $K$. Huang and Li \cite[p.~4]{HL} introduced the
+hypothesis $EH_\mu(N^\theta)$, a bound $O_A(N(\log N)^{-A})$ for the sum over $q\le N^\theta$ of the
+maximum over endpoints $y<N$ and classes $a$ modulo $q$ of the discrepancy of
+$\Lambda(n)\mu(N-n)$, and they remark \cite[p.~5]{HL}, after Murty and Vatwani \cite{MuV}, that
+the single class $n\equiv N$ suffices in their argument. $EH_\mu(N^{1/2-\eta})$ with $A=2$ implies
+(FE) for every $\delta>0$. The estimate $E_{K^*}(N)\ll N/L^{3}$ at $K^*=\sqrt N\,L^{12}$, with the
+single endpoint, the single class and squarefree moduli prime to $N$, is the hypothesis (5) of
+Aoki's Theorem~A \cite{Ao}, who deduces $R(N)\gg N/L$ from it for every large even $N$; an
+absolute-value condition of the same kind at a cutoff $N^{\gamma}$, $\gamma>\frac12$, is in
+\cite{Lee26}. By the monotonicity in $K$, Aoki's hypothesis implies (FE) for every $\eta>0$ and
+every $\delta>0$. Hypothesis (FE) asks for the same sum over the shorter range
+$k<N^{1/2-\eta}$, with a saving of a small constant times $\fS(N)/L$ in place of $L^{-3}$. The
+price is the term $2C_1\eta^{1/40}$ in Corollary~\ref{cor:goldbach}, which restricts the
+conclusion to a family of $N$.
+
+\subsection{Related work}
+Pan \cite{Pan} split the divisor sums in $R(N)$ at a level below $\sqrt N$; Huang and Li \cite{HL}
+derived $R(N)\ge\fS(N)(1-\cA(N))N+O(N(\log N)^{-A})$ from an Elliott--Halberstam hypothesis at
+level $N^{\theta}(\log N)^{2A+8}$ and $EH_\mu(N^{1-\theta})$, which with the Bombieri--Vinogradov
+theorem requires a M\"obius-twisted level above $\frac12$. Moya \cite{Moya} corrects a moving
+endpoint in their rearrangement. The identity used here (Lemma~\ref{lem:G1}) truncates the divisor
+sum at the level $m/K$, which moves with $m$, and its cofactor sum has the fixed cutoff $K$ and the
+fixed endpoint $N$. Cantarini \cite{Can} studies averages of the fixed-endpoint discrepancy under
+the Riemann hypothesis for Dirichlet $L$-functions and further hypotheses, and Aquila \cite{Aq2}
+states a conditional bound for signed sums of $\mu(N-p)\log p$ in the classes $p\equiv N$ with a
+saving $(\log N)^{c}$, $c<\frac12$. For a fixed shift $h$, bounds for $\sum_{p\le x}\mu(p+h)$ are
+in the preprints \cite{LWW,Lic,Hug}. None of these gives \eqref{eq:FE}.
+
+Several recent preprints treat sums of M\"obius divisor sums along shifted primes; we describe
+their statements, which this paper does not use. Aquila \cite[Theorem~1]{Aq1} states, for every
+even $N$, $2\le R\le N$ and $0<s\le2$, a bound
+$\sum_{p<N}|M_R(N-p)|^{s}\ll_s\fS(N)\frac{N}{\log N}B_s$ for the sharp sum
+$M_R(n)=\sum_{d\mid n,\,d\le R}\mu(d)$, where $B_s$ decays like a power of
+$\log\min(R,N/R)$ for small $s$ and $B_2=1$. Shmalo \cite[Theorem~2]{Sh1} states, for
+$m\in(X,2X]$ with $m-2$ prime, that $\Lambda(m)$ differs from $(1-\mu(m))A_\eps(m)$, with $A_\eps$
+a divisor sum of length $X^{1/2-\eps}$, by $O(\eps^{3/50})$ in normalised mean absolute value as
+$X\to\infty$; this is the statement for twin primes that corresponds to
+Theorem~\ref{thm:main}, with a larger exponent. In \cite{Sh2} he treats $m-h$ prime with
+$1\le|h|\le X/2$ and central divisor sums of height and width $H$, with the factor
+$(H/L)^{\delta}(1+\log(L/H))^{-3/2}$, $\delta=1-\frac{1+\log\log2}{\log2}$. Wakid \cite{Wa} treats
+$N-p$ with $p$ weighted by a fixed smooth function $w(p/N)$ supported in $(\frac13,\frac12)$: his
+Theorems~1.1 and~1.4 bound the mean absolute value of $\sum_{d\mid N-p}\mu(d)g(\log d-\frac L2)$
+for $g$ of bounded variation supported in $[-\frac L{20},\frac L{20}]$ and for tent functions $g$
+of width $H$, the latter by $\Phi(H/L)$ with $\Phi(x)=x^{\delta}(1+\log(1/x))^{-3/2}$; his
+Theorem~1.2 evaluates the signed sum $\sum_p(\log p)w(p/N)\Lambda_D(N-p)$ for
+$D=\sqrt N e^{h}$, $0\le h\le L/100$, with relative error $\Phi((h+\log L)/L)$; and his
+Corollary~1.3(ii) gives, for $K=\sqrt Ne^{-H}$, $0\le H\le L/100$, the weighted Goldbach count as
+$c_w\fS(N)N$ minus a signed M\"obius sum over cofactors $k<K$ in the classes $p\equiv N\pmod k$,
+with error $O_w(\fS(N)N\,\Phi((H+\log L)/L))$. At $K=N^{1/2-\eta}$ that error is $O(\Phi(\eta))$
+times $\fS(N)N$, which is smaller than the error in Theorem~\ref{thm:goldbach}, and his range of
+$K$ reaches $\sqrt N$. Theorem~\ref{thm:goldbach} is the corresponding statement for the
+unweighted sum over all $n<N$ in the normalisation \eqref{eq:Delta}; it is weaker in the error
+term. In a second note \cite[Theorem~2.1]{Wa2} he puts $B(j)=2|\Lambda_{\sqrt j}(j)|+\Lambda(j)$
+and, for large even $N$, bounds $\sum_{n+m=N,\,(n,N)=1}w(n/N)B(n)B(m)$ by $O_w(\fS(N)N)$, the part
+of this sum in which the least prime factor of $nm$ is at most $N^{\eta}$ by
+$O_w(\eta^{3/2-\sqrt2}\,\fS(N)N)$ uniformly for $0<\eta\le1$, and the same sum with one factor $B$
+replaced by $|\Lambda_Y-2\Lambda_{Ye^{-u}}+\Lambda_{Ye^{-2u}}|$, where $|\log Y-\frac L2|\le2$ and
+$1\le u\le L/1000$, by $O_w((u/L)^{3/2-\sqrt2}\,\fS(N)N)$; these bounds are for the value at the
+level $\sqrt j$ and for second differences in the level, in sums over all pairs $n+m=N$.
+
+The first difference $\Lambda_{K_+}-\Lambda_{K_-}$ is not a compactly supported central weight,
+and Theorem~\ref{thm:main} is a bound for its absolute value on composite $m=N-p$, for all $p<N$.
+We did not find this statement in the papers above. On $m$ with $\mu(m)=1$ the first difference
+reduces to a central weight of bounded height (Remark~\ref{rem:parity}), which is the case covered
+by central estimates; on $m$ with $\mu(m)=-1$ it does not.
+
+For integers without a restriction to shifted primes, Dress, Iwaniec and Tenenbaum \cite{DIT}
+proved that $\sum_{m,n\le z}\mu(m)\mu(n)/[m,n]$ converges as $z\to\infty$, which bounds the mean
+square of $M(n,z)$ over $n\le x$ for $z\le\sqrt x$, and de la Bret\`eche, Dress and Tenenbaum
+\cite{BDT} proved the bound uniformly in $z\ge1$; the density
+of integers with a divisor in $(y,2y]$ was bounded by Erd\H{o}s \cite{Erd} and determined up to
+constants by Ford \cite{Ford08}.
+For shifted primes $q+\lambda\le x$ with a fixed $\lambda\ne0$, Ford \cite[Theorem~6]{Ford08} proved
+the upper bound of the corresponding order, and Koukoulopoulos \cite{Kou} the lower bounds.
+Proposition~\ref{prop:div} is an upper bound of this kind along $N-Dn$, uniform in $N$ and $D$,
+with a weaker logarithmic factor (Section~\ref{sec:remarks}). Section~\ref{sec:support} follows Erd\H{o}s's argument, and
+Section~\ref{sec:moment} uses the diagonalisation behind \cite{DIT}.
+
+\subsection{Method}
+By Lemma~\ref{lem:window}, for squarefree $m>1$,
+$D_\eta(m;N)=-\mu(m)\int_{K_-}^{K_+}M(m,s)\,ds/s$ with $M(m,s)=\sum_{d\mid m,\,d\le s}\mu(d)$. Write
+a composite squarefree $m$ as $m=pv$ with $p$ its least prime factor. Since $M(pv,s)=M(v,s)-M(v,s/p)$,
+the integral over $[K_-,K_+]$ becomes a difference of two integrals of $M(v,\cdot)$ over the
+intervals $[K_-/p,K_-E_p/p]$ and $[K_+/E_p,K_+]$, $E_p=\min(p,N^{2\eta})$, each of logarithmic length
+$\ell_p=\min(\log p,2\eta L)$ (Lemma~\ref{lem:band}). The trivial bound for the contribution of a
+given $p$ is of order $\fS(N)N\,\ell_p/(p\log p)$, and its sum over $p$ diverges like
+$\log\log N$. Two estimates for $p\le N^{\eta^{3/4}}$ improve it. The number of $v$ with
+$M(v,s)\ne0$, counted along $N-pv$ prime, is smaller than the number of all $v$ by a factor
+$(\log p/L)^{E}$ with $E=0.086\ldots$ (Proposition~\ref{prop:support}); this is Erd\H{o}s's
+argument, with the upper bound sieve applied to a cofactor and a bound of the type of Shiu's
+theorem \cite{Shiu} along $N-Dn$ (Proposition~\ref{prop:shiu}). The mean square of $M(v,s)$ along $N-pv$ prime is bounded
+up to a factor $\log^2(L/\log p)$ (Proposition~\ref{prop:moment}); here the largest prime factor of
+$v$ is the sieve variable, and what remains is a mean square over integers without small prime
+factors and without a condition on primes, which is treated by an upper bound sieve and Selberg's
+diagonalisation away from the centre and by counting divisors near the centre. Removing the
+largest prime factor by an upper bound sieve is also the first step of \cite{Sh1}. For
+$p>N^{\eta^{3/4}}$ the trivial bound suffices, because $\ell_p/\log p=2\eta L/\log p$ there
+(Proposition~\ref{prop:large}).
+
+Sections~\ref{sec:window}--\ref{sec:proof} prove Theorem~\ref{thm:main}, and
+Section~\ref{sec:goldbach} proves Theorem~\ref{thm:goldbach} and Corollary~\ref{cor:goldbach}.
+Constants denoted by $C$ are absolute and may differ from line to line; $N$ is assumed larger than
+an absolute constant wherever this is needed.
+%======================================================================
+\section{The window formula and the bands}\label{sec:window}
+%======================================================================
+
+Throughout, $N$ is even, $L=\log N$, and $\eta\in(0,\frac1{20}]$. The letters
+$p,q,P,\rh,\varpi$ denote primes. For an integer $n\ge1$ and real $y$ put
+\[
+M(n,y)=\sum_{\substack{d\mid n\\ d\le y}}\mu(d),\qquad
+M^-(n,y)=\sum_{\substack{d\mid n\\ d<y}}\mu(d),\qquad
+\tau(n;y,z)=\#\{d\mid n:\ y<d\le z\}.
+\]
+For $n>1$, $\Pmin(n)$ and $\Pmax(n)$ are the least and the largest prime factor of $n$;
+$\Pmin(1)=+\infty$ and $\Pmax(1)=1$. We write $\tau$ for the divisor function,
+$\vt(n)=n/\varphi(n)$, and $\theta(x)=\sum_{\rh\le x}\log\rh$. An integer is $z$-rough if all its
+prime factors exceed $z$, and $y$-smooth if none exceeds $y$; the integer $1$ is both.
+
+\begin{lemma}\label{lem:window}
+Let $m>1$ be squarefree. Then
+\begin{equation}\label{eq:window}
+D_\eta(m;N)=-\mu(m)\int_{K_-}^{K_+}M(m,s)\,\frac{ds}{s}
+=-\mu(m)\bigl(\Lambda_{K_+}(m)-\Lambda_{K_-}(m)\bigr).
+\end{equation}
+Moreover $D_\eta(1;N)=0$; for a prime $q$,
+$D_\eta(q;N)=(\log\frac{q}{K_-})_+-(\log\frac{q}{K_+})_+\in[0,2\eta L]$; and for every $m\ge1$,
+\begin{equation}\label{eq:divbound}
+|D_\eta(m;N)|\le 2\eta L\,\tau(m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $d\mid m$ and $K\ge1$, $(\log\frac{m}{Kd})_+=\int_K^{\infty}\mathbf 1_{\{s<m/d\}}\frac{ds}{s}$.
+Hence
+\[
+D_\eta(m;N)=\int_{K_-}^{K_+}\sum_{\substack{d\mid m\\ d<m/s}}\mu(d)\,\frac{ds}{s}.
+\]
+Writing $d=m/e$ and using $\mu(m/e)=\mu(m)\mu(e)$ for squarefree $m$,
+\[
+\sum_{\substack{d\mid m\\ d<m/s}}\mu(d)=\mu(m)\sum_{\substack{e\mid m\\ e>s}}\mu(e)
+=-\mu(m)M(m,s),
+\]
+since $\sum_{e\mid m}\mu(e)=0$ for $m>1$. This is the first equality in \eqref{eq:window}. For the
+second, $\log(K/d)=\int_d^K ds/s$ for $d\le K$ gives $\Lambda_K(m)=\int_1^KM(m,s)\,ds/s$. Every
+term of $F_K(1)$ is $(\log(1/K))_+=0$. For $m=q$ prime the divisor $d=q$ contributes
+$(\log(1/K))_+=0$, which gives the stated value. Finally each bracket
+$(\log\frac{m}{K_-d})_+-(\log\frac{m}{K_+d})_+$ lies in $[0,\log(K_+/K_-)]=[0,2\eta L]$, which
+gives \eqref{eq:divbound}.
+\end{proof}
+
+\begin{lemma}\label{lem:ids}
+Let $n$ be squarefree and $s>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\rh$ is a prime not dividing $n$, then $M(\rh n,s)=M(n,s)-M(n,s/\rh)$ and
+$M^-(\rh n,s)=M^-(n,s)-M^-(n,s/\rh)$.
+\item If $n>1$, $q=\Pmin(n)$ and $n=qn'$, then $|M(n,s)|\le\tau(n';s/q,s)$ and
+$|M^-(n,s)|\le\#\{d\mid n':\ s/q\le d<s\}$.
+\item If $n>1$, then $M(n,s)=-\mu(n)M^-(n,n/s)$.
+\item $|M(n,s)|\le\tau(n)$ and $|M^-(n,s)|\le\tau(n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The divisors of $\rh n$ are the $d$ and the $\rh d$ with $d\mid n$, and $\mu(\rh d)=-\mu(d)$.
+(ii) By (i), $M(n,s)=\sum_{d\mid n',\ s/q<d\le s}\mu(d)$, and similarly for $M^-$. (iii) Since
+$\sum_{d\mid n}\mu(d)=0$, $M(n,s)=-\sum_{d\mid n,\ d>s}\mu(d)$; put $d=n/e$, so that $e<n/s$ and
+$\mu(d)=\mu(n)\mu(e)$. (iv) is clear.
+\end{proof}
+
+For a prime $p$ put
+\begin{gather*}
+E_p=\min(p,N^{2\eta}),\qquad \ell_p=\log E_p=\min(\log p,2\eta L),\\
+y_u=\frac{K_-}{p}e^{u},\qquad z_u=\frac{K_+}{E_p}e^{u}\qquad(0\le u\le\ell_p).
+\end{gather*}
+
+\begin{lemma}\label{lem:band}
+Let $p$ be a prime and let $v>1$ be squarefree with $p\nmid v$. Then
+\begin{align*}
+D_\eta(pv;N)&=\mu(v)\int_0^{\ell_p}\bigl(M(v,z_u)-M(v,y_u)\bigr)\,du ,\\
+\bigl|D_\eta(pv;N)\bigr|&\le\int_0^{\ell_p}\bigl(|M(v,y_u)|+|M(v,z_u)|\bigr)\,du .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ids}(i) and \eqref{eq:window}, with $\mu(pv)=-\mu(v)$,
+\[
+D_\eta(pv;N)=\mu(v)\Bigl(\int_{A}M(v,s)\frac{ds}{s}-\int_{B}M(v,s)\frac{ds}{s}\Bigr),\qquad
+A=(K_-,K_+),\ B=(K_-/p,K_+/p).
+\]
+If $p\le N^{2\eta}$ then $E_p=p$, the intervals overlap, the common part cancels, and
+$A\setminus B=[K_+/p,K_+)$, $B\setminus A=(K_-/p,K_-]$. If $p>N^{2\eta}$ then
+$E_p=N^{2\eta}=K_+/K_-$, the intervals are disjoint, $A=(K_+/E_p,K_+)$ and
+$B=(K_-/p,K_-E_p/p)$. In both cases the two remaining intervals have logarithmic length $\ell_p$,
+and the substitutions $s=z_u$ and $s=y_u$, $u\in(0,\ell_p)$, give the identity. The inequality
+follows.
+\end{proof}
+
+\begin{remark}\label{rem:parity}
+Let $m>1$ be squarefree and composite. The identity
+$\Lambda(m)=\sum_{d\mid m}\mu(d)\log(m/d)$ and the substitution $d\mapsto m/d$ give
+$F_K(m)-\mu(m)\Lambda_K(m)=\Lambda(m)=0$ for $K\ge1$ (see Lemma~\ref{lem:G1}), and
+$F_K(m)=\Lambda_{m/K}(m)$ by definition. If $\mu(m)=1$ this gives
+$\Lambda_{m/K}(m)=\Lambda_K(m)$, and with $\theta=m/N$ and $K_-K_+=N$,
+\[
+2D_\eta(m;N)=\bigl(\Lambda_{\theta K_+}(m)-\Lambda_{K_+}(m)\bigr)-\bigl(\Lambda_{\theta K_-}(m)-\Lambda_{K_-}(m)\bigr).
+\]
+The right side is a sum $\sum_{d\mid m}\mu(d)g(\log d)$ in which $g$ vanishes for
+$d\le\theta K_-$ and for $d>K_+$, and $|g|\le\log(1/\theta)$. For $\mu(m)=-1$ the same computation
+returns \eqref{eq:DLambda} and gives no reduction. This remark is not used below.
+\end{remark}
+%======================================================================
+\section{Sieve bounds along \texorpdfstring{$N-Dn$}{N-Dn}}\label{sec:sieve}
+%======================================================================
+
+\subsection{The upper bound sieve}
+
+\begin{lemma}[Fundamental lemma]\label{lem:FL}
+Let $\kappa>0$ and $Z\ge2$. There is a sequence $\lambda^+(d)$, $1\le d\le Z^3$, with
+$|\lambda^+(d)|\le1$, $\lambda^+(d)=0$ unless $d$ is $Z$-smooth, such that
+\[
+\sum_{d\mid n}\lambda^+(d)\ \begin{cases}=1&\text{if }\Pmin(n)>Z,\\ \ge0&\text{for every }n\ge1,\end{cases}
+\]
+and such that for every multiplicative function $\alpha$ with
+$0\le\alpha(\rh)\le\min(\kappa,\rh-1)$ for all primes $\rh$,
+\[
+\sum_{d\le Z^3}\lambda^+(d)\frac{\alpha(d)}{d}\le C_\kappa\prod_{\rh\le Z}\Bigl(1-\frac{\alpha(\rh)}{\rh}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Without the support condition this is \cite[Lemma~2.9(a)]{Kou}, with $D=Z^{3}$ and $v=3$ there,
+where it is derived from \cite[Lemma~5]{FI78}. Let $\lambda_0^+$ be the sequence given there and
+put $\lambda^+(d)=\lambda^+_0(d)$ if $d$ is $Z$-smooth and $\lambda^+(d)=0$ otherwise. For
+$n\ge1$ let $n_Z$ be the largest $Z$-smooth divisor of $n$. The $Z$-smooth divisors of $n$ are the
+divisors of $n_Z$, so $\sum_{d\mid n}\lambda^+(d)=\sum_{d\mid n_Z}\lambda_0^+(d)$, which is
+non-negative, and equals $1$ when $\Pmin(n)>Z$ because then $n_Z=1$. If $\alpha$ is as in the
+statement, the function $\tilde\alpha(d)=\alpha(d)\mathbf 1_{\{d\ Z\text{-smooth}\}}$ is
+multiplicative with $\tilde\alpha(\rh)=\alpha(\rh)$ for $\rh\le Z$ and
+$0\le\tilde\alpha(\rh)\le\min(\kappa,\rh-1)$, and
+$\sum_d\lambda^+(d)\alpha(d)/d=\sum_d\lambda_0^+(d)\tilde\alpha(d)/d$.
+\end{proof}
+
+We use the estimates of Chebyshev and Mertens \cite[Corollary~2.6 and Theorem~2.7]{MV07} in the
+forms
+\begin{equation}\label{eq:mertens}
+\begin{gathered}
+\theta(x)\le Cx,\qquad \sum_{\rh\le x}\frac{\log\rh}{\rh}=\log x+O(1),\\
+\sum_{\rh\le x}\frac1\rh=\log\log x+b+O\Bigl(\frac1{\log x}\Bigr),\qquad
+\prod_{\rh\le x}\Bigl(1-\frac1\rh\Bigr)^{-1}\asymp\log x
+\end{gathered}
+\end{equation}
+for $x\ge2$. In particular, for $2\le z\le x$ and $a\ge0$,
+\begin{equation}\label{eq:mertensprod}
+\prod_{z<\rh\le x}\Bigl(1+\frac a\rh\Bigr)\le C_a\Bigl(\frac{\log x}{\log z}\Bigr)^{a}.
+\end{equation}
+
+\begin{lemma}\label{lem:sieve}
+\textup{(i)} Let $J$ be an interval of length $Y$ and $2\le z\le Y$. Then
+\[
+\#\{n\in J\cap\mathbb Z:\ n\ge1,\ \Pmin(n)>z\}\le C\,\frac{Y}{\log z}.
+\]
+\textup{(ii)} Let $N$ be even, $D$ odd with $(D,N)=1$, let $I\subset[1,N/D)$ be an interval of
+length $B$, and let $2\le z_1\le z_2\le B^{1/12}$. Then
+\[
+\#\{n\in I\cap\mathbb Z:\ \Pmin(n)>z_1,\ \Pmin(N-Dn)>z_2\}\le C\,\fS(N)\,\vt(D)\,\frac{B}{\log z_1\,\log z_2}.
+\]
+\end{lemma}
+
+\begin{proof}
+(ii) Put $Z=z_2$ and let $\lambda^+$ be as in Lemma~\ref{lem:FL} with $\kappa=2$. For $n\in I$ let
+$n^\flat$ be the largest divisor of $n$ composed of primes $\le z_1$, and $m(n)=n^\flat(N-Dn)$,
+a positive integer. If $\Pmin(n)>z_1$ and $\Pmin(N-Dn)>Z$ then $\Pmin(m(n))>Z$. Hence the
+quantity to be bounded is at most
+\[
+\sum_{n\in I}\sum_{d\mid m(n)}\lambda^+(d)=\sum_{d\le Z^3}\lambda^+(d)\,\#\{n\in I:\ d\mid m(n)\}.
+\]
+Let $\rh\le Z$ be a prime, $a\ge1$, and write $v_\rh$ for the $\rh$-adic valuation. Then
+$v_\rh(m(n))=v_\rh(N-Dn)+\mathbf 1_{\{\rh\le z_1\}}v_\rh(n)$, and $v_\rh(m(n))\ge a$ if and only
+if $\min(v_\rh(N-Dn),a)+\mathbf 1_{\{\rh\le z_1\}}\min(v_\rh(n),a)\ge a$, a condition on $n$
+modulo $\rh^a$. By the Chinese remainder theorem, for $Z$-smooth $d$ the condition $d\mid m(n)$
+depends only on $n$ modulo $d$, and the number $\alpha(d)$ of residue classes satisfying it is a
+multiplicative function of $d$ (put $\alpha(d)=0$ if $d$ is not $Z$-smooth). Therefore
+$\#\{n\in I:\ d\mid m(n)\}=B\alpha(d)/d+\theta_d\alpha(d)$
+with $|\theta_d|\le1$, and since $\alpha(d)\le d$ the terms $\theta_d\alpha(d)$ contribute at most
+$\sum_{d\le Z^3}d\le Z^6\le B^{1/2}$.
+
+For a prime $\rh\le Z$, $\rh\mid m(n)$ means $\rh\mid N-Dn$, or $\rh\le z_1$ and $\rh\mid n$. If
+$\rh\mid D$ then $N-Dn\equiv N\not\equiv0$, so $\alpha(\rh)=\mathbf 1_{\{\rh\le z_1\}}$. If
+$\rh\mid N$ then $\rh\mid N-Dn$ exactly when $\rh\mid n$, so $\alpha(\rh)=1$; in particular
+$\alpha(2)=1$. If $\rh\nmid DN$ then $\alpha(\rh)=2$ for $\rh\le z_1$ and $\alpha(\rh)=1$ for
+$z_1<\rh\le Z$. Thus $0\le\alpha(\rh)\le\min(2,\rh-1)$, and Lemma~\ref{lem:FL} gives
+\[
+\sum_{d\le Z^3}\lambda^+(d)\frac{\alpha(d)}{d}\le C\prod_{\rh\le Z}\Bigl(1-\frac{\alpha(\rh)}{\rh}\Bigr)
+\le C\prod_{\rh\le z_1}\Bigl(1-\frac1\rh\Bigr)\prod_{\rh\le Z}\Bigl(1-\frac1\rh\Bigr)\prod_{\rh\mid DN}\Bigl(1-\frac1\rh\Bigr)^{-1},
+\]
+where we used $1-2/\rh\le(1-1/\rh)^2$. By \eqref{eq:mertens} the first two products are
+$\ll1/(\log z_1\log z_2)$. The last is $\vt(D)\cdot2\prod_{\rh\mid N,\rh>2}\frac{\rh}{\rh-1}
+\le\vt(D)\cdot2\prod_{\rh\mid N,\rh>2}\frac{\rh-1}{\rh-2}=\vt(D)\fS(N)/C_2$. Since
+$B^{1/2}\ll B/\log^2B$ and $\fS(N)\vt(D)\ge1$, the claim follows.
+
+(i) If $z\le Y^{1/6}$, the same argument with $m(n)=n$, $Z=z$ and $\alpha(d)=1$ gives the bound
+$CY/\log z+z^3$, and $z^3\le Y^{1/2}$. If $z>Y^{1/6}$, the count is at most the count for
+$z'=\max(2,Y^{1/6})$, and $\log z'\ge\frac16\log z$ when $Y\ge64$; for $Y<64$ the bound is
+trivial.
+\end{proof}
+
+\begin{corollary}\label{cor:sieve}
+Let $N$ be even, $D$ odd with $(D,N)=1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $2\le B\le N/D$ and $z\ge2$,
+\[
+\#\{n\le B:\ \Pmin(n)>z,\ N-Dn\ \text{prime}\}\le C\,\fS(N)\vt(D)\,\frac{B}{\log\min(z,B)\,\log B}.
+\]
+\item For an interval $J\subset[1,N/D)$ of length $Y\ge2$,
+\[
+\#\{P\in J:\ P\ \text{and}\ N-DP\ \text{prime}\}\le C\,\fS(N)\vt(D)\,\frac{Y}{\log^2Y}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $B$ or $Y$ below an absolute constant the bounds are trivial. (a) Apply
+Lemma~\ref{lem:sieve}(ii) to $I=[1,B]$ with $z_2=B^{1/12}$ and $z_1=\min(z,B^{1/12})$; this
+counts all $n$ in question with $N-Dn>B^{1/12}$, and at most $B^{1/12}+1$ integers $n\le B$ have
+$0<N-Dn\le B^{1/12}$. (b) Apply Lemma~\ref{lem:sieve}(ii) to $I=J$ with $z_1=z_2=Y^{1/12}$; at
+most $2Y^{1/12}+2$ primes $P\in J$ have $P\le Y^{1/12}$ or $N-DP\le Y^{1/12}$.
+\end{proof}
+
+\subsection{Sums over rough integers}
+
+\begin{lemma}\label{lem:rough}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For real $q\ge2$ and $y>0$, $\displaystyle\sum_{\substack{y<n\le qy\\ \Pmin(n)>q}}\frac1n\le C$.
+\item For $x\ge1$ and $z\ge2$, $\displaystyle\sum_{\substack{n\le x\\ \Pmin(n)>z}}\frac1n\le C\Bigl(1+\frac{\log x}{\log z}\Bigr)$.
+\item For $P\ge2$ and $0<j\le2$, $\displaystyle\sum_{q>P}\frac{1}{q(\log q)^{j}}\le\frac{C}{j\,(\log P)^{j}}$, the sum being over primes $q$.
+\item For every $n\le N$ with $\Pmin(n)\ge p$: $\vt(n)\le\Theta_p$, where $\Theta_p=C$ if $p\ge L$ and $\Theta_p=C\log L$ if $p<L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The term $n=1$ contributes at most $1$. Every other $n$ exceeds $q$. Let $x\ge q/2$. If
+$x\ge q$, the number of $q$-rough integers in $(x,2x]$ is at most $Cx/\log q$ by
+Lemma~\ref{lem:sieve}(i). If $q/2\le x<q$, a $q$-rough integer in $(x,2x]$ is less than $q^2$,
+hence prime, and there are at most $\pi(2q)\le Cx/\log q$ of them. So each interval $(x,2x]$
+contributes at most $C/\log q$, and $(y,qy]$ is covered by at most $\log q/\log2+1$ such intervals.
+(ii) Cover $(z,x]$ by the intervals $(z^{i},z^{i+1}]$, $1\le i\le\log x/\log z$, and use (i).
+(iii) By \eqref{eq:mertens}, the primes $q\in(P^{2^{i}},P^{2^{i+1}}]$ have
+$\sum1/q\le C$, and for them $(\log q)^{-j}\le(2^{i}\log P)^{-j}$; sum over $i\ge0$.
+(iv) Such an $n$ has at most $L/\log p$ prime factors, each at least $p$, so
+$\vt(n)\le(1-1/p)^{-L/\log p}\le e^{2}$ if $p\ge L$. In general $n$ has at most $L$ prime factors,
+and $\vt(n)$ is at most the product of $(1-1/\rh)^{-1}$ over the first $\lfloor L\rfloor$ primes,
+which is $\ll\log L$ by \eqref{eq:mertens}.
+\end{proof}
+
+\begin{lemma}\label{lem:HT}
+Let $g\ge0$ be a multiplicative function supported on squarefree integers with $g(\rh)\le A_0$ for
+all primes $\rh$. Then for $x\ge2$,
+\begin{equation}\label{eq:HT}
+\sum_{n\le x}g(n)\le C(A_0+1)\frac{x}{\log x}\sum_{n\le x}\frac{g(n)}{n}.
+\end{equation}
+If moreover $g(\rh)=0$ for $\rh\le z$ and $g(\rh)\le\lambda(1+4/\rh)$ for $\rh>z$, where $z\ge2$
+and $0<\lambda\le4$, then
+\begin{equation}\label{eq:HT2}
+\sum_{n\le x}g(n)\le C\frac{x}{\log x}\Bigl(1+\frac{\log x}{\log z}\Bigr)^{\lambda},\qquad
+\sum_{y<n\le\rho y}\frac{g(n)}{n}\le C\Bigl(1+\frac{\log\rho}{\log z}\Bigr)\Bigl(\frac{\log y}{\log z}\Bigr)^{\lambda-1}
+\end{equation}
+for $x\ge2$, and for $y\ge z$, $\rho\ge2$ with $\log(\rho y)\le12\log y$.
+\end{lemma}
+
+\begin{proof}
+Since $g$ is supported on squarefree integers,
+\[
+\sum_{n\le x}g(n)\log n=\sum_{\rh}\log\rh\sum_{\substack{m\le x/\rh\\ \rh\nmid m}}g(\rh)g(m)
+\le A_0\sum_{m\le x}g(m)\,\theta(x/m)\le CA_0x\sum_{m\le x}\frac{g(m)}{m},
+\]
+and $\sum_{n\le x}g(n)\log(x/n)\le x\sum_{n\le x}g(n)/n$. Adding gives \eqref{eq:HT}. Under the
+further hypotheses, $\sum_{n\le x}g(n)/n\le\prod_{z<\rh\le x}(1+g(\rh)/\rh)\le
+C\max(1,\log x/\log z)^{\lambda}$ by \eqref{eq:mertensprod}, which gives the first bound in
+\eqref{eq:HT2}. For the second, each interval $(x,2x]$ with $y\le x\le\rho y$ contributes at most
+$\frac1x\sum_{n\le2x}g(n)\le\frac{C}{\log x}(\log x/\log z)^{\lambda}$, where
+$\log y\le\log x\le12\log y$, and $(y,\rho y]$ is covered by at most $\log\rho/\log2+1$ such
+intervals.
+\end{proof}
+
+\begin{lemma}\label{lem:friable}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $x\ge y\ge2$, the number $\Psi(x,y)$ of $y$-smooth integers $n\le x$ satisfies
+$\Psi(x,y)\le Cx\exp\bigl(-\frac{\log x}{2\log y}\bigr)$.
+\item For $x>0$ and $y\ge2$, $\displaystyle\sum_{\substack{n\ge x\\ n\ y\text{-smooth}}}\frac1n\le C\log y\,\exp\Bigl(-\frac{\log x}{4\log y}\Bigr)$.
+\item Let $g\ge0$ be multiplicative, supported on squarefree integers all of whose prime factors
+lie in $(z,y]$, with $g(\rh)\le A_0$, where $2\le z\le y$. Then for $x\ge y$, with
+$u=\log x/\log y$,
+\[
+\sum_{n\ge x}\frac{g(n)}{n}\le C_{A_0}\prod_{z<\rh\le y}\Bigl(1+\frac{g(\rh)}{\rh}\Bigr)\exp\Bigl(-\frac u4\log(u+1)\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (ii) are \cite[Lemma~2.4 and Lemma~2.5, (2.1)]{Ford08}; in (ii) we took $z=1.5$ there.
+(iii) Put $\kappa=\frac12\log(u+1)$ and $\sigma=\kappa/\log y$. Then
+\[
+\sum_{n\ge x}\frac{g(n)}{n}\le x^{-\sigma}\sum_n\frac{g(n)n^{\sigma}}{n}
+=e^{-\kappa u}\prod_{z<\rh\le y}\Bigl(1+\frac{g(\rh)\rh^{\sigma}}{\rh}\Bigr).
+\]
+For $\rh\le y$, $\rh^{\sigma}-1\le\sigma\log\rh\cdot e^{\kappa}$, so by \eqref{eq:mertens}
+$\sum_{\rh\le y}g(\rh)(\rh^\sigma-1)/\rh\le A_0\sigma e^{\kappa}(\log y+C)\le CA_0\kappa e^{\kappa}$.
+Hence the product is at most $\prod_{z<\rh\le y}(1+g(\rh)/\rh)\exp(CA_0\kappa e^{\kappa})$, and
+$-\kappa u+CA_0\kappa e^{\kappa}=-\frac u2\log(u+1)+\frac{CA_0}{2}(u+1)^{1/2}\log(u+1)
+\le-\frac u4\log(u+1)+C_{A_0}$.
+\end{proof}
+
+\subsection{Multiplicative weights along \texorpdfstring{$N-Dn$}{N-Dn}}
+
+\begin{proposition}\label{prop:shiu}
+Let $N$ be even, $D$ odd with $(D,N)=1$, $N^{1/20}\le B\le N/D$, $2\le z\le N$ and
+$0<\lambda\le4$. Then
+\[
+\sum_{\substack{n\le B,\ \mu^2(n)=1,\ (n,N)=1\\ \Pmin(n)>z,\ N-Dn\ \mathrm{prime}}}\lambda^{\omega(n)}
+\ \le\ C\,\fS(N)\,\vt(D)\,\frac{B}{L^{2}}\Bigl(\frac{L}{\log z}\Bigr)^{\lambda}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $y=B^{1/4}$ and $\lambda_1=\max(1,\lambda)$. The $n\le y$ contribute at most
+$\sum_{n\le y}\tau(n)^2\ll B^{1/3}$, which is admissible because the right side is at least
+$B/L^2$. Let $n>y$ be counted, with prime factors $\rh_1<\dots<\rh_k$, let $j\ge0$ be largest
+with $a=\rh_1\cdots\rh_j\le y$, and put $b=n/a$, $\varpi=\Pmin(b)=\rh_{j+1}$. Then $b>1$,
+$\Pmax(a)<\varpi$, $a\varpi>y$, and $N-Dab$ is prime. Given $a$, the integer $b\le B/a$ is
+counted by Corollary~\ref{cor:sieve}(a) with $Da$ in place of $D$; here $(Da,N)=1$, $Da$ is odd
+because $n$ is prime to the even number $N$, and $B/a\ge B^{3/4}$.
+
+\emph{Case $\varpi>y^{1/2}$.} All prime factors of $b$ exceed $B^{1/8}$, so $\omega(b)\le8$ and
+$\lambda^{\omega(n)}\le\lambda_1^{8}\lambda^{\omega(a)}$. The number of $b$ is at most
+$C\fS(N)\vt(D)\vt(a)(B/a)/\log^2B$. Summing over squarefree $z$-rough $a\le y$,
+\[
+\sum_a\frac{\lambda^{\omega(a)}\vt(a)}{a}\le\prod_{z<\rh\le y}\Bigl(1+\frac{\lambda\vt(\rh)}{\rh}\Bigr)
+\le C\max\Bigl(1,\frac{\log y}{\log z}\Bigr)^{\lambda}\le C\Bigl(\frac{L}{\log z}\Bigr)^{\lambda},
+\]
+by \eqref{eq:mertensprod}; the product is empty if $z\ge y$.
+
+\emph{Case $\varpi\le y^{1/2}$.} Let $r\ge2$ be the integer with $y^{1/(r+1)}<\varpi\le y^{1/r}$.
+Then $a>y/\varpi\ge y^{1/2}$, $a$ is $y^{1/r}$-smooth, and every prime factor of $b$ exceeds
+$y^{1/(r+1)}$, so $\omega(b)\le4(r+1)$ and $\lambda^{\omega(n)}\le\lambda_1^{4(r+1)}\lambda^{\omega(a)}$.
+Since also $\Pmin(b)\ge3$, Corollary~\ref{cor:sieve}(a) with $z=\max(2,y^{1/(r+1)})$ bounds the
+number of $b$ by $C(r+1)\fS(N)\vt(D)\vt(a)(B/a)/\log^2B$. By Lemma~\ref{lem:friable}(iii), applied
+with $x=y^{1/2}$, with $y^{1/r}$ in place of $y$, and $u=r/2$,
+\[
+\sum_{\substack{a>y^{1/2},\ \mu^2(a)=1\\ z<\Pmin(a),\ \Pmax(a)\le y^{1/r}}}\frac{\lambda^{\omega(a)}\vt(a)}{a}
+\le C\Bigl(\frac{L}{\log z}\Bigr)^{\lambda}\exp\Bigl(-\frac r8\log\Bigl(\frac r2+1\Bigr)\Bigr);
+\]
+the sum is empty if $z\ge y^{1/r}$. The series
+$\sum_{r\ge2}(r+1)\lambda_1^{4(r+1)}\exp(-\frac r8\log(\frac r2+1))$ converges.
+
+Both cases give at most $C\fS(N)\vt(D)(B/\log^2B)(L/\log z)^{\lambda}$, and $\log B\ge L/20$.
+\end{proof}
+
+\begin{proposition}\label{prop:friable}
+Let $N$ be even, $D$ odd with $(D,N)=1$, $N^{1/2}\le B\le N/D$, $2\le z\le y\le B^{1/10}$ and
+$0<\lambda\le4$. Then
+\[
+\sum_{\substack{n\le B,\ \mu^2(n)=1,\ (n,N)=1\\ \Pmin(n)>z,\ \Pmax(n)\le y,\ N-Dn\ \mathrm{prime}}}\lambda^{\omega(n)}
+\ \le\ C\,\fS(N)\,\vt(D)\,\frac{B}{L^{2}}\Bigl(\frac{L}{\log z}\Bigr)^{2\lambda}\exp\Bigl(-\frac{\log B}{10\log y}\Bigr)+CB^{9/10}L^{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+The $n\le B^{9/10}$ contribute at most $\sum_{n\le B^{9/10}}\tau(n)^2\ll B^{9/10}L^3$. Let
+$n>B^{9/10}$ be counted, with prime factors $\rh_1<\dots<\rh_k$, let $j$ be largest with
+$n_1=\rh_1\cdots\rh_j\le B^{1/2}$, and $n_2=n/n_1$. Then $n_2>1$, $\Pmin(n_2)\le y$, so
+$n_1>B^{1/2}/y\ge B^{2/5}$; $n_1$ is squarefree with all prime factors in $(z,y]$; and $n_2\le B/n_1$
+is $z$-rough with $N-Dn_1n_2$ prime. By Proposition~\ref{prop:shiu} with $Dn_1$ in place of $D$
+and $B/n_1\ge B^{1/2}\ge N^{1/4}$ in place of $B$, the sum of $\lambda^{\omega(n_2)}$ over $n_2$ is at
+most $C\fS(N)\vt(D)\vt(n_1)(B/(n_1L^2))(L/\log z)^{\lambda}$. By Lemma~\ref{lem:friable}(iii) with
+$x=B^{2/5}$, $u=\frac25\log B/\log y\ge4$, and \eqref{eq:mertensprod},
+\[
+\sum_{n_1>B^{2/5}}\frac{\lambda^{\omega(n_1)}\vt(n_1)}{n_1}\le C\Bigl(\frac{\log y}{\log z}\Bigr)^{\lambda}\exp\Bigl(-\frac u4\Bigr).\qedhere
+\]
+\end{proof}
+%======================================================================
+\section{Divisors in a window: the support}\label{sec:support}
+%======================================================================
+
+Put
+\[
+\beta=\frac1{\log2},\qquad\alpha=\frac\beta2,\qquad
+E=1-\beta+\beta\log\beta=1-\frac{1+\log\log2}{\log2}=0.08607\ldots
+\]
+
+\begin{proposition}\label{prop:div}
+Let $N$ be even, $D$ odd with $(D,N)=1$, $N^{1/2}\le B\le N/D$, $2\le z\le B^{1/20}$, $\rho\ge2$,
+and let $y$ satisfy $B^{1/5}\le y$ and $\rho y\le B^{4/5}$. Then the number of squarefree
+$n\le B$ with $(n,N)=1$, $\Pmin(n)>z$, $N-Dn$ prime, and with a divisor $d\in(y,\rho y]$, is at
+most
+\[
+C\,\fS(N)\,\vt(D)\,\frac{B}{L\log z}\Bigl(1+\frac{\log\rho}{\log z}\Bigr)\Bigl(\frac{L}{\log z}\Bigr)^{-E}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $U=L/\log z$ and $k=\lceil\log U/\log2\rceil$. Since $\beta\log2=1$,
+\[
+\beta^{-k}\le U^{-\beta\log\beta},\qquad
+\alpha^{-k}\le\alpha^{-1}U^{\beta\log(1/\alpha)}=\alpha^{-1}U^{1-\beta\log\beta}.
+\]
+Let $\cN$ be the set of $n$ in question.
+
+\emph{The $n\in\cN$ with $\omega(n)>k$.} Their number is at most $\beta^{-k}\sum\beta^{\omega(n)}$,
+the sum being over the $n$ of Proposition~\ref{prop:shiu}, which gives
+\[
+\le C\beta^{-k}\fS(N)\vt(D)\frac{B}{L^2}U^{\beta}\le C\fS(N)\vt(D)\frac{B}{L^2}U^{1-E}.
+\]
+
+\emph{The $n\in\cN$ with $\omega(n)\le k$.} Each has a factorisation $n=dw$ with $d\in(y,\rho y]$,
+and $\alpha^{\omega(d)+\omega(w)-k}\ge1$. So their number is at most $\alpha^{-k}(\Sigma_a+\Sigma_b)$,
+where $\Sigma_a$ and $\Sigma_b$ are the sums of $\alpha^{\omega(d)}\alpha^{\omega(w)}$ over the
+pairs $(d,w)$ with $dw\in\cN$, $d\in(y,\rho y]$, and $d\le B^{1/2}$, respectively $d>B^{1/2}$.
+
+In $\Sigma_a$ fix $d$. Then $w\le B/d$, $B/d\ge B^{1/2}\ge N^{1/4}$, and $N-(Dd)w$ is prime.
+Proposition~\ref{prop:shiu} with $Dd$ in place of $D$ and $\lambda=\alpha$ bounds the sum over
+$w$ by $C\fS(N)\vt(D)\vt(d)(B/(dL^2))U^{\alpha}$. By \eqref{eq:HT2} with
+$g(d)=\alpha^{\omega(d)}\vt(d)$ on squarefree $z$-rough $d$,
+\[
+\sum_{y<d\le\rho y}\frac{\alpha^{\omega(d)}\vt(d)}{d}\le C\Bigl(1+\frac{\log\rho}{\log z}\Bigr)\Bigl(\frac{\log y}{\log z}\Bigr)^{\alpha-1}
+\le C\Bigl(1+\frac{\log\rho}{\log z}\Bigr)U^{\alpha-1},
+\]
+since $\log y\ge\frac15\log B\ge\frac1{10}L$ and $\alpha<1$. Hence
+$\Sigma_a\le C\fS(N)\vt(D)(B/L^2)(1+\log\rho/\log z)U^{2\alpha-1}$.
+
+In $\Sigma_b$ we have $w<B^{1/2}$. The pairs with $dw\le B^{9/10}$ number at most
+$\sum_{n\le B^{9/10}}\tau(n)\ll B^{9/10}L$. For the others let $V=B2^{-i}\ge B^{9/10}$ with
+$dw\in(V/2,V]$. Then $w\in(y',3\rho y']$ with $y'=V/(3\rho y)\ge\frac13B^{1/10}\ge z$, and for a given
+$w$, $d\le V/w$ with $V/w\ge B^{2/5}\ge N^{1/5}$ and $N-(Dw)d$ prime.
+Proposition~\ref{prop:shiu} with $Dw$ in place of $D$ bounds the sum over $d$ by
+$C\fS(N)\vt(D)\vt(w)(V/(wL^2))U^{\alpha}$, and \eqref{eq:HT2} bounds
+$\sum_w\alpha^{\omega(w)}\vt(w)/w$ over $w\in(y',3\rho y']$ by $C(1+\log\rho/\log z)U^{\alpha-1}$,
+since $\log y'\ge\frac1{11}\log B$. Summing over $V$, with $\sum_VV\le2B$, gives the same bound for
+$\Sigma_b$ as for $\Sigma_a$, up to the term $B^{9/10}L$.
+
+Since $\alpha^{-k}U^{2\alpha-1}\le\alpha^{-1}U^{1-\beta\log\beta+\beta-1}=\alpha^{-1}U^{1-E}$, we get
+$\#\cN\le C\fS(N)\vt(D)(B/L^2)(1+\log\rho/\log z)U^{1-E}$, which is the claim.
+\end{proof}
+
+For a prime $p$ with $p\nmid N$ let
+\[
+\cV_p=\{v:\ 1<v<N/p,\ \mu^2(v)=1,\ \Pmin(v)>p,\ (v,N)=1,\ N-pv\ \text{prime}\},\qquad t_p=\frac{\log p}{L}.
+\]
+
+\begin{proposition}\label{prop:support}
+Let $N$ be even, $p$ a prime with $3\le p\le N^{1/200}$ and $p\nmid N$, and $N^{1/4}\le s\le N^{3/4}$.
+Then
+\[
+\#\{v\in\cV_p:\ M(v,s)\ne0\ \text{or}\ M^-(v,s)\ne0\}\le C\,\fS(N)\,\frac{N}{pL\log p}\,t_p^{E}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $Z=N^{1/100}$. By Corollary~\ref{cor:sieve}(a) with $D=p$, the number of $v\in\cV_p$ with
+$\Pmin(v)>Z$ is at most $C\fS(N)N/(pL\log Z)$, which is $100C\fS(N)\frac{N}{pL\log p}t_p$.
+
+Let $v\in\cV_p$ with $q=\Pmin(v)\le Z$ and $M(v,s)\ne0$ or $M^-(v,s)\ne0$, and write $v=qv'$. By
+Lemma~\ref{lem:ids}(ii), $v'$ has a divisor in $(s/(2q),s]$. Moreover $v'\le B:=N/(pq)$, $v'$ is
+squarefree, prime to $N$, $q$-rough, and $N-pqv'$ is prime. Proposition~\ref{prop:div} applies
+with $D=pq$, $z=q$, $y=s/(2q)$ and $\rho=2q$, because $B\ge N^{0.98}$, $q\le B^{1/20}$,
+$y\ge\frac12N^{1/4-1/100}\ge B^{1/5}$ and $\rho y=s\le N^{3/4}\le B^{4/5}$. The number of such $v'$ is
+therefore at most
+\[
+C\,\fS(N)\,\frac{N}{pq\,L\log q}\Bigl(\frac{\log q}{L}\Bigr)^{E}.
+\]
+By Lemma~\ref{lem:rough}(iii) with $j=1-E$, $\sum_{q>p}(\log q)^{E-1}/q\le C(\log p)^{E-1}$. Summing
+over the primes $q\in(p,Z]$ gives $C\fS(N)\frac{N}{pL\log p}t_p^{E}$.
+\end{proof}
+%======================================================================
+\section{The second moment}\label{sec:moment}
+%======================================================================
+
+In this section $M^\sharp$ denotes either $M$ or $M^-$; every statement holds for both, with the
+same proof up to the choice of $\le$ or $<$ in the cutoffs.
+
+\subsection{M\"obius sums over rough integers}
+
+\begin{lemma}\label{lem:pnt}
+For $y\ge1$ put $m_0(y)=\sum_{n\le y}\mu(n)/n$ and $m_1(y)=\sum_{n\le y}\frac{\mu(n)}{n}\log\frac yn$.
+For every $A>0$,
+\[
+\sum_{n\le y}\mu(n)\ll_A\frac{y}{(1+\log y)^{A}},\qquad m_0(y)\ll_A\frac1{(1+\log y)^{A}},\qquad
+m_1(y)=1+O_A\Bigl(\frac1{(1+\log y)^{A}}\Bigr).
+\]
+The same holds with $n<y$ in place of $n\le y$.
+\end{lemma}
+
+\begin{proof}
+The first bound and $\sum_{n\ge1}\mu(n)/n=0$ are forms of the prime number theorem with its
+classical error term \cite[Section~6.2]{MV07}. Write $M_\mu(t)=\sum_{n\le t}\mu(n)$. By partial
+summation, $m_0(y)=-\sum_{n>y}\mu(n)/n=M_\mu(y)/y-\int_y^\infty M_\mu(t)t^{-2}dt$, which gives the
+second bound. Next $m_1(y)=\int_1^ym_0(t)\,dt/t$. For $\sigma>0$,
+$\int_1^\infty m_0(t)t^{-\sigma-1}dt=\sigma^{-1}\sum_n\mu(n)n^{-1-\sigma}=1/(\sigma\zeta(1+\sigma))$,
+which tends to $1$ as $\sigma\downarrow0$; by dominated convergence $\int_1^\infty m_0(t)\,dt/t=1$,
+and $m_1(y)=1-\int_y^\infty m_0(t)\,dt/t$.
+\end{proof}
+
+For a prime $p$ and $y>0$ let
+\[
+G(y)=G_p(y)=\sum_{\substack{m\le y\\ \Pmin(m)>p}}\frac{\mu(m)}{m}.
+\]
+
+\begin{lemma}\label{lem:G}
+Let $p\ge3$ be a prime, $y\ge1$ and $a=\log y/\log p$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|G(y)|\le1$;
+\item $|G(y)|\le C\bigl(e^{-a/2}+\frac1{\log p}\bigr)$ if $y\ge p$;
+\item $|G(y)|\le C\bigl(\frac{1}{a^2\log p}+(\log p)\,e^{-a/8}\bigr)$ if $y\ge p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$, $\sum_{m\mid n,\ \Pmin(m)>p}\mu(m)$ equals $1$ if $n$ is $p$-smooth and $0$ otherwise.
+Summing over $n\le y$,
+\[
+\sum_{\substack{m\le y\\ \Pmin(m)>p}}\mu(m)\Bigl\lfloor\frac ym\Bigr\rfloor=\Psi(y,p),\qquad\text{hence}\qquad
+yG(y)=\Psi(y,p)+\sum_{\substack{m\le y\\ \Pmin(m)>p}}\mu(m)\Bigl\{\frac ym\Bigr\}.
+\]
+The last sum is at most $\{y\}+\#\{1<m\le y:\ \Pmin(m)>p\}$ in absolute value. The $p$-smooth
+integers in $[1,y]$ and the $p$-rough integers in $(1,y]$ are disjoint sets, so
+$|yG(y)|\le\lfloor y\rfloor+\{y\}=y$, which is (i). For $y\ge p$, Lemma~\ref{lem:friable}(i) gives
+$\Psi(y,p)\le Cye^{-a/2}$ and Lemma~\ref{lem:sieve}(i) gives
+$\#\{m\le y:\Pmin(m)>p\}\le Cy/\log p$, which is (ii).
+
+(iii) Comparing the Dirichlet series
+$\prod_{\rh>p}(1-\rh^{-1-s})=\zeta(1+s)^{-1}\prod_{\rh\le p}(1-\rh^{-1-s})^{-1}$ gives
+$G(y)=\sum_{h}h^{-1}m_0(y/h)$, the sum over $p$-smooth $h\le y$. By Lemma~\ref{lem:pnt},
+$|m_0(x)|\le C(1+\log x)^{-2}$. For $h\le\sqrt y$ this is at most $4C/\log^2y$, and
+$\sum_h1/h\le\prod_{\rh\le p}(1-1/\rh)^{-1}\le C\log p$. For $h>\sqrt y$ we use $|m_0|\le C$ and
+Lemma~\ref{lem:friable}(ii) with $x=\sqrt y$.
+\end{proof}
+
+For a prime $p$ and $c>0$ let
+\[
+S_p(c)=\sum_{\substack{d,e\le c\\ \Pmin(de)>p}}\frac{\mu(d)\mu(e)}{[d,e]},\qquad
+S^-_p(c)=\sum_{\substack{d,e<c\\ \Pmin(de)>p}}\frac{\mu(d)\mu(e)}{[d,e]}.
+\]
+
+\begin{lemma}\label{lem:Sp}
+For every prime $p\ge3$ and every $c>0$, $0\le S_p(c)\le C_4$ and $0\le S_p^-(c)\le C_4$, with an
+absolute constant $C_4$.
+\end{lemma}
+
+\begin{proof}
+Since $S_p^-(c)=\lim_{c'\uparrow c}S_p(c')$, it suffices to treat $S_p$. Using
+$1/[d,e]=(de)^{-1}\sum_{k\mid d,\,k\mid e}\varphi(k)$,
+\[
+S_p(c)=\sum_{\substack{k\le c\\ \Pmin(k)>p}}\frac{\mu^2(k)\varphi(k)}{k^2}\,G^{(k)}(c/k)^2,\qquad
+G^{(k)}(y)=\sum_{\substack{m\le y,\ (m,k)=1\\ \Pmin(m)>p}}\frac{\mu(m)}{m}.
+\]
+So $S_p(c)\ge0$. For squarefree $p$-rough $k$ and $n\ge1$, the sum of $\mu(m)$ over the
+factorisations $n=mg$ with $g$ composed of primes dividing $k$ is $\mu(n)$ if $(n,k)=1$ and $0$
+otherwise. Hence $G^{(k)}(y)=\sum_gg^{-1}G(y/g)$, the sum over all such $g$, and since
+$\sum_gg^{-1}=\vt(k)$, the Cauchy--Schwarz inequality gives
+$G^{(k)}(y)^2\le\vt(k)\sum_gg^{-1}G(y/g)^2$. As $\varphi(k)\vt(k)/k^2=1/k$, and every $p$-rough integer
+$n$ is $kg$ for exactly one such pair $(k,g)$,
+\[
+S_p(c)\le\sum_{\substack{n\le c\\ \Pmin(n)>p}}\frac{G(c/n)^2}{n}.
+\]
+For $j\ge0$ the $n$ with $p^{j}\le c/n<p^{j+1}$ lie in $(cp^{-j-1},cp^{-j}]$, and
+$\sum1/n\le C$ over the $p$-rough $n$ in this interval by Lemma~\ref{lem:rough}(i). So
+$S_p(c)\le C\sum_{j\ge0}\gamma_j$ with $\gamma_j=\sup\{G(y)^2:\ p^{j}\le y<p^{j+1}\}$. By
+Lemma~\ref{lem:G}(i), $\gamma_0\le1$. Let $J=\lceil16\log\log(p+20)\rceil$, so that
+$(\log p)e^{-J/8}\le1/\log p$. For $1\le j<J$, Lemma~\ref{lem:G}(ii) gives
+$\gamma_j\le C(e^{-j}+\log^{-2}p)$, and the sum of these is at most $C+CJ/\log^2p\le C$. For
+$j\ge J$, Lemma~\ref{lem:G}(iii) gives
+$\gamma_j\le C\log^{-2}p\,(j^{-4}+e^{-(j-J)/4})$, and the sum of these is at most $C$.
+\end{proof}
+
+\subsection{Mean squares away from the centre}
+
+\begin{lemma}\label{lem:offcentre}
+Let $p\ge3$ be a prime, $t\ge1$ and $c,s>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\displaystyle\sum_{\substack{w\le t\\ \Pmin(w)>p}}M^\sharp(w,c)^2\le C_3\frac{t}{\log p}+p^3c^2$.
+\item $\displaystyle\sum_{\substack{t<w\le2t,\ \mu^2(w)=1\\ \Pmin(w)>p}}M^\sharp(w,s)^2\le C_3\frac{t}{\log p}+\frac{4p^3t^2}{s^2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda^+$ be the sequence of Lemma~\ref{lem:FL} with $Z=p$ and $\kappa=1$. Then
+$\lambda^+(f)=0$ unless $f$ is $p$-smooth, $\sum_f|\lambda^+(f)|\le p^3$, and
+$\sum_{f}\lambda^+(f)/f\le C/\log p$ by \eqref{eq:mertens}. The number $\sum_f\lambda^+(f)/f$ is
+the mean value of the non-negative function $n\mapsto\sum_{f\mid n}\lambda^+(f)$, so it is
+non-negative. We write the proof for $M$.
+
+(a) For $w\ge1$ let $M_p(w,c)=\sum_{d\mid w,\ d\le c,\ \Pmin(d)>p}\mu(d)$; then $M_p(w,c)=M(w,c)$
+if $\Pmin(w)>p$. Hence the left side is at most
+\[
+\sum_{w\le t}\Bigl(\sum_{f\mid w}\lambda^+(f)\Bigr)M_p(w,c)^2
+=\sum_f\lambda^+(f)\sum_{\substack{d,e\le c\\ \Pmin(de)>p}}\mu(d)\mu(e)\,\#\{w\le t:\ f[d,e]\mid w\},
+\]
+because $f$ is $p$-smooth and $[d,e]$ is $p$-rough. The number of $w$ is
+$t/(f[d,e])+\theta$ with $|\theta|\le1$. The main terms give
+$t\bigl(\sum_f\lambda^+(f)/f\bigr)S_p(c)\le Ct/\log p$ by Lemma~\ref{lem:Sp}, and the terms
+$\theta$ at most $p^3c^2$.
+
+(b) By Lemma~\ref{lem:ids}(iii), $M(w,s)^2=M^-(w,w/s)^2$ for squarefree $w>1$. With
+$M^-_p(w,y)=\sum_{e\mid w,\ e<y,\ \Pmin(e)>p}\mu(e)$ the left side is at most
+\[
+\sum_{t<w\le2t}\Bigl(\sum_{f\mid w}\lambda^+(f)\Bigr)M^-_p(w,w/s)^2
+=\sum_f\lambda^+(f)\sum_{\substack{e_1,e_2<2t/s\\ \Pmin(e_1e_2)>p}}\mu(e_1)\mu(e_2)\,\nu(f;e_1,e_2),
+\]
+where $\nu(f;e_1,e_2)$ is the number of $w\in(t,2t]$ with $f[e_1,e_2]\mid w$ and
+$w>s\max(e_1,e_2)$. We have $\nu(f;e_1,e_2)=|I(e_1,e_2)|/(f[e_1,e_2])+\theta$ with $|\theta|\le1$, where
+$I(e_1,e_2)=\{x\in(t,2t]:\ x>s\max(e_1,e_2)\}$. Since
+$|I(e_1,e_2)|=\int_t^{2t}\mathbf 1_{\{e_1<x/s\}}\mathbf 1_{\{e_2<x/s\}}dx$, the main terms give
+\[
+\Bigl(\sum_f\frac{\lambda^+(f)}{f}\Bigr)\int_t^{2t}S_p^-(x/s)\,dx\le C\frac{t}{\log p},
+\]
+and the terms $\theta$ at most $p^3(2t/s)^2$.
+\end{proof}
+
+\subsection{Mean squares near the centre}
+
+\begin{lemma}\label{lem:centre}
+Let $p\ge3$ be a prime, $t\ge p^{40}$, and $(t/p^4)^{1/2}\le c\le2(tp^4)^{1/2}$. Then
+\[
+\sum_{\substack{t<w\le2t,\ \mu^2(w)=1\\ \Pmin(w)>p}}M^\sharp(w,c)^2\le C\,\frac{t}{\log p}\cdot\frac{\log t}{\log p}.
+\]
+\end{lemma}
+
+\begin{proof}
+We write the proof for $M$. Let $w$ be counted, $q=\Pmin(w)$ and $w=qw'$.
+
+If $q>t^{1/20}$ then $\omega(w)\le20$ and $M(w,c)^2\le4^{20}$ by Lemma~\ref{lem:ids}(iv); the number
+of such $w$ is at most $Ct/\log t$ by Lemma~\ref{lem:sieve}(i).
+
+Let $q\le t^{1/20}$. By Lemma~\ref{lem:ids}(ii), $M(w,c)^2\le\tau(w';c/q,c)^2$, the number of pairs
+$(d_1,d_2)$ of divisors of $w'$ in $(c/q,c]$. Write $g=(d_1,d_2)$, $d_1=ga$, $d_2=gb$, so that
+$[d_1,d_2]=gab$ divides $w'$ and $w'=gab\,c'$ with $c'$ a $q$-rough integer in $(x,2x]$,
+$x=t/(q\,gab)$. The number of $q$-rough integers in $(x,2x]$ is at most $Cx/\log q$ if $x\ge q/2$
+(Lemma~\ref{lem:sieve}(i), and Chebyshev's bound if $q/2\le x<q$), it is at most $1$ if
+$\frac12\le x<1$, and it is $0$ otherwise when $x<q/2$. So the contribution of this $q$ is at most
+$\Sigma'_q+\Sigma''_q$, where
+\[
+\Sigma'_q=\sum_{g,a,b}\frac{Ct}{q\,gab\log q},\qquad
+\Sigma''_q=\#\{(g,a,b):\ t/q<gab\le2t/q\},
+\]
+both over $q$-rough $g,a,b$ with $ga,gb\in(c/q,c]$.
+
+In $\Sigma'_q$, for each $g$ the sums of $1/a$ and of $1/b$ are over $q$-rough integers in an
+interval $(y,qy]$ and are at most $C$ by Lemma~\ref{lem:rough}(i), and
+$\sum_{g\le c}1/g\le C(1+\log c/\log q)\le C\log t/\log q$ by Lemma~\ref{lem:rough}(ii). So
+$\Sigma'_q\le Ct\log t/(q\log^2q)$.
+
+In $\Sigma''_q$ we have $g=(ga)(gb)/(gab)\le c^2q/t\le4p^4q<4q^5$. Fix $g$ and $a$. Then $b$ is a
+$q$-rough integer in $(x',2x']$ with $x'=t/(q\,ga)\ge t/(qc)\ge t^{1/2}/(2p^2q)\ge q$, so the number
+of $b$ is at most $Cx'/\log q$. By Lemma~\ref{lem:rough}(i) and (ii) the sum of $1/a$ is at most
+$C$ and the sum of $1/g$ over $q$-rough $g<4q^5$ is at most $C$. So
+$\Sigma''_q\le Ct/(q\log q)$.
+
+By Lemma~\ref{lem:rough}(iii), $\sum_{q>p}1/(q\log^2q)\le C/\log^2p$ and
+$\sum_{q>p}1/(q\log q)\le C/\log p$. Adding the three contributions gives the claim.
+\end{proof}
+
+\subsection{Sieving the largest prime factor}
+
+Let $t_1=10^{-5}$. For a prime $p\le N^{t_1}$ put
+\[
+U=U_p=\frac{L}{\log p}\ge10^{5},\qquad \tau_p=\frac{1}{400\log(3U)},\qquad Y_0=N^{\tau_p}.
+\]
+Since $3600\log(3U)\le U$ for $U\ge10^5$, we have $p^9\le Y_0$. Recall $\cV_p$ and $\Theta_p$ from
+Section~\ref{sec:support} and Lemma~\ref{lem:rough}(iv).
+
+\begin{proposition}\label{prop:core}
+Let $N$ be even, $p$ a prime with $3\le p\le N^{t_1}$ and $p\nmid N$, $N^{9/10}\le V\le N/p$,
+$\ell\ge1$, and let $c_0\ge N^{1/20}$ satisfy $c_0e^{\ell}\le V^{1/2}Y_0^{1/2}/(4p^2)$. Then
+\[
+\sum_{\substack{v\in\cV_p\\ v\le V}}\int_0^{\ell}M^\sharp(v,c_0e^{u})^2\,du\le C\,\ell\,\Theta_p\,\fS(N)\,\frac{V}{L\log p}\,\log^2(3U).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{The $v$ with $\Pmax(v)\le Y_0$.} By Lemma~\ref{lem:ids}(iv), $M^\sharp(v,c)^2\le4^{\omega(v)}$.
+Proposition~\ref{prop:friable} with $D=p$, $B=V$, $z=p$, $y=Y_0$ and $\lambda=4$ gives
+\[
+\sum_{\substack{v\in\cV_p,\ v\le V\\ \Pmax(v)\le Y_0}}4^{\omega(v)}\le C\fS(N)\frac{V}{L^2}U^{8}\exp\Bigl(-\frac{\log V}{10\tau_pL}\Bigr)+CV^{9/10}L^3
+\le C\fS(N)\frac{V}{L\log p},
+\]
+because $\log V\ge\frac9{10}L$ and $\exp(-\frac{9}{100\tau_p})=(3U)^{-36}$.
+
+\emph{The $v$ with $P=\Pmax(v)>Y_0$.} Write $v=Pw$. Then $w<V/Y_0$, $w$ is $1$ or squarefree and
+$p$-rough, $(pw,N)=1$, and by Lemma~\ref{lem:ids}(i)
+\[
+M^\sharp(v,c)^2\le2M^\sharp(w,c)^2+2M^\sharp(w,c/P)^2 .
+\]
+Let $\Sigma_{\mathrm I}$ and $\Sigma_{\mathrm{II}}$ be the contributions of the two terms. In
+both, for a given $w$ the prime $P$ satisfies $Y_0<P<V/w$ and $N-(pw)P$ is prime, and
+$\vt(pw)\le\Theta_p$.
+
+\emph{The sum $\Sigma_{\mathrm I}$.} By Corollary~\ref{cor:sieve}(b) the number of $P$ is at most
+$C\fS(N)\Theta_p(V/w)/\log^2(V/w)\le C\fS(N)\Theta_p(V/w)/(\tau_pL)^2$. Hence
+\[
+\Sigma_{\mathrm I}\le C\fS(N)\Theta_p\frac{V}{(\tau_pL)^2}\int_0^{\ell}\cQ(c_0e^{u})\,du,\qquad
+\cQ(c)=\sum_{\substack{w<V\\ w=1\ \mathrm{or}\ \mu^2(w)=1,\ \Pmin(w)>p}}\frac{M^\sharp(w,c)^2}{w}.
+\]
+We claim $\cQ(c)\le CU$ for $N^{1/20}\le c\le N$. The term $w=1$ is at most $1$. For $1<w<c$,
+$M^\sharp(w,c)=\sum_{d\mid w}\mu(d)=0$, and $w=c$ contributes at most $1$. The remaining $w$ lie
+in intervals $(t,2t]$ with $t=2^{i}c$, $i\ge0$, $t<V$, of which there are at most $2L$. If
+$t\ge p^4c^2$, Lemma~\ref{lem:offcentre}(a) applied with $2t$ bounds the sum of
+$M^\sharp(w,c)^2$ over $w\in(t,2t]$ by $Ct/\log p$. If $t\le c^2/(4p^4)$,
+Lemma~\ref{lem:offcentre}(b) with $s=c$ gives the same bound. For the remaining $t$, of which
+there are at most $20\log p$, we have $t\ge N^{1/10}/(4p^4)\ge p^{40}$, and
+Lemma~\ref{lem:centre} gives the bound $C(t/\log p)(L/\log p)$. Dividing by $t$ and summing over
+the intervals gives $\cQ(c)\le2+CL/\log p+20CU\le CU$. Therefore
+\[
+\Sigma_{\mathrm I}\le C\,\ell\,\fS(N)\Theta_p\frac{V}{L\log p}\tau_p^{-2}.
+\]
+
+\emph{The sum $\Sigma_{\mathrm{II}}$.} Split the range of $P$ into the intervals $(Y,2Y]$,
+$Y=2^{i}Y_0$, $i\ge0$, $Y<V$. For $P\in(Y,2Y]$ we have $w<V/Y$, and
+$c_0e^{u}/P=c_Ye^{u+\delta}$ with $c_Y=c_0/(2Y)$ and $\delta=\log(2Y/P)\in[0,\log2)$, so
+\[
+\int_0^{\ell}M^\sharp(w,c_0e^{u}/P)^2\,du\le\int_0^{\ell+\log2}M^\sharp(w,c_Ye^{u})^2\,du ,
+\]
+which does not depend on $P$. By Corollary~\ref{cor:sieve}(b) the number of $P\in(Y,2Y]$ is at
+most $C\fS(N)\Theta_pY/\log^2Y$. For $0\le u\le\ell+\log2$ the cutoff $c=c_Ye^{u}$ satisfies
+$c\le c_0e^{\ell}/Y$, so $p^3c^2\le VY_0/(16pY^2)\le V/(16pY)$, and
+Lemma~\ref{lem:offcentre}(a) with $t=V/Y$ gives $\sum_{w<V/Y}M^\sharp(w,c)^2\le C(V/Y)/\log p$.
+Hence
+\[
+\Sigma_{\mathrm{II}}\le C\,(\ell+1)\,\fS(N)\Theta_p\frac{V}{\log p}\sum_{i\ge0}\frac1{(\tau_pL+i\log2)^2}
+\le C\,\ell\,\fS(N)\Theta_p\frac{V}{L\log p}\tau_p^{-1}.
+\]
+Adding the three bounds and using $\tau_p^{-1}=400\log(3U)$ gives the proposition.
+\end{proof}
+
+\subsection{The second moment on a band}
+
+\begin{proposition}\label{prop:moment}
+Let $N$ be even, $p$ a prime with $3\le p\le N^{t_1}$ and $p\nmid N$, $1\le\ell\le\log p$, and
+let $s_0$ satisfy $N^{1/4}\le s_0$ and $s_0e^{\ell}\le N^{3/4}$. Then
+\[
+\int_0^{\ell}\sum_{v\in\cV_p}M(v,s_0e^{u})^2\,du\le C\,\ell\,\Theta_p\,\fS(N)\,\frac{N}{pL\log p}\,\log^2\frac{3}{t_p}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $X=N/p$. If $s_0e^{\ell}\le X^{1/2}Y_0^{1/4}$, Proposition~\ref{prop:core} applies with $V=X$
+and $c_0=s_0$, since $4p^2\le Y_0^{1/4}$ (by $p^9\le Y_0$ if $p\ge256$, and because
+$Y_0\ge\exp(L/(400\log(3L)))$ and $N$ is large if $p<256$).
+
+Otherwise $s_0>X^{1/2}Y_0^{1/4}/p\ge X^{1/2}$. The $v\le XN^{-1/100}$ contribute at most
+$\ell\sum_n\tau(n)^2\ll\ell XN^{-1/100}L^3$, the sum being over $n\le XN^{-1/100}$. For the
+others let $V=X2^{-i}\ge XN^{-1/100}$ with $v\in(V/2,V]$. By Lemma~\ref{lem:ids}(iii),
+\[
+M(v,s_0e^{u})^2=M^-(v,ve^{-u}/s_0)^2,\qquad \frac{ve^{-u}}{s_0}=c_0e^{u'},
+\]
+with $c_0=Ve^{-\ell}/(2s_0)$ and $u'=\ell-u+\log(2v/V)\in[0,\ell+\log2]$. Hence
+\[
+\int_0^{\ell}M(v,s_0e^{u})^2\,du\le\int_0^{\ell+\log2}M^-(v,c_0e^{u'})^2\,du' .
+\]
+Here $c_0e^{\ell+\log2}=V/s_0\le V^{1/2}$ and $c_0\ge V/(2N^{3/4})\ge N^{1/20}$, so
+Proposition~\ref{prop:core} applies to $M^-$ with this $V$ and $c_0$, and with $\ell+\log2$ in
+place of $\ell$. Summing over $V$, with $\sum_VV\le2X$, gives the claim; note $U=1/t_p$.
+\end{proof}
+%======================================================================
+\section{Large least prime factor}\label{sec:large}
+%======================================================================
+
+\begin{proposition}\label{prop:large}
+Let $N$ be even, $L\le P\le N^{1/1000}$ and $1\le s\le N^{11/20}$. Let $\mathcal M_P$ be the set
+of squarefree $m<N$ with $\omega(m)\ge2$, $(m,N)=1$, $\Pmin(m)>P$ and $N-m$ prime. Then
+\[
+\sum_{m\in\mathcal M_P}|M(m,s)|\le C\,\fS(N)\,\frac{N}{L\log P}.
+\]
+Consequently, for $\eta\in(0,\frac1{20}]$,
+\begin{equation}\label{eq:largeD}
+\sum_{m\in\mathcal M_P}\log(N-m)\,\bigl|D_\eta(m;N)\bigr|\le C\,\eta\,\frac{L}{\log P}\,\fS(N)N .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $m\in\mathcal M_P$ let $q=\Pmin(m)$ and $m=qm'$. By Lemma~\ref{lem:ids}(ii),
+$|M(m,s)|\le\tau(m';s/q,s)$. So the sum is at most the number of triples $(q,d,w)$ with $q>P$
+prime, $d,w$ squarefree and $q$-rough, $dw>1$, $s/q<d\le s$, $qdw<N$, $(qdw,N)=1$ and $N-qdw$
+prime. By Lemma~\ref{lem:rough}(iv), $\vt(n)\le C$ for all $P$-rough $n\le N$.
+
+\emph{Triples with $qd\le N^{3/4}$.} Given $q$ and $d$, Corollary~\ref{cor:sieve}(a) with $D=qd$,
+$B=N/(qd)\ge N^{1/4}$ and $z=q$ bounds the number of $w$ by
+$C\fS(N)N/(qd\,L\log\min(q,N^{1/4}))$. By Lemma~\ref{lem:rough}(i) the sum of $1/d$ over $q$-rough
+$d\in(s/q,s]$ is at most $C$. By Lemma~\ref{lem:rough}(iii) and \eqref{eq:mertens},
+\[
+\sum_{q>P}\frac{1}{q\log\min(q,N^{1/4})}\le\sum_{q>P}\frac1{q\log q}+\frac4L\sum_{N^{1/4}<q<N}\frac1q\le\frac{C}{\log P}.
+\]
+
+\emph{Triples with $qd>N^{3/4}$.} Since $d\le s\le N^{11/20}$ we have $q>N^{1/5}$, so every
+prime factor of $dw$ exceeds $N^{1/5}$. Given $d$ and $w$, the prime $q$ satisfies $q<N/(dw)$,
+$N/(dw)>N^{1/5}$, and $N-(dw)q$ is prime; by Corollary~\ref{cor:sieve}(b) the number of $q$ is at
+most $C\fS(N)N/(dwL^2)$. By Lemma~\ref{lem:rough}(ii) the sum of $1/n$ over $N^{1/5}$-rough
+$n<N$ is at most $C$, so the sum of $1/(dw)$ is at most $C$.
+
+Both parts are at most $C\fS(N)N/(L\log P)$. For \eqref{eq:largeD}, Lemma~\ref{lem:window} gives
+$|D_\eta(m;N)|\le\int_{K_-}^{K_+}|M(m,s)|\,ds/s$, the interval has logarithmic length $2\eta L$,
+$K_+\le N^{11/20}$, and $\log(N-m)\le L$.
+\end{proof}
+%======================================================================
+\section{Proof of Theorem \ref{thm:main} and Corollary \ref{cor:B}}\label{sec:proof}
+%======================================================================
+
+Let $\eta_0=10^{-7}$, let $\eta\in(0,\eta_0]$, and let $N$ be even and large in terms of $\eta$.
+Put $P=N^{\eta^{3/4}}$; then $\eta^{3/4}\le t_1$, and $L\le P\le N^{1/1000}$ and $2\eta L\ge1$.
+
+\emph{Exceptional $m$.} There are at most $CN^{1/2}$ integers $m<N$ for which $N-m$ is a proper
+prime power. If $N-m$ is prime and a prime $\rh$ divides $(m,N)$, then $\rh$ divides $N-m$, so
+$N-m=\rh$; there are at most $\omega(N)\le L$ such $m$. By \eqref{eq:divbound} each of these $m$
+contributes at most $2\eta L^2\tau(m)\le N^{1/10}$ to the sum in \eqref{eq:Y}. Their total is at
+most $N^{2/3}$.
+
+\emph{The remaining $m$} are squarefree and composite with $(m,N)=1$ and $N-m$ prime; they are
+odd. Write $m=pv$ with $p=\Pmin(m)$. Then $p\ge3$, $p\nmid N$ and $v\in\cV_p$.
+
+\emph{The $m$ with $p>P$.} They belong to $\mathcal M_P$, and by \eqref{eq:largeD} their
+contribution to the sum in \eqref{eq:Y} is at most $C\eta^{1/4}\fS(N)N$.
+
+\emph{The $m$ with $p\le P$.} Fix $p$ and put $T_p=\sum_{v\in\cV_p}\log(N-pv)\,|D_\eta(pv;N)|$. By
+Lemma~\ref{lem:band},
+\[
+T_p\le L\int_0^{\ell_p}\sum_{v\in\cV_p}\bigl(|M(v,y_u)|+|M(v,z_u)|\bigr)\,du .
+\]
+Both $y_u$ and $z_u$ are of the form $s_0e^{u}$, with $s_0=K_-/p$ and $s_0=K_+/E_p$, and
+$N^{1/4}\le s_0$, $s_0e^{\ell_p}\le K_+\le N^{3/4}$, $1\le\ell_p\le\log p$. By the
+Cauchy--Schwarz inequality, Proposition~\ref{prop:support} and Proposition~\ref{prop:moment},
+with $\cV_p^{*}(u)=\{v\in\cV_p:\ M(v,s_0e^{u})\ne0\}$,
+\begin{align*}
+\int_0^{\ell_p}\sum_{v\in\cV_p}|M(v,s_0e^{u})|\,du
+&\le\Bigl(\int_0^{\ell_p}\#\cV_p^{*}(u)\,du\Bigr)^{1/2}
+\Bigl(\int_0^{\ell_p}\sum_{v\in\cV_p}M(v,s_0e^{u})^2\,du\Bigr)^{1/2}\\
+&\le C\,\ell_p\,\fS(N)\,\frac{N}{pL\log p}\,\Theta_p^{1/2}\,t_p^{E/2}\log\frac3{t_p}.
+\end{align*}
+Since $\ell_p\le\log p$,
+\begin{equation}\label{eq:Tp}
+T_p\le C\,\fS(N)\,\frac{N}{p}\,\Theta_p^{1/2}\,t_p^{E/2}\log\frac3{t_p}\qquad(3\le p\le P,\ p\nmid N).
+\end{equation}
+For $p<L$ we have $\Theta_p\le C\log L$ and $t_p\le\log L/L$, and $\sum_{p<L}1/p\le C\log\log L$,
+so these $p$ contribute at most $\fS(N)N\,L^{-1/25}$. For $p\ge L$ we have $\Theta_p\le C$ and
+$t_p^{E/2}\log(3/t_p)\le Ct_p^{1/25}$, because $E/2>\frac1{25}$. The primes $p\ge L$ in
+$(P^{2^{-i-1}},P^{2^{-i}}]$, $i\ge0$, have $t_p\le\eta^{3/4}2^{-i}$ and $\sum1/p\le C$ by
+\eqref{eq:mertens}. Hence
+\[
+\sum_{3\le p\le P}T_p\le\fS(N)N\Bigl(L^{-1/25}+C\sum_{i\ge0}\bigl(\eta^{3/4}2^{-i}\bigr)^{1/25}\Bigr)
+\le\fS(N)N\bigl(L^{-1/25}+C\eta^{3/100}\bigr).
+\]
+
+\emph{Conclusion.} Since $\Lambda(N-m)=\log(N-m)$ when $N-m$ is prime,
+\[
+Y_\eta(N)\le N^{-1/3}+C\eta^{1/4}+L^{-1/25}+C\eta^{3/100}\le C_0\,\eta^{1/40}
+\]
+for $N\ge N_0(\eta)$. This proves Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+By Lemma~\ref{lem:window}, $D_\eta(m;N)\ge0$ if $m$ is $1$ or a prime, so these $m$ contribute
+nothing to \eqref{eq:X}; for the other squarefree $m$, $(D_\eta)_-\le|D_\eta|$. This gives
+$X_\eta(N)\le Y_\eta(N)$, and \eqref{eq:B} follows from Theorem~\ref{thm:main}.
+\end{proof}
+%======================================================================
+\section{The Goldbach sum}\label{sec:goldbach}
+%======================================================================
+
+For $1\le K\le N$ put
+\[
+H_K(N)=\sum_{m<N}\mu^2(m)\Lambda(N-m)F_K(m),\qquad
+V_N(K)=\sum_{\substack{k<K\\ (k,N)=1}}\frac{\mu(k)}{\varphi(k)}\log\frac Kk .
+\]
+
+\begin{lemma}\label{lem:G1}
+For squarefree $m>1$ and $K\ge1$,
+\begin{equation}\label{eq:G1pt}
+\Lambda(m)=F_K(m)-\mu(m)\Lambda_K(m).
+\end{equation}
+For even $N$ and $1\le K\le N$,
+\begin{equation}\label{eq:G1}
+R(N)=H_K(N)-C(N)V_N(K)-Z(N;K)+O\bigl(N^{1/2}L^2+KL^3\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Lambda(m)=\sum_{d\mid m}\mu(d)\log(m/d)$ and
+$\log\frac md-(\log\frac{m}{Kd})_+=\min(\log\frac md,\log K)$, the substitution $d=m/e$ gives
+\[
+\Lambda(m)-F_K(m)=\mu(m)\sum_{e\mid m}\mu(e)\min(\log e,\log K)
+=\mu(m)\sum_{\substack{e\mid m\\ e<K}}\mu(e)\log\frac eK ,
+\]
+where we used $\sum_{e\mid m,\ e\ge K}\mu(e)=-\sum_{e\mid m,\ e<K}\mu(e)$. This is
+\eqref{eq:G1pt}. In $R(N)=\sum_{m<N}\Lambda(N-m)\Lambda(m)$ the $m$ that are not squarefree and
+have $\Lambda(m)\ne0$ are proper prime powers; they contribute $O(N^{1/2}L^2)$. For $m=1$ both
+$\Lambda(1)$ and $F_K(1)$ vanish. Inserting \eqref{eq:G1pt} for squarefree $m>1$ and adding and
+subtracting the term $m=1$ of the last sum,
+\[
+R(N)=H_K(N)-\sum_{k<K}\mu(k)\log\frac Kk\sum_{\substack{m<N\\ k\mid m}}\Lambda(N-m)\mu(m)+O(N^{1/2}L^2).
+\]
+The inner sum is $\sum_{n<N,\ n\equiv N\,(k)}\Lambda(n)\mu(N-n)$. If $(k,N)=1$ it equals
+$C(N)/\varphi(k)+\Delta(N;k)$ by \eqref{eq:Delta}. If a prime $\rh$ divides $(k,N)$, then
+$\rh\mid n$ for every $n\equiv N\pmod k$, so only powers of such $\rh$ contribute, and the inner
+sum is $O(L^2)$; these $k$ contribute $O(KL^3)$.
+\end{proof}
+
+\begin{lemma}\label{lem:mobsum}
+Let $N$ be even and $N^{1/4}\le K\le N$. Let $g$ be the multiplicative function supported on
+squarefree integers prime to $N$ with $g(\rh)=(\rh-1)^2/(\rh^2-\rh-1)$. Then for every $A>0$,
+\begin{align}
+V_N(K)&=\fS(N)+O_A(L^{-A}),\label{eq:VN}\\
+\sum_{\substack{d<K\\ (d,N)=1}}\frac{\mu(d)g(d)}{\varphi(d)}\Bigl(\log\frac Kd-1+\frac dK\Bigr)&=\frac{\fS(N)}{\cA(N)}+O_A(L^{-A}).\label{eq:gsum}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $c$ be multiplicative, supported on squarefree integers prime to $N$, with
+$c(\rh)=1/(\rh-1)$ in the first case and $c(\rh)=g(\rh)/(\rh-1)$ in the second, for $\rh\nmid N$.
+Let $b$ be the multiplicative function with $b(\rh^{j})=\rh^{-j}$ for $\rh\mid N$ and
+$b(\rh^{j})=\rh^{-j}(1-\rh c(\rh))$ for $\rh\nmid N$, $j\ge1$. Comparing Euler factors,
+$\mu(d)c(d)=\sum_{an=d}\frac{\mu(a)}{a}b(n)$. Hence, for $w(x)=\log(1/x)$ or
+$w(x)=\log(1/x)-1+x$,
+\[
+\sum_{d<K}\mu(d)c(d)\,w(d/K)=\sum_{n<K}b(n)\,\mathfrak m_w(K/n),\qquad
+\mathfrak m_w(y)=\sum_{a<y}\frac{\mu(a)}{a}w(a/y).
+\]
+By Lemma~\ref{lem:pnt}, $\mathfrak m_w(y)=1+O_A((1+\log y)^{-A})$ for $y>1$. For $\rh\nmid N$ we
+have $1-\rh c(\rh)=-1/(\rh-1)$ in the first case and $-1/(\rh^2-\rh-1)$ in the second, so
+$|b(\rh^{j})|\le2\rh^{-j-1}$. Let $\sigma=1/(2\log L)$. Then $\rh^{\sigma-1}\le2^{-1/2}$ for all
+$\rh$, $\rh^{\sigma}\le e$ for $\rh\le L^2$, and at most $L$ primes divide $N$, so
+\[
+\sum_n|b(n)|n^{\sigma}\le\prod_{\rh\mid N}\bigl(1-\rh^{\sigma-1}\bigr)^{-1}\prod_{\rh\nmid N}\bigl(1+8\rh^{\sigma-2}\bigr)
+\le\exp\Bigl(C\sum_{\rh\le L^2}\frac1\rh+C\Bigr)\le(\log L)^{C}.
+\]
+Therefore $\sum_{n\ge\sqrt K}|b(n)|\le K^{-\sigma/2}(\log L)^{C}\ll_AL^{-A}$, and
+\[
+\sum_{n<K}b(n)\,\mathfrak m_w(K/n)=\sum_{n\ge1}b(n)+O_A\bigl(L^{-A}(\log L)^{C}\bigr).
+\]
+Finally $\sum_nb(n)=\prod_{\rh\mid N}(1-1/\rh)^{-1}\prod_{\rh\nmid N}(1-c(\rh))(1-1/\rh)^{-1}$. In the
+first case the factor at $\rh\nmid N$ is $1-(\rh-1)^{-2}$ and the product is $\fS(N)$. In the
+second it is $\bigl(1-(\rh-1)^{-2}\bigr)\bigl(1-\frac1{\rh(\rh-1)}\bigr)^{-1}$ and the product is
+$\fS(N)/\cA(N)$.
+\end{proof}
+
+For $d\ge1$ and $0\le y<N$ let
+\[
+\Psi_d(y)=\sum_{\substack{m\le y\\ d\mid m}}\mu^2(m)\Lambda(N-m).
+\]
+
+\begin{lemma}\label{lem:BV}
+Let $N$ be even, $0<\eta<\frac12$ and $A>0$, and let $g$ be as in Lemma~\ref{lem:mobsum}. Then
+\[
+\sum_{\substack{d<N^{1/2-\eta}\\ (d,N)=1}}\mu^2(d)\sup_{0\le y<N}\Bigl|\Psi_d(y)-\cA(N)\frac{g(d)}{\varphi(d)}\,y\Bigr|\ll_{A,\eta}\frac{N}{L^{A}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mu^2(m)=\sum_{b^2\mid m}\mu(b)$ and put $B_0=L^{A+4}$. Then
+\[
+\Psi_d(y)=\sum_b\mu(b)\sum_{\substack{m\le y\\ [d,b^2]\mid m}}\Lambda(N-m).
+\]
+
+The terms with $b>B_0$ are at most $L\,N/[d,b^2]$ each. Since
+$1/[d,b^2]=(d,b^2)/(db^2)$ and $\sum_{d\le N}(d,b^2)/d\le\tau(b^2)(L+1)$, their sum over $d$ and
+$b>B_0$ is $\ll NL^2\sum_{b>B_0}\tau(b^2)b^{-2}\ll NL^{-A}$.
+
+If $b\le B_0$ and a prime $\rh$ divides $(b,N)$, then $\rh\mid m$ and $\Lambda(N-m)\ne0$ force
+$N-m$ to be a power of $\rh$. There are at most $L^2$ such $m$, each counted for at most
+$\tau(m)^2$ pairs $(d,b)$, so these terms contribute $\ll N^{1/10}$ in all.
+
+Let $b\le B_0$ with $(b,N)=1$ and put $k=[d,b^2]$, so $(k,N)=1$ and $k\le N^{1/2-\eta}L^{2A+8}$.
+With $\psi(x;k,a)=\sum_{n\le x,\ n\equiv a\,(k)}\Lambda(n)$ and
+$E(k)=\max_{x\le N}\max_{(a,k)=1}|\psi(x;k,a)-x/\varphi(k)|$,
+\[
+\sum_{\substack{m\le y\\ k\mid m}}\Lambda(N-m)=\frac{y}{\varphi(k)}+O\bigl(E(k)+L\bigr).
+\]
+Each $k$ arises from at most $\tau(k)^2$ pairs $(d,b)$. By the Bombieri--Vinogradov theorem
+\cite[Chapter~28]{Da}, $\sum_{k\le Q}E(k)\ll_{A'}NL^{-A'}$ for $Q=N^{1/2-\eta/2}$, and trivially
+$E(k)\ll NL/k$. By the Cauchy--Schwarz inequality,
+\[
+\sum_{k\le Q}\tau(k)^2E(k)\le\Bigl(\sum_{k\le Q}\tau(k)^4\frac{NL}{k}\Bigr)^{1/2}\Bigl(\sum_{k\le Q}E(k)\Bigr)^{1/2}
+\ll_{A'}NL^{(17-A')/2},
+\]
+which is $\ll NL^{-A}$ for $A'=2A+17$.
+
+It remains to evaluate the main term $y\sum_{b\le B_0,\ (b,N)=1}\mu(b)/\varphi([d,b^2])$. For
+squarefree $d$ and $b$, $\varphi([d,b^2])=\varphi(d)\prod_{\rh\mid b,\,\rh\nmid d}\rh(\rh-1)\prod_{\rh\mid(b,d)}\rh$. Hence
+\[
+\sum_{\substack{b\ge1\\ (b,N)=1}}\frac{\mu(b)}{\varphi([d,b^2])}
+=\frac1{\varphi(d)}\prod_{\rh\nmid dN}\Bigl(1-\frac1{\rh(\rh-1)}\Bigr)\prod_{\rh\mid d}\Bigl(1-\frac1\rh\Bigr)
+=\cA(N)\frac{g(d)}{\varphi(d)} ,
+\]
+because $(d,N)=1$. Since $\varphi(k)\gg k/\log L$ for $k\le N^2$, the terms with $b>B_0$ are at
+most $C(\log L)d^{-1}\sum_{b>B_0}(d,b)b^{-2}\le C(\log L)\tau(d)/(dB_0)$ in absolute value. After
+multiplication by $y\le N$ and summation over $d\le N$ they contribute
+$\ll N(\log L)L^2/B_0\ll NL^{-A}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Hplus}
+Let $N$ be even and $0<\eta\le\frac1{20}$. For every $A>0$,
+$H_{K_+}(N)=\fS(N)N+O_{A,\eta}(NL^{-A})$.
+\end{lemma}
+
+\begin{proof}
+In $F_{K_+}(m)$ only $d<m/K_+<K_-$ occur, and $\log\frac{m}{dK_+}=\int_{dK_+}^{m}dt/t$. Hence
+\[
+H_{K_+}(N)=\sum_{d<K_-}\mu(d)\int_{dK_+}^{N}\bigl(\Psi_d(N-1)-\Psi_d(t)\bigr)\frac{dt}{t}.
+\]
+If a prime divides $(d,N)$, then $\Psi_d(y)\ll L^2$ as in the proof of Lemma~\ref{lem:G1}, and
+these $d$ contribute $O(K_-L^3)$. For $(d,N)=1$ we insert Lemma~\ref{lem:BV}; the error is
+$\ll L\cdot NL^{-A-1}$, and the main term is
+\[
+\cA(N)\sum_{\substack{d<K_-\\ (d,N)=1}}\frac{\mu(d)g(d)}{\varphi(d)}\int_{dK_+}^{N}(N-t)\frac{dt}{t}
+=\cA(N)\,N\sum_{\substack{d<K_-\\ (d,N)=1}}\frac{\mu(d)g(d)}{\varphi(d)}\Bigl(\log\frac{K_-}{d}-1+\frac{d}{K_-}\Bigr),
+\]
+since $N/K_+=K_-$. By \eqref{eq:gsum} this is $\fS(N)N+O_A(NL^{-A})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:goldbach}]
+Let $\eta\in(0,\eta_0]$ and let $N$ be even and large in terms of $\eta$. By the definition
+\eqref{eq:FK},
+\[
+H_{K_-}(N)-H_{K_+}(N)=\sum_{m<N}\mu^2(m)\Lambda(N-m)D_\eta(m;N).
+\]
+The composite $m$ contribute at most $C_0\eta^{1/40}\fS(N)N$ in absolute value by
+Theorem~\ref{thm:main}, and $m=1$ contributes nothing. For prime $m=q$,
+$0\le D_\eta(q;N)\le2\eta L$ by Lemma~\ref{lem:window}, and by Corollary~\ref{cor:sieve}(b) with
+$D=1$,
+\begin{equation}\label{eq:primeterms}
+0\le\sum_{q<N}\Lambda(N-q)D_\eta(q;N)\le2\eta L\Bigl(L\cdot\#\{q<N:\ q,\ N-q\ \text{prime}\}+CN^{1/2}L\Bigr)\le C\eta\,\fS(N)N .
+\end{equation}
+With Lemma~\ref{lem:Hplus}, $H_{K_-}(N)=\fS(N)N+O(\eta^{1/40}\fS(N)N)$. Now apply
+\eqref{eq:G1} with $K=K_-$, together with \eqref{eq:VN} and $|C(N)|\le\sum_{n<N}\Lambda(n)\le2N$:
+\[
+R(N)=\fS(N)N-\fS(N)C(N)-Z(N;K_-)+O\bigl(\eta^{1/40}\fS(N)N\bigr),
+\]
+with an absolute implied constant, for $N\ge N_1(\eta)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:goldbach}]
+Since $\mu\le\mu^2$, Lemma~\ref{lem:BV} with $d=1$ gives
+$C(N)\le\Psi_1(N-1)=\cA(N)N+O(N/L)$. By \eqref{eq:Delta} and \eqref{eq:FE},
+$|Z(N;K)|\le\log K\cdot E_K(N)\le\frac\delta2\fS(N)N$. Insert both in
+Theorem~\ref{thm:goldbach} and enlarge $N_1(\eta)$ so that the term $O(\fS(N)N/L)$ is at most
+$C_1\eta^{1/40}\fS(N)N$.
+\end{proof}
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\begin{remark}
+Propositions~\ref{prop:shiu}, \ref{prop:friable} and~\ref{prop:div} and Lemma~\ref{lem:sieve}
+are stated for a general odd $D$ prime to $N$, with the factor $\fS(N)\vt(D)$. The proof of
+Theorem~\ref{thm:main} uses them with $D$ a product of prime factors of $m$.
+Proposition~\ref{prop:div} with $z=\rho=2$ bounds the number of squarefree $n\le B$ prime to
+$N$ with $N-Dn$ prime and a divisor in $(y,2y]$ by $C\fS(N)\vt(D)BL^{-1-E}$. The method does not give the
+further factor $(\log L)^{-3/2}$ of \cite{Ford08}.
+\end{remark}
+
+\begin{remark}
+Adding \eqref{eq:primeterms} to Theorem~\ref{thm:main},
+\[
+\sum_{\substack{m<N\\ \mu^2(m)=1}}\Lambda(N-m)\,\bigl|D_\eta(m;N)\bigr|\le\bigl(C_0\eta^{1/40}+C\eta\bigr)\fS(N)N
+\]
+for $\eta\in(0,\eta_0]$ and even $N\ge N_0(\eta)$.
+\end{remark}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:main} uses no ineffective estimate, and it gives $\eta_0=10^{-7}$.
+We did not compute $C_0$ or $N_0(\eta)$.
+\end{remark}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{Ao}
+M.~Aoki, \emph{A single fixed-endpoint M\"obius input for the Goldbach reduction}, preprint,
+revision R11 of 5 November 2026, doi:10.5281/zenodo.24094000.
+
+\bibitem{Aq1}
+W.~Aquila, \emph{Fractional moments of the sharp M\"obius divisor sum on integers and reflected
+primes}, preprint, Hexagon 2611.01098, 26 November 2026.
+
+\bibitem{Aq2}
+W.~Aquila, \emph{M\"obius and Liouville on prime complements in arithmetic progressions},
+preprint, Hexagon 2612.00985v2, 19 December 2026.
+
+\bibitem{BDT}
+R.~de la Bret\`eche, F.~Dress and G.~Tenenbaum, \emph{Remarques sur une somme li\'ee \`a la
+fonction de M\"obius}, Mathematika \textbf{66} (2020), 416--421.
+
+\bibitem{Can}
+M.~Cantarini, \emph{Averages in the Elliott--Halberstam problem twisted by the M\"obius function
+with Sobolev and H\"older--Zygmund weights}, preprint, arXiv:2607.09110v2, 2026.
+
+\bibitem{Da}
+H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Grad.
+Texts in Math. 74, Springer, New York, 2000.
+
+\bibitem{DIT}
+F.~Dress, H.~Iwaniec and G.~Tenenbaum, \emph{Sur une somme li\'ee \`a la fonction de M\"obius},
+J. reine angew. Math. \textbf{340} (1983), 53--58.
+
+\bibitem{Erd}
+P.~Erd\H{o}s, \emph{An asymptotic inequality in the theory of numbers} (Russian), Vestnik
+Leningrad. Univ. \textbf{15} (1960), no.~13, 41--49.
+
+\bibitem{Ford08}
+K.~Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math.
+(2) \textbf{168} (2008), 367--433.
+
+\bibitem{FI78}
+J.~Friedlander and H.~Iwaniec, \emph{On Bombieri's asymptotic sieve}, Ann. Scuola Norm. Sup. Pisa
+Cl. Sci. (4) \textbf{5} (1978), 719--756.
+
+\bibitem{HL}
+J.-J.~Huang and H.~Li, \emph{On the connection between the Goldbach conjecture and the
+Elliott--Halberstam conjecture}, in: Combinatorial and Additive Number Theory IV, Springer Proc.
+Math. Stat. 347, Springer, Cham, 2021, 323--346. Page references are to arXiv:2005.03811v2.
+
+\bibitem{Hug}
+S.~D.~Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, preprint,
+arXiv:2612.15815, 2026.
+
+\bibitem{Kou}
+D.~Koukoulopoulos, \emph{Divisors of shifted primes}, Int. Math. Res. Not. IMRN \textbf{2010},
+no.~24, 4585--4627. Numbering as in arXiv:0905.0163v3.
+
+\bibitem{Lee26}
+Y.~Lee, \emph{A fixed-class M\"obius-weighted estimate and a residual relation in the Huang--Li
+Goldbach reduction}, preprint, 2026.
+
+\bibitem{Lic}
+J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, preprint,
+arXiv:2611.28392, 2026.
+
+\bibitem{LWW}
+G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, preprint,
+arXiv:2610.20242, 2026.
+
+\bibitem{MV07}
+H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Stud. Adv. Math. 97, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{Moya}
+R.~Moya, \emph{A moving-cut correction to the Huang--Li conditional Goldbach argument:
+consequences for diagonal M\"obius-twisted Elliott--Halberstam hypotheses}, preprint, 2026,
+doi:10.5281/zenodo.21939906.
+
+\bibitem{MuV}
+M.~Ram Murty and A.~Vatwani, \emph{Twin primes and the parity problem}, J. Number Theory
+\textbf{180} (2017), 643--659.
+
+\bibitem{Pan}
+C.~D.~Pan, \emph{A new attempt on Goldbach conjecture}, Chinese Ann. Math. \textbf{3} (1982),
+555--560.
+
+\bibitem{Sh1}
+Y.~Shmalo, \emph{A central divisor estimate and a criterion for twin primes}, preprint, December
+2026, doi:10.5281/zenodo.25154155.
+
+\bibitem{Sh2}
+Y.~Shmalo, \emph{Central divisor sums and a square root criterion for prime pairs}, preprint,
+December 2026, doi:10.5281/zenodo.25156426.
+
+\bibitem{Shiu}
+P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J. reine angew. Math.
+\textbf{313} (1980), 161--170.
+
+\bibitem{Wa}
+M.~Wakid, \emph{Central M\"obius divisor sums and the square-root transition in Goldbach's
+problem}, preprint, version 2, December 2026, Hexagon 2612.04274v2, doi:10.5281/zenodo.25432384.
+
+\bibitem{Wa2}
+M.~Wakid, \emph{Signed composite correlations and the parity problem in binary Goldbach},
+preprint, December 2026, Hexagon 2612.07344v1, doi:10.5281/zenodo.25613509.
+
+\end{thebibliography}
+
+\end{document}

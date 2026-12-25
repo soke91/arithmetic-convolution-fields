@@ -1,0 +1,725 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\Tclip}{\mathcal{T}}
+\newcommand{\Vp}{\mathcal{V}}
+\newcommand{\Cclip}{C^{\mathrm{clip}}_{\eta}}
+\newcommand{\Pmin}{P^{-}}
+\newcommand{\Pmax}{P^{+}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\core}{\mathrm{core}}
+\newcommand{\gap}[1]{\textbf{[GAP: #1]}}
+
+\begin{document}
+
+\title{The negative part of a truncated M\"obius window along shifted primes}
+
+\author{Youngrok Lee}
+\address{Independent researcher, Republic of Korea \quad
+\href{https://orcid.org/0009-0005-0409-5267}{ORCID 0009-0005-0409-5267}}
+
+\date{Draft}
+
+\begin{abstract}
+For an even integer $N$ and $0<\eta<1/6$ let $K_\mp=N^{1/2\mp\eta}$ and
+$F_K(m)=\sum_{d\mid m}\mu(d)\bigl(\log\frac{m}{Kd}\bigr)_+$. We show that the negative part of
+$D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m)$, weighted by $\Lambda(N-m)$ and summed over squarefree $m<N$,
+is a vanishing proportion of $\Sg(N)N$ in the iterated limit $N\to\infty$, then $\eta\downarrow0$,
+for every even $N$. The proof splits $m$ according to its largest and least prime factors. On the
+balanced part the negative part of $D_\eta$ is bounded by a clipped band certificate, and the
+certificate is controlled slice by slice in the least prime by a Cauchy--Schwarz inequality between
+a support mass and a quadratic moment.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Let $N$ be even and large, $L=\log N$, and fix $\eta\in(0,1/6)$. Put
+\[
+K_-=N^{1/2-\eta},\qquad K_+=N^{1/2+\eta},\qquad K_-K_+=N .
+\]
+For $K\ge1$ and a positive integer $m$ let
+\begin{equation}\label{eq:FK}
+F_K(m)=\sum_{d\mid m}\mu(d)\Bigl(\log\frac{m}{Kd}\Bigr)_+ ,
+\qquad
+D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m),
+\end{equation}
+where $x_+=\max(x,0)$, and write $x_-=\max(-x,0)$. The weight $F_K$ is the usual truncated
+M\"obius approximation to the von Mangoldt function at level $m/K$, and $D_\eta(m;N)$ is the
+difference of two such truncations at the reflected levels $K_-$ and $K_+$. Let
+\[
+\Sg(N)=2C_2\prod_{\substack{r\mid N\\ r>2}}\frac{r-1}{r-2},\qquad
+C_2=\prod_{r>2}\Bigl(1-\frac{1}{(r-1)^2}\Bigr),
+\]
+the products being over primes. The quantity studied here is
+\begin{equation}\label{eq:X}
+X_\eta(N)=\frac{1}{\Sg(N)N}\sum_{\substack{m<N\\ \mu^2(m)=1}}\Lambda(N-m)\,\bigl(D_\eta(m;N)\bigr)_- .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$ there is $\eta_0(\varepsilon)>0$ such that for every
+$\eta\in(0,\eta_0(\varepsilon)]$ there is $N_0(\eta,\varepsilon)$ with
+\[
+X_\eta(N)\le\varepsilon\qquad\text{for every even } N\ge N_0(\eta,\varepsilon).
+\]
+Equivalently,
+\begin{equation}\label{eq:main}
+\limsup_{\eta\downarrow0}\ \limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ X_\eta(N)=0 .
+\end{equation}
+\end{theorem}
+
+The order of the quantifiers is $\varepsilon$, then $\eta$, then $N$. The parameter $\eta$ is fixed
+before $N\to\infty$, and nothing is asserted for a choice $\eta=\eta(N)$ that varies with $N$. The
+statement holds for all even $N$; no restriction to a subfamily is needed. Theorem~\ref{thm:main}
+is an upper bound only: no lower bound for $X_\eta(N)$ is proved, and none of the auxiliary
+quantities below is bounded from below.
+
+The thresholds $\eta_0(\varepsilon)$ and $N_0(\eta,\varepsilon)$ are not effective. Three of the
+inputs (Propositions~\ref{prop:small}, \ref{prop:kappa} and \ref{prop:support}) rest on
+Siegel--Walfisz type estimates, and no effective substitute is given here.
+
+\subsection*{Motivation}
+Positivity arguments for the weighted Goldbach sum $\sum_{n<N}\Lambda(n)\Lambda(N-n)$ in which a
+weight of the form $D_\eta(m;N)$ is placed on the complementary variable lead to the question of
+how much negative mass that weight carries along $N-m$ prime. Theorem~\ref{thm:main} answers this
+question in the iterated limit. Such an argument also needs an estimate for a discrepancy of
+$\Lambda(n)\mu(N-n)$ in residue classes modulo $k<N^{1/2-\eta}$ at the fixed endpoint $N$; that
+estimate is not proved here, and nothing is claimed about Goldbach's problem.
+
+\subsection*{Structure of the proof}
+By Lemma~\ref{lem:window} below, $(D_\eta(m;N))_-=0$ when $\omega(m)\le1$. For squarefree $m$ with
+$\omega(m)\ge2$ write $P=\Pmax(m)$ and $p=\Pmin(m)$. Exactly one of the following holds:
+\begin{enumerate}
+\item $P>K_+$;
+\item $P\le K_+$ and $m/P<K_-$;
+\item $P\le K_+$ and $m/P\ge K_-$ (the \emph{core}).
+\end{enumerate}
+On class (1) the negative part vanishes identically (Lemma~\ref{lem:largeP}). Class (2) contributes
+$O(\Sg(N)N/L)$ at fixed $\eta$ (Theorem~\ref{thm:LP}); the proof is a two-form upper sieve with a
+free coefficient. On the core, $(D_\eta)_-$ is bounded by the clipped certificate $\Cclip(m)$ of
+Section~\ref{sec:core}, and the certificate sum is split by the size of the least prime $p$ into
+three ranges: $p\le P_{12}=\exp(L/(\log L)^{12})$, $P_{12}<p\le N^{t_\eta}$ with
+$t_\eta=\log4/\log(1/\eta)$, and $p>N^{t_\eta}$. The large range is elementary
+(Proposition~\ref{prop:tail}). The middle range is reduced, by a per-slice Cauchy--Schwarz
+inequality, to a sum over $p$ of the square root of a product of a normalised support mass and a
+normalised quadratic moment (Proposition~\ref{prop:CR}).
+
+\subsection*{Status of this draft}
+Sections~\ref{sec:window}--\ref{sec:proof} are complete except for three propositions, whose
+statements are given in full and whose proofs are long; they are marked in the text.
+
+%======================================================================
+\section{Notation and the window formula}\label{sec:window}
+%======================================================================
+
+Throughout, $N$ is even, $L=\log N$, $W=\log L$, and $\eta\in(0,1/6)$. Letters $p,q,r,\varrho$
+denote primes. For $n\ge1$ and real $y$ put
+\[
+M(n,y)=\sum_{\substack{d\mid n\\ d\le y}}\mu(d),
+\]
+so $M(n,y)=0$ for $y<1$, and $M(n,y)=\sum_{d\mid n}\mu(d)=0$ for $y\ge n>1$. For $n>1$ we write
+$\Pmin(n)$ and $\Pmax(n)$ for the least and largest prime factors of $n$; $\tau$ is the divisor
+function and $\omega(n)$ the number of prime factors of $n$.
+
+\begin{lemma}\label{lem:window}
+Let $m>1$ be squarefree. Then
+\begin{equation}\label{eq:window}
+D_\eta(m;N)=-\mu(m)\int_{K_-}^{K_+}M(m,s)\,\frac{ds}{s}.
+\end{equation}
+Moreover $D_\eta(1;N)=0$; for a prime $q$, $D_\eta(q;N)=(\log\frac{q}{K_-})_+-(\log\frac{q}{K_+})_+\ge0$;
+and for every squarefree $m$,
+\begin{equation}\label{eq:divbound}
+|D_\eta(m;N)|\le 2\eta L\,\tau(m).
+\end{equation}
+In particular $(D_\eta(m;N))_-=0$ whenever $\omega(m)\le1$.
+\end{lemma}
+
+\begin{proof}
+For $d\mid m$ and $K\ge1$, $(\log\frac{m}{Kd})_+=\int_K^{\infty}\mathbf 1_{\{s<m/d\}}\frac{ds}{s}$.
+Hence
+\[
+D_\eta(m;N)=\sum_{d\mid m}\mu(d)\int_{K_-}^{K_+}\mathbf 1_{\{s<m/d\}}\frac{ds}{s}
+=\int_{K_-}^{K_+}\sum_{\substack{d\mid m\\ d<m/s}}\mu(d)\,\frac{ds}{s}.
+\]
+Writing $d=m/e$ and using $\mu(m/e)=\mu(m)\mu(e)$ for squarefree $m$,
+\[
+\sum_{\substack{d\mid m\\ d<m/s}}\mu(d)=\mu(m)\sum_{\substack{e\mid m\\ e>s}}\mu(e)
+=-\mu(m)M(m,s),
+\]
+since $\sum_{e\mid m}\mu(e)=0$ for $m>1$. This is \eqref{eq:window}. For $m=1$ every term of $F_K(1)$
+is $(\log(1/K))_+=0$. For $m=q$ prime the divisor $d=q$ contributes $(\log(1/K))_+=0$, which gives
+the stated value; it is non-negative because $K_-<K_+$. Finally each bracket
+$(\log\frac{m}{K_-d})_+-(\log\frac{m}{K_+d})_+$ lies in $[0,\log(K_+/K_-)]=[0,2\eta L]$, which
+gives \eqref{eq:divbound}.
+\end{proof}
+
+\begin{lemma}\label{lem:largeP}
+Let $m$ be squarefree with $1<m<N$ and $P=\Pmax(m)>K_+$. Then $(D_\eta(m;N))_-=0$.
+\end{lemma}
+
+\begin{proof}
+If $m=P$ this is Lemma~\ref{lem:window}. Otherwise $w=m/P>1$ and $w<N/K_+=K_-$. For
+$s\in[K_-,K_+]$ a divisor of $m$ that is at most $s$ cannot be divisible by $P>K_+\ge s$, so
+$M(m,s)=M(w,s)$, and $M(w,s)=0$ because $s\ge K_->w>1$. By \eqref{eq:window}, $D_\eta(m;N)=0$.
+\end{proof}
+
+%======================================================================
+\section{Two upper sieve bounds}\label{sec:sieve}
+%======================================================================
+
+Both bounds are applications of the general upper bound sieve and of the prime $k$-tuple upper
+bound in Ford's notes~\cite{Ford23}. We use the notation of~\cite[\S1--\S2]{Ford23}: a sieve
+problem with density $g$ and remainders $r_d$ satisfying the conditions (g) and (r), the product
+$V(z)=\prod_{p<z}(1-g(p))$, and the condition $(\Omega_0)$: $g(p)\le\min(\kappa/p,1-\delta)$.
+
+\begin{lemma}\label{lem:twoform}
+Let $N$ be even, $Q$ odd with $(Q,N)=1$, and $2\le Y\le N/Q$. Then
+\[
+\#\{n\le Y:\ n \text{ and } N-Qn \text{ both prime}\}\ \ll\ \frac{Y}{(\log Y)^2}\,\Sg(N)\,\frac{Q}{\varphi(Q)},
+\]
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+Apply~\cite[Theorem~2.5, pp.~19--21]{Ford23} with $k=2$ and the forms $a_1n+b_1=n$ and
+$a_2n+b_2=-Qn+N$. The coefficients are non-zero, $(a_j,b_j)=1$ because $(Q,N)=1$, and the forms are
+distinct. Let $\rho(p)$ be the number of solutions of $n(N-Qn)\equiv0\pmod p$. For $p=2$, $N$ is
+even and $Q$ odd, so $n(N-Qn)\equiv n^2\pmod 2$ and $\rho(2)=1$; for odd $p$, $\rho(p)\le2<p$.
+So the forms are admissible. Here $\Delta=|a_1a_2(a_1b_2-a_2b_1)|=QN$, and $\rho(p)=1$ for every
+$p\mid QN$: if $p\mid Q$ the second form is $\equiv N\not\equiv0$, and if $p\mid N$ both forms vanish
+exactly at $n\equiv0$. Ford's theorem gives the bound
+$\ll Y(\log Y)^{-2}\prod_{p\mid QN}(1-1/p)^{-1}$ with a constant depending on $k=2$ only, hence
+absolute and uniform in $Q$, $N$ and $Y$. Finally
+\[
+\prod_{p\mid QN}\frac{p}{p-1}=\frac{Q}{\varphi(Q)}\cdot 2\prod_{\substack{p\mid N\\ p>2}}\frac{p}{p-1}
+\le\frac{Q}{\varphi(Q)}\cdot 2\prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2}=\frac{Q}{\varphi(Q)}\,\frac{\Sg(N)}{C_2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:rough}
+Let $N$ be even and large, let $k=1$ or $k$ a prime with $k\le N^{1/2-\varepsilon'}$ for a fixed
+$\varepsilon'\in(0,1/2)$, and let $2\le Z\le N^{1/40}$. Then
+\begin{equation}\label{eq:rough}
+\sum_{\substack{v<N/k\\ \Pmin(v)>Z}}\Lambda(N-kv)\ \ll_{\varepsilon'}\ \frac{\Sg(N)N}{k\log Z}+N^{1/2}L^2 .
+\end{equation}
+Here $\Pmin(1)=+\infty$ by convention.
+\end{lemma}
+
+\begin{proof}
+If $k$ is a prime dividing $N$, then $\Lambda(N-kv)\ne0$ forces $N-kv$ to be a power of $k$; each
+power occurs for at most one $v$, and the left side is at most $\sum_{k^j\le N}\log k\le L$. Assume
+now $k\nmid N$ (this includes $k=1$), and put $X=N/k\ge N^{1/2+\varepsilon'}$ and $w=X^{1/3}$, so
+that $Z\le N^{1/40}<w$.
+
+The terms with $N-kv$ a proper prime power number at most $2N^{1/2}$, and those with $N-kv\le w$
+number at most $w$; each contributes at most $L$. Every other $v$ with $\Lambda(N-kv)\ne0$ has
+$N-kv$ prime and larger than $w$, hence free of prime factors below $w$. Therefore the left side of
+\eqref{eq:rough} is at most $L\cdot S+3N^{1/2}L$, where
+\[
+S=\#\{v<X:\ \varrho\nmid v\ (\varrho<Z),\ \varrho\nmid N-kv\ (\varrho<w)\}.
+\]
+This is a sieve problem on $\mathcal A=\{1\le v<X\}$ with sifting limit $w$, in which for $\varrho<Z$
+the excluded classes are $v\equiv0$ and $v\equiv N\bar k\pmod\varrho$ (the latter only if
+$\varrho\nmid k$), and for $Z\le\varrho<w$ only the class $v\equiv N\bar k$ (if $\varrho\nmid k$).
+With $\nu(\varrho)$ the number of excluded classes and $g(\varrho)=\nu(\varrho)/\varrho$ one has
+\[
+\nu(\varrho)=2\ (\varrho<Z,\ \varrho\nmid kN),\qquad \nu(\varrho)=1\ (\varrho<Z,\ \varrho\mid kN),\qquad
+\nu(\varrho)\le1\ (Z\le\varrho<w),
+\]
+because the two classes coincide exactly when $\varrho\mid N$. In particular $\nu(2)=1$ since $N$
+is even, so $(\Omega_0)$ holds with $\kappa=2$ and $\delta=1/3$, and $|r_d|\le\nu(d)\le2^{\omega(d)}$.
+By~\cite[Theorem~2.4, p.~18]{Ford23},
+\[
+S\ll XV(w)+\sum_{d\le w}2^{\omega(d)}\ll XV(w)+wL .
+\]
+Using $1-2/\varrho=(1-1/\varrho)^2(1-(\varrho-1)^{-2})\le(1-1/\varrho)^2$ for $\varrho\nmid kN$,
+$1-1/\varrho=(1-1/\varrho)^2\,\varrho/(\varrho-1)$ for $\varrho\mid N$, a factor at most $3$ for
+$\varrho=k$, and Mertens' product formula,
+\[
+V(w)\ll\prod_{\varrho<Z}\Bigl(1-\frac1\varrho\Bigr)^{2}\prod_{\substack{\varrho\mid N}}\frac{\varrho}{\varrho-1}
+\prod_{Z\le\varrho<w}\Bigl(1-\frac1\varrho\Bigr)
+\ll\frac{\Sg(N)}{\log Z\,\log w},
+\]
+where $\prod_{\varrho\mid N}\varrho/(\varrho-1)\le\Sg(N)/C_2$ as in Lemma~\ref{lem:twoform}. Since
+$\log w\ge L/6$, $L\cdot XV(w)\ll\Sg(N)N/(k\log Z)$, and $L\cdot wL\le N^{1/3}L^2$.
+\end{proof}
+
+%======================================================================
+\section{The unbalanced class}\label{sec:LP}
+%======================================================================
+
+\begin{lemma}\label{lem:mean}
+For $Y\ge1$, $\displaystyle\sum_{w\le Y}\mu^2(w)\frac{w}{\varphi(w)}\sigma_{-1}(w)\ll Y$, where
+$\sigma_{-1}(w)=\sum_{d\mid w}1/d$.
+\end{lemma}
+
+\begin{proof}
+For squarefree $w$,
+$\frac{w}{\varphi(w)}\sigma_{-1}(w)=\prod_{q\mid w}(1+\theta_q)$ with
+$\theta_q=\frac1{q-1}+\frac1q+\frac1{q(q-1)}\le\frac{3}{q-1}$. Let $f$ be the multiplicative function
+supported on squarefree integers with $f(q)=\theta_q$. Then the summand is $\sum_{e\mid w}f(e)$, and
+\[
+\sum_{w\le Y}\sum_{e\mid w}f(e)\le Y\sum_{e\le Y}\frac{f(e)}{e}\le Y\prod_q\Bigl(1+\frac{\theta_q}{q}\Bigr)\ll Y. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:shortwindow}
+Let $m=Pw$ be squarefree with $P=\Pmax(m)\le K_+$, $1<w<K_-$. Then
+\[
+|D_\eta(m;N)|\le\sum_{d\mid w}\Bigl(\log\frac{K_+}{Pd}\Bigr)_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $P\nmid w$, $M(m,s)=M(w,s)-M(w,s/P)$. For $s\in[K_-,K_+]$, $M(w,s)=0$ because $s\ge K_->w>1$.
+By \eqref{eq:window},
+\[
+|D_\eta(m;N)|=\Bigl|\int_{K_-/P}^{K_+/P}M(w,\sigma)\frac{d\sigma}{\sigma}\Bigr|
+\le\int_1^{K_+/P}|M(w,\sigma)|\frac{d\sigma}{\sigma}
+\le\sum_{d\mid w}\int_{d}^{K_+/P}\mathbf 1_{\{d\le K_+/P\}}\frac{d\sigma}{\sigma},
+\]
+using $M(w,\sigma)=0$ for $\sigma<1$ and $|M(w,\sigma)|\le\#\{d\mid w:d\le\sigma\}$.
+\end{proof}
+
+\begin{theorem}\label{thm:LP}
+For each fixed $\eta\in(0,1/2)$ there is an absolute constant $C$ such that
+\[
+\sum_{\substack{m<N,\ \mu^2(m)=1\\ m/\Pmax(m)<K_-}}\Lambda(N-m)\bigl(D_\eta(m;N)\bigr)_-
+\le C\,\frac{\Sg(N)N}{L}+O_\eta\bigl(N^{1-\eta}L^3\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $P=\Pmax(m)$ and $w=m/P$ (with $m=1$ contributing nothing).
+
+\emph{Small $m$.} By \eqref{eq:divbound}, $\Lambda(N-m)\le L$ and $\sum_{m\le Y}\tau(m)\ll Y\log Y$,
+the terms with $m<N^{1-\eta}$ contribute $\ll\eta L^2N^{1-\eta}L\ll N^{1-\eta}L^3$.
+
+\emph{Exceptional $m$.} If $N-m$ is a proper prime power, there are $\ll N^{1/2}$ such $m$, each
+contributing $\le 2\eta L^2\tau(m)=N^{o(1)}$. If $(m,N)>1$ and $N-m$ is prime, then a prime factor
+of $(m,N)$ divides $N-m$, so $N-m$ is a prime divisor of $N$; there are at most $\omega(N)$ such $m$,
+each contributing $N^{o(1)}$. Both totals are absorbed in the error term. From now on $m\ge N^{1-\eta}$,
+$(m,N)=1$, and $N-m$ is prime; in particular $m$ and $w$ are odd and $(w,N)=1$.
+
+\emph{The range of $P$.} From $m\ge N^{1-\eta}$ and $w<K_-$, $P>N^{1/2}$. If $P>K_+$ or $w=1$ then
+$(D_\eta)_-=0$ by Lemmas~\ref{lem:largeP} and~\ref{lem:window}. So $w>1$ and $N^{1/2}<P\le K_+$.
+
+\emph{The pointwise bound.} By Lemma~\ref{lem:shortwindow}, and since $m\mapsto(P,w)$ is injective,
+\[
+\sum_{m}\Lambda(N-m)(D_\eta)_-\le L\sum_{\substack{1<w<K_-\\ w\ \mathrm{odd},\ (w,N)=1}}\mu^2(w)
+\sum_{d\mid w}\ \sum_{\substack{N^{1/2}<P\le K_+/d\\ P,\ N-wP\ \mathrm{prime}}}\log\frac{K_+}{Pd}.
+\]
+
+\emph{The sieve step.} Fix $w$ and $d\mid w$ and put $Z=K_+/d$. Writing $\log(Z/P)=\int_P^Z dY/Y$,
+the inner sum equals $\int_{N^{1/2}}^{Z}A_w(Y)\,dY/Y$ with
+$A_w(Y)=\#\{N^{1/2}<P\le Y:\ P,\ N-wP\ \text{prime}\}$. Lemma~\ref{lem:twoform} applies with $Q=w$:
+$w$ is odd, $(w,N)=1$, and $Y\le Z\le K_+=N/K_-\le N/w$. Since $\log Y\ge L/2$ on the range,
+$A_w(Y)\ll Y L^{-2}\Sg(N)w/\varphi(w)$, and the inner sum is
+$\ll\Sg(N)L^{-2}\,\frac{w}{\varphi(w)}\,\frac{K_+}{d}$.
+
+\emph{The arithmetic sum.} Summing over $d\mid w$ and $w<K_-$ and using Lemma~\ref{lem:mean},
+\[
+\sum_m\Lambda(N-m)(D_\eta)_-\ll L\cdot\frac{\Sg(N)K_+}{L^2}\sum_{w<K_-}\mu^2(w)\frac{w}{\varphi(w)}\sigma_{-1}(w)
+\ll\frac{\Sg(N)K_+K_-}{L}=\frac{\Sg(N)N}{L}. \qedhere
+\]
+\end{proof}
+
+The bound is uniform in $\omega(m)$, and it is smaller than the scale $\Sg(N)N$ of
+Theorem~\ref{thm:main} by a power of $L$.
+
+%======================================================================
+\section{The core and the clipped certificate}\label{sec:core}
+%======================================================================
+
+For a prime $p$ put
+\[
+E_p=\min(p,N^{2\eta}),\qquad \ell_p=\log E_p\le2\eta L,\qquad t_p=\frac{\log p}{L},\qquad
+b_p=\frac{\ell_p}{\log p}=\min\Bigl(1,\frac{2\eta}{t_p}\Bigr),
+\]
+and for $0\le u\le\ell_p$
+\[
+y_u=\frac{K_-}{p}e^{u},\qquad z_u=\frac{K_+}{E_p}e^{u},\qquad
+B_u(v)=\sum_{\substack{e\mid v\\ y_u<e\le z_u}}\mu(e)=M(v,z_u)-M(v,y_u).
+\]
+Note $z_u/y_u=pN^{2\eta}/E_p>1$. For squarefree $m=pv$ with $p=\Pmin(m)$ and $v>1$ define the
+\emph{clipped certificate}
+\[
+\Cclip(pv)=\int_0^{\ell_p}\bigl(-\mu(v)B_u(v)\bigr)_+\,du .
+\]
+Let
+\[
+\Vp_p(N)=\{v:\ 1<v<N/p,\ \mu^2(pv)=1,\ \Pmin(v)>p\},\qquad
+\Vp^{\core}_p(N)=\{v\in\Vp_p(N):\ \Pmax(pv)\le K_+,\ pv/\Pmax(pv)\ge K_-\},
+\]
+and
+\[
+\Tclip_p=\sum_{v\in\Vp^{\core}_p(N)}\Lambda(N-pv)\,\Cclip(pv).
+\]
+
+\begin{lemma}\label{lem:band}
+Let $m=pv$ be squarefree with $p=\Pmin(m)$ and $v>1$. Then
+\[
+D_\eta(pv;N)=\mu(v)\int_0^{\ell_p}B_u(v)\,du ,\qquad
+\bigl(D_\eta(pv;N)\bigr)_-\le\Cclip(pv).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $p\nmid v$, $M(pv,s)=M(v,s)-M(v,s/p)$, and $\mu(pv)=-\mu(v)$. By \eqref{eq:window},
+\[
+D_\eta(pv;N)=\mu(v)\Bigl(\int_{A}M(v,s)\frac{ds}{s}-\int_{B}M(v,s)\frac{ds}{s}\Bigr),\qquad
+A=(K_-,K_+),\ B=(K_-/p,K_+/p).
+\]
+The common part cancels, and up to endpoints $A\setminus B=(K_+/E_p,K_+)$ and
+$B\setminus A=(K_-/p,K_-E_p/p)$: if $p\le N^{2\eta}$ then $E_p=p$ and the intervals overlap; if
+$p>N^{2\eta}$ then $E_p=N^{2\eta}=K_+/K_-$ and $A$, $B$ are disjoint. Both differences have
+logarithmic length $\ell_p$. The substitutions $s=z_u$ and $s=y_u$, $u\in(0,\ell_p)$, give the
+identity. For the inequality apply $(-\int f)_+\le\int(-f)_+$ to $f(u)=\mu(v)B_u(v)$.
+\end{proof}
+
+\begin{lemma}\label{lem:CS}
+For every prime $p$ and every even $N$,
+\[
+\Tclip_p\le S_p^{1/2}W_p^{1/2},
+\]
+where
+\[
+S_p=\int_0^{\ell_p}\sum_{v\in\Vp_p(N)}\Lambda(N-pv)\mathbf 1_{\{B_u(v)\ne0\}}\,du,\qquad
+W_p=\int_0^{\ell_p}\sum_{v\in\Vp^{\core}_p(N)}\Lambda(N-pv)B_u(v)^2\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+Pointwise $(-\mu(v)B_u(v))_+\le|B_u(v)|\mathbf 1_{\{B_u(v)\ne0\}}$. Apply the Cauchy--Schwarz
+inequality for the measure $\Lambda(N-pv)\,du$ on $[0,\ell_p]\times\Vp^{\core}_p(N)$, and enlarge the
+domain of the first factor from $\Vp^{\core}_p(N)$ to $\Vp_p(N)$.
+\end{proof}
+
+We normalise the two factors by
+\begin{equation}\label{eq:norm}
+S_p=\Sg(N)N\,\frac{\ell_p}{p}\,\bar\rho_p,\qquad r_p=(\log p)\,\bar\rho_p,\qquad
+W_p=\kappa_p\,\frac{\Sg(N)N}{p},
+\end{equation}
+which defines $\bar\rho_p$, $r_p$ and $\kappa_p$. Note $\ell_p\bar\rho_p=b_pr_p$. With this
+normalisation Lemma~\ref{lem:CS} reads
+\begin{equation}\label{eq:slice}
+\frac{\Tclip_p}{\Sg(N)N}\le\frac{\sqrt{\ell_p\bar\rho_p\kappa_p}}{p}=\frac{\sqrt{b_pr_p\kappa_p}}{p}.
+\end{equation}
+
+\begin{lemma}\label{lem:crude}
+There are absolute constants $C_0$ and $N_1$ such that $r_p\le C_0$ for every even $N\ge N_1$ and
+every prime $3\le p\le N^{1/40}$.
+\end{lemma}
+
+\begin{proof}
+Dropping the indicator, $S_p\le\ell_p\sum_{v<N/p,\ \Pmin(v)>p}\Lambda(N-pv)$. By
+Lemma~\ref{lem:rough} with $k=p$ and $Z=p$,
+$S_p\ll\ell_p\bigl(\Sg(N)N/(p\log p)+N^{1/2}L^2\bigr)$. Dividing by $\Sg(N)N\ell_p/(p\log p)$ and
+using $\Sg(N)\ge2C_2$ gives $r_p\ll1+pL^3N^{-1/2}\ll1$.
+\end{proof}
+
+%======================================================================
+\section{The three ranges of the least prime}\label{sec:ranges}
+%======================================================================
+
+Put
+\[
+P_{12}=\exp\bigl(L/W^{12}\bigr),\qquad t_\eta=\frac{\log4}{\log(1/\eta)},\qquad
+E=1-\frac{1+\log\log2}{\log2}=0.08607\ldots
+\]
+For $N$ large, $P_{12}<N^{t_\eta}$. We split $\sum_p\Tclip_p$ into $p\le P_{12}$,
+$P_{12}<p\le N^{t_\eta}$ and $p>N^{t_\eta}$, and write
+\[
+\Tclip^{\mathrm{small}}_\eta(N)=\sum_{p\le P_{12}}\Tclip_p,\qquad
+\Tclip^{\crit}_\eta(N)=\sum_{P_{12}<p\le N^{t_\eta}}\Tclip_p,\qquad
+\Tclip^{\mathrm{tail}}_\eta(N)=\sum_{p>N^{t_\eta}}\Tclip_p .
+\]
+
+\subsection{Large least prime}
+
+\begin{proposition}\label{prop:tail}
+There are absolute constants $C_1$ and $N_2$ such that for $0<t\le1/40$ and even $N\ge N_2$,
+\[
+\frac{1}{\Sg(N)N}\sum_{p\ge N^{t}}\Tclip_p\le C_1\frac{\eta\,2^{1/t}}{t}+C_1\,\eta\,2^{1/t}\frac{L^3}{N^{1/2}} .
+\]
+In particular, for $0<\eta\le4^{-40}$,
+\[
+\limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\frac{\Tclip^{\mathrm{tail}}_\eta(N)}{\Sg(N)N}\le\frac{C_1}{\log4}\sqrt\eta\,\log\frac1\eta .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $p\ge N^t$ and $v\in\Vp_p(N)$. Every prime factor of $v$ exceeds $p\ge N^t$ and $v<N$, so
+$\omega(v)<1/t$. Since $|B_u(v)|\le\tau(v)=2^{\omega(v)}$ and $\ell_p\le2\eta L$,
+$\Cclip(pv)\le2\eta L\,2^{1/t}$. The integers $m=pv$ are distinct, squarefree, less than $N$ and
+have $\Pmin(m)\ge N^t$, so
+\[
+\sum_{p\ge N^t}\Tclip_p\le2\eta L\,2^{1/t}\sum_{\substack{m<N\\ \Pmin(m)\ge N^t}}\Lambda(N-m)
+\ll\eta L\,2^{1/t}\Bigl(\frac{\Sg(N)N}{tL}+N^{1/2}L^2\Bigr)
+\]
+by Lemma~\ref{lem:rough} with $k=1$ and $Z=N^t$ (for $tL\le2$ the bound follows instead from
+Chebyshev's estimate after enlarging the constant). Divide by $\Sg(N)N\ge2C_2N$. For the second
+statement take $t=t_\eta$; $t_\eta\le1/40$ is equivalent to $\eta\le4^{-40}$, and
+$2^{1/t_\eta}=\eta^{-1/2}$, so $\eta2^{1/t_\eta}/t_\eta=\sqrt\eta\log(1/\eta)/\log4$.
+\end{proof}
+
+\subsection{Small least prime}
+
+\begin{proposition}\label{prop:small}
+Fix $\eta\in(0,1/6)$. Then $\Tclip^{\mathrm{small}}_\eta(N)=o(\Sg(N)N)$ as $N\to\infty$ through
+even integers.
+\end{proposition}
+
+\gap{proof not written out in this draft. The range $p\le P_{12}$ is split at $\exp(L^{1/20})$.
+Below it a separate argument gives clipped control through $\exp(L^{\alpha})$ for fixed small
+$\alpha$. On $I=(\exp(L^{1/20}),P_{12}]$ the slice inequality \eqref{eq:slice} is used with the
+pointwise moment bound $\kappa_p\ll_\eta1$, valid for $\exp(L^{1/20})\le p\le N^{\gamma(\eta)}$, and
+with a support bound for $r_p$ on $I$. Summed over $p\in I$ these give, with $V=\log P_{12}$,
+$z=L/W^{10}$ and $K=\lceil4\log L/\log\log L\rceil$,
+$\Tclip_I/(\Sg(N)N)\ll_\eta\sqrt{V/z}+\sqrt K(V/L)^{E/2}+\sqrt{V/L}\,(1+\sqrt{\log(z/V)})+N^{-1/6}W$,
+which is $\ll W^{-1}+W^{(1-12E)/2}(\log W)^{-1/2}+W^{-6}\sqrt{\log W}$ and tends to $0$ because
+$12E>1$. The support bound rests on a ratio-window localisation of the band support, with the
+divisor-in-an-interval densities of~\cite{Ford08,Ford19}. The moment bound comes from a quadratic
+transfer whose remainder uses a Siegel--Walfisz step and the Perron formula and Type~I/II estimates
+of~\cite{Kou19}. Both bounds are ineffective.}
+
+\subsection{The critical range}
+
+The two inputs on the critical range are a bound for the quadratic moment and a bound for the
+support mass.
+
+\begin{proposition}\label{prop:kappa}
+There are an absolute constant $C^*$ and an absolute $\eta_1>0$ such that for every
+$\eta\in(0,\eta_1]$ and every even $N\ge N_3(\eta)$,
+\[
+\kappa_p\le C^*\,b_p=C^*\min\Bigl(1,\frac{2\eta}{t_p}\Bigr)\qquad\text{for every prime } P_{12}<p\le N^{t_\eta}.
+\]
+\end{proposition}
+
+\gap{proof not written out in this draft. The range is split at $N^{c^*\eta}$ with an absolute
+$c^*>0$; the two parts overlap and cover $(P_{12},N^{t_\eta}]$, since $c^*\eta<t_\eta$ for small
+$\eta$. On the lower part $b_p=1$, and $\kappa_p\le C_{\mathrm{low}}$ follows from the quadratic
+transfer that also gives the moment bound of Proposition~\ref{prop:small}. On the upper part
+$\kappa_p$ is compared with an unweighted strip moment $\kappa^0_p=p\,\mathfrak F_p/N$ by a
+transfer $\kappa_p\le C_0'\kappa^0_p+O_{\eta,D}(L^{-D})$. The strip moment is bounded by $C_1'b_p$
+through a uniform spatial profile of the band, a renewal argument for the covariance of the two
+cutoffs, and a four-class convolution closure. Siegel--Walfisz enters the transfer. The constant
+$C^*$ is absolute; the threshold $N_3(\eta)$ is ineffective.}
+
+\begin{proposition}\label{prop:support}
+There are absolute constants $C_7$ and $t_0>0$, and for each $M\ge2$ a number $\eta_3(M)>0$, such
+that for every $\eta\in(0,\eta_3(M)]$, every even $N\ge N_4(\eta,M)$ and every prime
+$P_{12}<p\le N^{M\eta}$,
+\[
+r_p\le C_7\,t_p^{E/2}.
+\]
+\end{proposition}
+
+\gap{proof not written out in this draft. The proof localises the support of $B_u(v)$ at the
+cutoff $Z_p=N^{\sqrt{t_p}}$. Its ingredients are a pre-removal of the cofactors carrying a divisor
+in a ratio window; a lattice-remainder bound summed over the long blocks; a multiplicity-safe
+localisation transfer based on Koukoulopoulos's hereditary-weight lemma~\cite[Lemma~2.2, p.~6]{Kou10}
+and~\cite[Corollary~13.4]{Kou19}; Ford's rough-integer divisor-interval bounds~\cite[Theorem~1 and
+Lemma~3.1]{Ford19}; and a rough--friable level-of-distribution estimate. That estimate uses Saias's unsigned bound
+$\Theta(x,y,z)\le c\Psi(x,y)/\log z$~\cite[Th\'eor\`eme~5, p.~354]{Saias95}, with his
+Th\'eor\`eme~7 and (1.9)~\cite[pp.~355--356]{Saias95} and the friable asymptotic
+of~\cite[Theorem~1.1]{HT93} to read its error term. It also uses the Bombieri--Vinogradov theorem
+for multiplicative functions~\cite[Theorem~2.2, p.~4; Corollary~6.1, p.~15]{GS17}, and a
+Siegel--Walfisz argument for small conductors. The
+outcome is
+$r_p\le C_6\bigl[\sqrt{t_p}+K_pt_p^{E}+t_p(1+\tfrac12\log\frac1{t_p})\bigr]+N^{-1/3}$ with
+$K_p\ll\log(1/t_p)$, which is at most $C_7t_p^{E/2}$ for $t_p\le t_0$. The value
+$\eta_3(M)=\min(\eta_0,\eta_2(M),t_0/M)$ comes from the admissibility conditions of the
+localisation.}
+
+\begin{lemma}\label{lem:mertens}
+Let $0<a<b\le1$ and let $f:[a,b]\to[0,F]$ be monotone. Then
+\[
+\sum_{N^a<p\le N^b}\frac{f(t_p)}{p}=\int_a^b f(t)\frac{dt}{t}+O\Bigl(\frac{F}{aL}\Bigr),
+\]
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+By Mertens' theorem, $S(t)=\sum_{N^a<p\le N^t}1/p=\log(t/a)+R(t)$ with $R(a)=0$ and
+$|R(t)|\ll1/(aL)$ on $[a,b]$. Integrating by parts in the Stieltjes integral $\int_a^bf\,dS$, the
+error $\int_a^b f\,dR$ is at most $(f(a)+f(b)+\mathrm{Var}_{[a,b]}f)\sup|R|\le3F\sup|R|$.
+\end{proof}
+
+\begin{proposition}\label{prop:CR}
+$\displaystyle\limsup_{\eta\downarrow0}\ \limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ \frac{\Tclip^{\crit}_\eta(N)}{\Sg(N)N}=0 .$
+\end{proposition}
+
+\begin{proof}
+Fix $M\ge2$. Since $\eta\log(1/\eta)$ increases on $(0,1/e)$ and tends to $0$, there is
+$\eta_4(M)>0$ such that every $\eta\in(0,\eta_4(M)]$ satisfies
+\begin{equation}\label{eq:adm}
+\eta\le\eta_1,\qquad\eta\le\eta_3(M),\qquad\eta\le4^{-40},\qquad M\eta\le t_\eta ;
+\end{equation}
+the last condition is $M\eta\log(1/\eta)\le\log4$. Fix such an $\eta$ and let $N$ be large. By
+\eqref{eq:slice},
+\[
+\frac{\Tclip^{\crit}_\eta(N)}{\Sg(N)N}\le\Sigma_1+\Sigma_2,\qquad
+\Sigma_1=\sum_{P_{12}<p\le N^{M\eta}}\frac{\sqrt{b_pr_p\kappa_p}}{p},\qquad
+\Sigma_2=\sum_{N^{M\eta}<p\le N^{t_\eta}}\frac{\sqrt{b_pr_p\kappa_p}}{p}.
+\]
+
+\emph{The lower part.} By Propositions~\ref{prop:kappa} and~\ref{prop:support} and $b_p\le1$,
+$b_pr_p\kappa_p\le C^*C_7t_p^{E/2}$. Lemma~\ref{lem:mertens} with $a=W^{-12}$, $b=M\eta$ and
+$f(t)=t^{E/4}$ gives
+\[
+\Sigma_1\le\sqrt{C^*C_7}\Bigl(\int_0^{M\eta}t^{E/4-1}\,dt+O\bigl(W^{12}L^{-1}\bigr)\Bigr)
+=\frac4E\sqrt{C^*C_7}\,(M\eta)^{E/4}+o(1).
+\]
+
+\emph{The upper part.} Here $t_p>M\eta\ge2\eta$, so $b_p=2\eta/t_p$. Since $t_\eta\le1/40$,
+Lemma~\ref{lem:crude} gives $r_p\le C_0$, and Proposition~\ref{prop:kappa} gives
+$\kappa_p\le C^*b_p$. Hence $\sqrt{b_pr_p\kappa_p}\le\sqrt{C_0C^*}\,b_p$, and
+Lemma~\ref{lem:mertens} with $f(t)=2\eta/t$ gives
+\[
+\Sigma_2\le\sqrt{C_0C^*}\Bigl(2\eta\int_{M\eta}^{t_\eta}\frac{dt}{t^2}+o(1)\Bigr)\le\frac{2\sqrt{C_0C^*}}{M}+o(1).
+\]
+
+\emph{The limits.} For each $\eta\in(0,\eta_4(M)]$,
+\[
+\limsup_{N\to\infty}\frac{\Tclip^{\crit}_\eta(N)}{\Sg(N)N}\le\frac4E\sqrt{C^*C_7}\,(M\eta)^{E/4}+\frac{2\sqrt{C_0C^*}}{M}.
+\]
+Letting $\eta\downarrow0$ with $M$ fixed, the left side of the proposition is at most
+$2\sqrt{C_0C^*}/M$. That left side does not depend on $M$, and $C_0$ and $C^*$ are absolute, so it
+vanishes.
+\end{proof}
+
+The order of limits matters: $M$ is fixed before both limits and sent to infinity afterwards, and
+the constants $C_0$, $C^*$, $C_7$ do not depend on $\eta$.
+
+\begin{corollary}\label{cor:allp}
+$\displaystyle\limsup_{\eta\downarrow0}\ \limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ \frac{1}{\Sg(N)N}\sum_p\Tclip_p=0$,
+the sum being over all primes $p$.
+\end{corollary}
+
+\begin{proof}
+For $\eta\le4^{-40}$ and $N$ large, $\sum_p\Tclip_p=\Tclip^{\mathrm{small}}_\eta+\Tclip^{\crit}_\eta+\Tclip^{\mathrm{tail}}_\eta$.
+By Proposition~\ref{prop:small} the first term is $o(\Sg(N)N)$ at fixed $\eta$. By
+Proposition~\ref{prop:tail} the third has $\limsup_N$ at most $C_1\sqrt\eta\log(1/\eta)/\log4$,
+which tends to $0$ as $\eta\downarrow0$. The second is Proposition~\ref{prop:CR}. All terms are
+non-negative, and $\limsup$ is subadditive.
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+%======================================================================
+
+All terms of \eqref{eq:X} are non-negative, so we may bound them by class. By
+Lemma~\ref{lem:window}, squarefree $m$ with $\omega(m)\le1$ contribute nothing. Let $m$ be
+squarefree with $\omega(m)\ge2$, $P=\Pmax(m)$ and $p=\Pmin(m)$. The three conditions
+\[
+P>K_+;\qquad P\le K_+\ \text{and}\ m/P<K_-;\qquad P\le K_+\ \text{and}\ m/P\ge K_-
+\]
+are mutually exclusive and exhaustive. On the first class $(D_\eta)_-=0$ by Lemma~\ref{lem:largeP}.
+The second class is contained in the summation range of Theorem~\ref{thm:LP}, whose bound, divided
+by $\Sg(N)N$, is $O(1/L)+o_\eta(1)$. On the third class $m=pv$ with $v=m/p\in\Vp^{\core}_p(N)$, and
+Lemma~\ref{lem:band} gives $(D_\eta(m;N))_-\le\Cclip(pv)$. Summing over the third class and then over
+$p$,
+\[
+\sum_{m\ \mathrm{core}}\Lambda(N-m)\bigl(D_\eta(m;N)\bigr)_-\le\sum_p\Tclip_p .
+\]
+Hence, for $\eta\le4^{-40}$,
+\[
+\limsup_{N\to\infty}X_\eta(N)\le\limsup_{N\to\infty}\frac{1}{\Sg(N)N}\sum_p\Tclip_p ,
+\]
+and Corollary~\ref{cor:allp} gives \eqref{eq:main}. Unwinding the two limits gives the first form
+of the theorem.\qed
+
+The proof does not use a lower bound for $(D_\eta)_-$ or for $\Cclip$, and it uses no numerical
+computation. Since the sum over $p$ in Corollary~\ref{cor:allp} has no cutoff, no separate treatment
+of a fixed number of prime factors is needed.
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\begin{remark}
+The comparison $(D_\eta)_-\le\Cclip$ is one-sided. Theorem~\ref{thm:main} would follow from any
+other majorant of $(D_\eta)_-$ on the core with the same averaged behaviour. Nothing here
+quantifies the loss in Lemma~\ref{lem:band}.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:LP}, Lemma~\ref{lem:crude} and Proposition~\ref{prop:tail} are effective with
+absolute constants. Propositions~\ref{prop:small}, \ref{prop:kappa} and~\ref{prop:support} are not,
+and they are the source of the ineffectivity in Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{remark}[Points to check]
+A reader checking the argument may wish to begin with:
+\begin{enumerate}
+\item the identity of the two forms of $D_\eta$ in Lemma~\ref{lem:window}, including the M\"obius
+coefficients;
+\item the partition of squarefree $m$ with $\omega(m)\ge2$ in Section~\ref{sec:proof}, with the
+core taking the closed side of both inequalities;
+\item Lemma~\ref{lem:twoform} against~\cite[Theorem~2.5]{Ford23}: the coefficients $(1,0)$ and
+$(-Q,N)$, admissibility at $2$, $\Delta=QN$, and the dependence of the constant on $k$ alone;
+\item the normalisation \eqref{eq:slice}, which inserts only the definitions \eqref{eq:norm} into
+Lemma~\ref{lem:CS}, and in particular does not replace $\kappa_p$ by a crude bound;
+\item the order of limits in Proposition~\ref{prop:CR} and the simultaneous admissibility
+\eqref{eq:adm};
+\item Propositions~\ref{prop:small}, \ref{prop:kappa} and~\ref{prop:support}, whose proofs carry
+almost all of the analytic content.
+\end{enumerate}
+\end{remark}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{Ford08}
+K.~Ford, \emph{The distribution of integers with a divisor in a given interval},
+Ann. of Math. (2) \textbf{168} (2008), 367--433.
+
+\bibitem{Ford19}
+K.~Ford, \emph{Rough integers with a divisor in a given interval}, preprint (2019).
+
+\bibitem{Ford23}
+K.~Ford, \emph{Sieve methods lecture notes, Spring 2023}, University of Illinois at
+Urbana-Champaign.
+
+\bibitem{GS17}
+A.~Granville and X.~Shao, \emph{When does the Bombieri--Vinogradov theorem hold for a given
+multiplicative function?}, arXiv:1706.05710v1 (2017).
+
+\bibitem{HT93}
+A.~Hildebrand and G.~Tenenbaum, \emph{Integers without large prime factors},
+J. Th\'eor. Nombres Bordeaux \textbf{5} (1993), 411--484.
+
+\bibitem{Kou10}
+D.~Koukoulopoulos, \emph{Localized factorizations of integers}, arXiv:0809.1072v6.
+
+\bibitem{Kou19}
+D.~Koukoulopoulos, \emph{The distribution of prime numbers}, Graduate Studies in Mathematics
+\textbf{203}, American Mathematical Society, Providence, RI, 2019.
+
+\bibitem{Saias95}
+\'E.~Saias, \emph{Entiers sans grand ni petit facteur premier III}, Acta Arith. \textbf{71}
+(1995), 351--379.
+
+\end{thebibliography}
+
+\end{document}
