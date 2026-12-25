@@ -1,0 +1,1103 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{hypDS}{Hypothesis (DS)}
+\newtheorem*{hypRW}{Hypothesis (RW)}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\Pmin}{P^{-}}
+\newcommand{\Pmax}{P^{+}}
+\newcommand{\Vp}{\mathcal{V}}
+\newcommand{\Tclip}{\mathcal{T}}
+\newcommand{\Bst}{B^{*}}
+\newcommand{\Mst}{M^{*}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+
+\title[A truncated M\"obius window along shifted primes on short intervals]{The negative part of a truncated M\"obius window along shifted primes on short intervals}
+
+\author{Youngrok Lee}
+\address{Independent researcher, Republic of Korea. ORCID: \href{https://orcid.org/0009-0005-0409-5267}{0009-0005-0409-5267}}
+
+\subjclass[2020]{11N35 (primary); 11N25, 11N37, 11P32}
+\keywords{truncated M\"obius sums, shifted primes, short intervals, Selberg sieve, divisors in an interval, Goldbach problem}
+
+\begin{document}
+
+\begin{abstract}
+For an even integer $N$ and small $\eta>0$ let $K_\mp=N^{1/2\mp\eta}$, let $F_K(m)$ be the sum of
+$\mu(d)\bigl(\log\frac{m}{Kd}\bigr)_+$ over the divisors $d$ of $m$, and let
+$D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m)$. Fix
+$0<\xi\le1/100$ and put $Y=N^{21/40+\xi}$. We study the negative part of $D_\eta(m;N)$, weighted by
+$\Lambda(N-m)$ and summed over squarefree $m\in(Y,2Y]$. Under two hypotheses on integers with a divisor
+in a given interval along the shifted primes $N-Dn$, the sum is at most $\eps\Sg(N)Y$ for every even
+$N\ge N_0(\eta,\eps,\xi)$, as soon as $\eta\le\eta_0(\eps)$. Without any hypothesis we prove that the
+terms in which the least prime factor of $m$ exceeds $N^{\theta}$ contribute $O((\eta/\theta)\Sg(N)Y)$, and
+we bound the quadratic moment of the band sums in each class of the least prime factor by the expected
+order. The proofs use no information on primes in short intervals or in arithmetic progressions: the
+divisors of $m$ that enter are below $2N^{1/40+\xi+\eta}$, and the prime weight is majorised by a Selberg
+square of level $N^{1/20}$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Let $N$ be an even integer, $L=\log N$, and $0<\eta\le10^{-3}$. Put
+\[
+K_-=N^{1/2-\eta},\qquad K_+=N^{1/2+\eta}.
+\]
+For $K\ge1$ and an integer $m\ge1$ let
+\begin{equation}\label{eq:FK}
+F_K(m)=\sum_{d\mid m}\mu(d)\Bigl(\log\frac{m}{Kd}\Bigr)_+ ,
+\qquad
+D_\eta(m;N)=F_{K_-}(m)-F_{K_+}(m),
+\end{equation}
+where $x_+=\max(x,0)$; we also write $x_-=\max(-x,0)$. Let
+\[
+\Sg(N)=2C_2\prod_{\substack{\ell\mid N\\ \ell>2}}\frac{\ell-1}{\ell-2},\qquad
+C_2=\prod_{\ell>2}\Bigl(1-\frac{1}{(\ell-1)^2}\Bigr),
+\]
+the products being over primes. Fix $0<\xi\le1/100$, put $Y=N^{21/40+\xi}$, and let
+\begin{equation}\label{eq:Xi}
+\Xi_\eta(N)=\frac{1}{\Sg(N)\,Y}\sum_{\substack{Y<m\le2Y\\ \mu^2(m)=1}}\Lambda(N-m)\,\bigl(D_\eta(m;N)\bigr)_- .
+\end{equation}
+The weight $F_K$ is the truncated M\"obius approximation to the von Mangoldt function at level $m/K$,
+and $D_\eta(m;N)$ is the difference of two such truncations. The companion paper~\cite{Lee} treats the
+sum of $\Lambda(N-m)(D_\eta(m;N))_-$ over all squarefree $m<N$, normalised by $\Sg(N)N$. A bound
+$\eps\Sg(N)N$ for that sum gives nothing for $\Xi_\eta(N)$, because $N/Y=N^{19/40-\xi}$. The interval
+$(Y,2Y]$ with $Y$ of this size is the support of the minorant of the primes in Grimmelt's work on
+Goldbach numbers in short intervals~\cite[Lemma~5.1]{Gri}; the exponent $21/40$ comes from the theorem
+of Baker, Harman and Pintz~\cite{BHP} on primes in short intervals.
+
+\begin{theorem}\label{thm:main}
+Assume Hypotheses \textup{(DS)} and \textup{(RW)} stated below. Let $0<\xi\le1/100$. For every $\eps>0$ there is
+$\eta_0(\eps)\in(0,10^{-7}]$ such that for every $\eta\in(0,\eta_0(\eps)]$ there is $N_0(\eta,\eps,\xi)$
+with
+\[
+\Xi_\eta(N)\le\eps\qquad\text{for every even } N\ge N_0(\eta,\eps,\xi).
+\]
+Equivalently,
+\begin{equation}\label{eq:main}
+\limsup_{\eta\downarrow0}\ \limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ \Xi_\eta(N)=0 .
+\end{equation}
+\end{theorem}
+
+The order of the quantifiers is $\xi$, then $\eps$, then $\eta$, then $N$, and it is the same in every
+statement below. The parameter $\eta$ is fixed before $N\to\infty$; nothing is asserted for a choice
+$\eta=\eta(N)$ that varies with $N$. The threshold $N_0(\eta,\eps,\xi)$ is not claimed to be effective:
+it depends on the threshold in Hypothesis~(RW), about which nothing is assumed. Theorem~\ref{thm:main} is
+an upper bound; no lower bound for $\Xi_\eta(N)$ is proved.
+
+\subsection*{The hypotheses}
+For real numbers $x\ge1$ and $1\le y<z$ let $H(x,y,z)$ be the number of positive integers $n\le x$ that
+have a divisor $d$ with $y<d\le z$. For a positive integer $k$ let $\omega(k)$ be the number of prime
+factors of $k$ and
+\[
+\fM(k)=\prod_{\substack{\ell\mid k\\ \ell>2}}\frac{\ell}{\ell-2},
+\]
+the product being over primes. Let
+\[
+E=1-\frac{1+\log\log2}{\log2}=0.08607\ldots,
+\]
+and for a prime $p$ put $t_p=\log p/L$. We write $\Pmin(n)$ and $\Pmax(n)$ for the least and the largest
+prime factor of an integer $n>1$.
+
+\begin{hypDS}
+There is an absolute constant $C_{\mathrm{DS}}$ such that the following holds. Let $N$ be even, let
+$D\ge1$ be odd with $(D,N)=1$, and let $X\ge3$ satisfy $DX\le N/2$ and $D\le X^{1/10}$. Then, for all real
+$y,z$ with $100\le y\le\sqrt X$ and $2y\le z\le y^{2}$,
+\begin{multline*}
+\#\bigl\{m\le2X:\ N-Dm\ \text{is prime},\ d\mid m\ \text{for some}\ d\in(y,z]\bigr\}\\
+\le C_{\mathrm{DS}}\Bigl(\fM(ND)\,\frac{H(2X,y,z)}{\log X}+\frac{X}{(\log X)^{3}}+\omega(N)\Bigr).
+\end{multline*}
+\end{hypDS}
+
+\begin{hypRW}
+There is an absolute constant $C_{\mathrm{RW}}$ with the following property. Let $M\ge2$,
+$0<\xi\le1/100$ and $0<\eta\le10^{-7}/M$. There is $N_{\mathrm{RW}}(\xi,\eta,M)$ such that for every even
+$N\ge N_{\mathrm{RW}}(\xi,\eta,M)$, all primes $p<q$ with $(pq,N)=1$,
+\[
+\exp\bigl(L^{1/20}\bigr)<p\le N^{M\eta}\qquad\text{and}\qquad q\le N^{\sqrt{t_p}},
+\]
+and every real $t$ with $N^{1/40+\xi-\eta}/p\le t\le2N^{1/40+\xi+\eta}$, one has, with
+$X=N^{21/40+\xi}/(pq)$,
+\[
+\sum_{\substack{X<n\le2X,\ \mu^2(n)=1,\ \Pmin(n)>q\\ d\mid n\ \text{for some}\ d\in[t/q,\,t)}}\Lambda(N-pqn)
+\le C_{\mathrm{RW}}\,\Sg(N)\,X\Bigl(\log\frac{3}{t_p}\cdot\frac{(\log2q)^{E-1}}{L^{E}}+\frac1L\Bigr).
+\]
+\end{hypRW}
+
+Both hypotheses are upper bounds for the number of integers with a divisor in a given interval, counted
+along the shifted primes $N-Dn$. For a fixed integer $\lambda\ne0$, Ford~\cite[Theorem~6]{Ford08} bounds
+the number of primes $p\le x$ such that $p+\lambda$ has a divisor in $(y,z]$ by a constant depending on
+$\lambda$ times $H(x,y,z)/\log x$; Hypothesis~(DS) asks for the same bound along $N-Dm$, uniformly in $N$
+and $D$, with the factor $\fM(ND)$. In Hypothesis~(RW) the sum without the divisor condition is
+$\ll\Sg(N)X/\log q$ by Corollary~\ref{cor:rough} below, and $(\log2q/L)^{E}$ is an upper bound, with the
+exponent of~\cite[Theorem~1]{Ford08}, for the density of the integers that have a divisor in an interval
+of ratio $2q$ at a height that is a fixed power of $N$. Integers without small prime factors that have a divisor in a dyadic
+interval are counted in~\cite{Ford21}, without a condition on $N-Dn$. We know of no published proof of
+(DS) or of (RW), and none is given here.
+
+\subsection*{Results without hypotheses}
+For a prime $p$ put
+\begin{equation}\label{eq:Ep}
+E_p=\min(p,N^{2\eta}),\qquad \ell_p=\log E_p,\qquad b_p=\frac{\ell_p}{\log p}=\min\Bigl(1,\frac{2\eta}{t_p}\Bigr).
+\end{equation}
+The quadratic moment $W_{p,Y}$ of the band sums in the class of squarefree $m\in(Y,2Y]$ with least prime
+factor $p$ is defined in~\eqref{eq:SW} below.
+
+\begin{theorem}\label{thm:uncond}
+Let $0<\xi\le1/100$ and $0<\eta\le10^{-3}$. There are absolute constants $C_1,C_2$ and a number
+$N_1(\eta)$ such that the following hold for every even $N\ge N_1(\eta)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(D_\eta(m;N))_-=0$ for every integer $m\in(Y,2Y]$ with $\Pmin(m)>2Y/K_-=2N^{1/40+\xi+\eta}$.
+\item $W_{p,Y}\le C_1\,b_p\,\Sg(N)\,Y/p$ for every prime $p\le2Y/K_-$ with $p\nmid N$.
+\item For every real $\theta\ge2\eta$,
+\[
+\sum_{\substack{Y<m\le2Y,\ \mu^2(m)=1\\ \Pmin(m)>N^{\theta}}}\Lambda(N-m)\,\bigl(D_\eta(m;N)\bigr)_-
+\le C_2\,\frac{\eta}{\theta}\,\Sg(N)\,Y .
+\]
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:uncond} uses the sieve of Selberg for integers in arithmetic progressions,
+Mertens' theorem and a classical bound for $\sum_{d\le t}\mu(d)/d$. It uses nothing about primes in short
+intervals or in arithmetic progressions.
+
+\subsection*{What is not shown}
+Theorem~\ref{thm:main} bounds a negative part. It does not produce a minorant of the primes on $(Y,2Y]$
+with a positive mean value and the Fourier properties required in~\cite{Gri}, and this paper contains no
+statement about Goldbach numbers in short intervals. The weight $D_\eta(\,\cdot\,;N)$ and the window are
+attached to the same $N$; a version in which the cutoffs $K_\mp$ are frozen at a reference scale while
+$N$ varies in a short interval is not stated.
+
+\subsection*{Structure of the proof}
+By Lemma~\ref{lem:window},
+$D_\eta(m;N)=\int_{m/K_+}^{m/K_-}\Mst(m,\sigma)\,d\sigma/\sigma$ with
+$\Mst(m,\sigma)=\sum_{d\mid m,\,d<\sigma}\mu(d)$. For $m\in(Y,2Y]$ the range of $\sigma$ lies in
+$(N^{1/40+\xi-\eta},2N^{1/40+\xi+\eta}]$, so only divisors of $m$ below $2N^{1/40+\xi+\eta}$ enter. The
+range of $\sigma$ has logarithmic length $2\eta L$, and a mean square bound for $\Mst(m,\sigma)$ at each
+fixed $\sigma$ would give at best $\Xi_\eta(N)\ll\eta L$.
+
+\emph{The least prime factor.} Write $m=pv$ with $p=\Pmin(m)$. The contributions of the divisors $d$ and
+$pd$ of $m$ cancel on the common part of the ranges of $\sigma$ and $\sigma/p$, and $D_\eta(pv;N)$ becomes
+an integral over a range of logarithmic length $\ell_p$ of a band sum $\Bst_s(v)$ over the divisors of
+$v$ (Lemma~\ref{lem:slice}). If $p>2Y/K_-$ the band reduces to $d=1$ and $D_\eta(m;N)=2\eta L>0$.
+
+\emph{The density of rough integers.} The integers $v$ have no prime factor up to $p$. A Selberg square
+for this condition, a second Selberg square for the primality of $N-pv$, and a count of squarefree
+integers in progressions give the bound $b_p\Sg(N)Y/p$ for the quadratic moment of $\Bst_s(v)$
+(Proposition~\ref{prop:kappa}). The limiting quadratic form is
+$\sum\mu(d)\mu(e)/[d,e]$ over integers $d,e$ in an interval without prime factors up to $p$; it is bounded
+uniformly in $p$ and in the interval (Proposition~\ref{prop:RQ}). The sum of $b_p/p$ over $p\le N^{2\eta}$
+is $\log(2\eta L)+O(1)$, so a factor of order $\log L$ still has to be saved.
+
+\emph{The support of the band sum.} By the Cauchy--Schwarz inequality the class of $p$ contributes at most
+the geometric mean of the quadratic moment and of the mass of the support of $\Bst_s(v)$
+(Lemma~\ref{lem:CS}). If $\Bst_s(v)\ne0$ and $q=\Pmin(v)$, then $v/q$ has a divisor in one of two intervals
+of ratio $q$ (Lemma~\ref{lem:split}). For $p\le\exp(L^{1/20})$ Hypothesis~(DS) and Ford's theorem bound the
+mass of the support (Section~\ref{sec:small}); for $\exp(L^{1/20})<p\le N^{M\eta}$ Hypothesis~(RW) does
+(Section~\ref{sec:middle}); for $p>N^{M\eta}$ the sieve bound suffices and gives the term $C/M$
+(Section~\ref{sec:proof}).
+
+%======================================================================
+\section{The window in terms of small divisors}\label{sec:window}
+%======================================================================
+
+Throughout, $N$ is even, $L=\log N$, $0<\xi\le1/100$, $Y=N^{21/40+\xi}$ and $0<\eta\le10^{-3}$. The
+letters $p,q,\ell$ denote primes. We put $\Pmin(1)=+\infty$ and $\Pmax(1)=1$; $\tau$ is the divisor function and $\varphi$ is Euler's
+function. The letters
+$C,c$ denote positive absolute constants, which may differ from one occurrence to the next, and $f\ll g$
+means $|f|\le Cg$. ``For $N$ large'' means for $N\ge N_*$ with an absolute $N_*$; a dependence of a
+threshold on $\eta$, $\xi$ or $M$ is always written. For $n\ge1$ and real $\sigma$ let
+\[
+\Mst(n,\sigma)=\sum_{\substack{d\mid n\\ d<\sigma}}\mu(d),
+\]
+so $\Mst(n,\sigma)=0$ for $\sigma\le1$ and $\Mst(n,\sigma)=1$ for $1<\sigma\le\Pmin(n)$. In addition
+to~\eqref{eq:Ep} we put
+\begin{equation}\label{eq:Lam}
+\Lambda_p=\max(p,N^{2\eta}),\qquad\Delta=\frac{2Y}{K_-}=2N^{1/40+\xi+\eta},
+\end{equation}
+so that $E_p\Lambda_p=pN^{2\eta}$. For $N$ large, $\Delta\le N^{1/20}$ and $4Y\le N$.
+
+\begin{lemma}\label{lem:window}
+For every integer $m\ge1$,
+\begin{equation}\label{eq:window}
+D_\eta(m;N)=\int_{m/K_+}^{m/K_-}\Mst(m,\sigma)\,\frac{d\sigma}{\sigma},
+\qquad |D_\eta(m;N)|\le2\eta L\,\tau(m).
+\end{equation}
+If $m>K_+$ and $\Pmin(m)\ge m/K_-$, then $D_\eta(m;N)=2\eta L$.
+\end{lemma}
+
+\begin{proof}
+For $d\mid m$ and $K\ge1$ we have $(\log\frac{m}{Kd})_+=\int_K^\infty\one_{\{t<m/d\}}\,dt/t$. Hence
+\[
+D_\eta(m;N)=\sum_{d\mid m}\mu(d)\int_{K_-}^{K_+}\one_{\{d<m/t\}}\frac{dt}{t}
+=\int_{K_-}^{K_+}\Mst\Bigl(m,\frac mt\Bigr)\frac{dt}{t},
+\]
+and the substitution $\sigma=m/t$ gives the identity. Each integral
+$\int_{K_-}^{K_+}\one_{\{d<m/t\}}dt/t$ lies in $[0,2\eta L]$, which gives the inequality. If $m>K_+$, then
+$\sigma>1$ on the range of integration; if also $\Pmin(m)\ge m/K_-$, then $\sigma\le\Pmin(m)$ there, so
+$\Mst(m,\sigma)=1$ and the integral equals $\log(K_+/K_-)=2\eta L$.
+\end{proof}
+
+\begin{corollary}\label{cor:cert}
+If $m\in(Y,2Y]$ and $\Pmin(m)>\Delta$, then $D_\eta(m;N)=2\eta L$. In particular $(D_\eta(m;N))_-=0$ for
+such $m$, and for every prime $m\in(Y,2Y]$.
+\end{corollary}
+
+\begin{proof}
+We have $m>Y>K_+$, because $1/2+\eta<21/40$, and $m/K_-\le\Delta<\Pmin(m)$. A prime $m\in(Y,2Y]$ has
+$\Pmin(m)=m>\Delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:exc}
+Let $N$ be large.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The interval $[N-2Y,N)$ contains at most $3YN^{-1/2}+2L$ integers of the form $\ell^{j}$ with $\ell$
+prime and $j\ge2$.
+\item There are at most $3L^{2}$ integers $m<N$ with $(m,N)>1$ and $\Lambda(N-m)\ne0$.
+\item The terms of~\eqref{eq:Xi} with $(m,N)>1$, or with $N-m$ a prime power $\ell^{j}$, $j\ge2$, contribute
+at most $N^{-1/3}$ to $\Xi_\eta(N)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $j\ge2$ the number of integers $n$ with $n^{j}\in[N-2Y,N)$ is at most
+$N^{1/j}-(N-2Y)^{1/j}+1\le\frac{2Y}{j}(N/2)^{1/j-1}+1\le\frac{4Y}{j}N^{1/j-1}+1$. Summing over
+$2\le j\le L/\log2$ gives at most $2YN^{-1/2}+2LYN^{-2/3}+2L$.
+
+(ii) If a prime $\ell$ divides $(m,N)$ and $\Lambda(N-m)\ne0$, then $\ell\mid N-m$, so $N-m=\ell^{j}$. The
+number of pairs $(\ell,j)$ with $\ell\mid N$ and $\ell^{j}<N$ is at most $\omega(N)L/\log2\le3L^{2}$.
+
+(iii) Each term is at most $L\cdot2\eta L\,\tau(m)\le L^{2}N^{1/100}$ by~\eqref{eq:window}, and by (i)
+and (ii) there are at most $3YN^{-1/2}+2L+3L^{2}$ such terms. Since $\Sg(N)\ge1$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:slice}
+Let $p$ be a prime and $v\ge1$ an integer with $p\nmid v$. Put $s_v=\log(vE_p/K_+)$ and, for real $s$,
+\begin{equation}\label{eq:Bst}
+\Bst_s(v)=\sum_{\substack{d\mid v\\ e^{s}\le d<e^{s}\Lambda_p}}\mu(d).
+\end{equation}
+Then
+\begin{equation}\label{eq:slice}
+D_\eta(pv;N)=\int_{s_v-\ell_p}^{s_v}\Bst_s(v)\,ds .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The divisors of $pv$ are the numbers $d$ and $pd$ with $d\mid v$, and $\mu(pd)=-\mu(d)$. Hence
+$\Mst(pv,\sigma)=\Mst(v,\sigma)-\Mst(v,\sigma/p)$, and by~\eqref{eq:window}, with $a=pv/K_+$ and
+$b=pv/K_-=aN^{2\eta}$,
+\[
+D_\eta(pv;N)=\int_{a}^{b}\Mst(v,\sigma)\frac{d\sigma}{\sigma}-\int_{a/p}^{b/p}\Mst(v,\sigma)\frac{d\sigma}{\sigma}.
+\]
+If $p\le N^{2\eta}$, then $a\le b/p$, the two ranges share the part $[a,b/p)$, and
+\[
+D_\eta(pv;N)=\int_{b/p}^{b}\Mst(v,\sigma)\frac{d\sigma}{\sigma}-\int_{a/p}^{a}\Mst(v,\sigma)\frac{d\sigma}{\sigma}
+=\int_0^{\log p}\Bigl(\Mst\bigl(v,be^{-u}\bigr)-\Mst\bigl(v,ae^{-u}\bigr)\Bigr)\,du .
+\]
+The integrand is the sum of $\mu(d)$ over the divisors $d$ of $v$ with $ae^{-u}\le d<ae^{-u}N^{2\eta}$.
+Here $E_p=p$, $\ell_p=\log p$, $\Lambda_p=N^{2\eta}$ and $ae^{-u}=e^{s_v-u}$, which is~\eqref{eq:slice}.
+If $p>N^{2\eta}$, then $b/p<a$, and the substitutions $\sigma=be^{-u}$ and $\sigma=(b/p)e^{-u}$ with
+$0<u<2\eta L$ give
+\[
+D_\eta(pv;N)=\int_0^{2\eta L}\Bigl(\Mst\bigl(v,be^{-u}\bigr)-\Mst\bigl(v,(b/p)e^{-u}\bigr)\Bigr)\,du .
+\]
+The integrand is the sum of $\mu(d)$ over $d\mid v$ with $(b/p)e^{-u}\le d<(b/p)e^{-u}p$. Here
+$E_p=N^{2\eta}$, $\ell_p=2\eta L$, $\Lambda_p=p$ and $(b/p)e^{-u}=(vN^{2\eta}/K_+)e^{-u}=e^{s_v-u}$.
+\end{proof}
+
+\subsection*{Classes of the least prime factor}
+For a prime $p\nmid N$ let
+\begin{gather*}
+\Vp_{p,Y}=\{v\ge1:\ Y<pv\le2Y,\ \mu^2(pv)=1,\ \Pmin(v)>p\},\\
+\Tclip_{p,Y}=\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\,\bigl(D_\eta(pv;N)\bigr)_- ,
+\end{gather*}
+and
+\begin{equation}\label{eq:SW}
+S_{p,Y}=\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\int_{s_v-\ell_p}^{s_v}\one_{\{\Bst_s(v)\ne0\}}\,ds,\qquad
+W_{p,Y}=\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\int_{s_v-\ell_p}^{s_v}\Bst_s(v)^{2}\,ds .
+\end{equation}
+Every squarefree $m\in(Y,2Y]$ with $(m,N)=1$ is $pv$ for exactly one pair $(p,v)$ with $p\nmid N$ and
+$v\in\Vp_{p,Y}$, namely $p=\Pmin(m)$. Let
+\begin{equation}\label{eq:Ip}
+I_p=\Bigl[\log\frac{Y}{pK_+},\ \log\frac{2YE_p}{pK_+}\Bigr],\qquad |I_p|=\ell_p+\log2 .
+\end{equation}
+
+\begin{lemma}\label{lem:CS}
+Let $p\nmid N$ be a prime.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Tclip_{p,Y}\le S_{p,Y}^{1/2}\,W_{p,Y}^{1/2}$.
+\item For every $v\in\Vp_{p,Y}$ the interval $[s_v-\ell_p,s_v]$ is contained in $I_p$. Consequently
+\[
+S_{p,Y}\le\int_{I_p}\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\,\one_{\{\Bst_s(v)\ne0\}}\,ds,\qquad
+W_{p,Y}\le\int_{I_p}\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\,\Bst_s(v)^{2}\,ds .
+\]
+\item For $s\in I_p$ the interval $[e^{s},e^{s}\Lambda_p)$ of~\eqref{eq:Bst} satisfies
+$e^{s}\ge N^{1/40+\xi-\eta}/p$ and $e^{s}\Lambda_p\le\Delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By~\eqref{eq:slice},
+$(D_\eta(pv;N))_-\le\int_{s_v-\ell_p}^{s_v}|\Bst_s(v)|\,\one_{\{\Bst_s(v)\ne0\}}\,ds$. Apply the
+Cauchy--Schwarz inequality for the measure $\Lambda(N-pv)\,ds$ on the set of pairs $(v,s)$ with
+$v\in\Vp_{p,Y}$ and $s_v-\ell_p\le s\le s_v$.
+
+(ii) For $v\in\Vp_{p,Y}$ we have $Y/p<v\le2Y/p$, so $e^{s_v}=vE_p/K_+\le2YE_p/(pK_+)$ and
+$e^{s_v-\ell_p}=v/K_+>Y/(pK_+)$. The integrands are non-negative, so the range of $s$ may be enlarged to
+$I_p$.
+
+(iii) The lower endpoint of $I_p$ gives $e^{s}\ge Y/(pK_+)=N^{1/40+\xi-\eta}/p$. The upper endpoint
+and $E_p\Lambda_p=pN^{2\eta}$ give
+\[
+e^{s}\Lambda_p\le\frac{2YE_p\Lambda_p}{pK_+}=\frac{2YN^{2\eta}}{K_+}=\Delta. \qedhere
+\]
+\end{proof}
+
+We normalise the two factors by
+\begin{equation}\label{eq:norm}
+S_{p,Y}=\Sg(N)\,Y\,\frac{\ell_p}{p}\,\bar\rho_{p,Y},\qquad r_{p,Y}=(\log p)\,\bar\rho_{p,Y},\qquad
+W_{p,Y}=\kappa_{p,Y}\,\frac{\Sg(N)\,Y}{p},
+\end{equation}
+which defines $\bar\rho_{p,Y}$, $r_{p,Y}$ and $\kappa_{p,Y}$. Then $\ell_p\bar\rho_{p,Y}=b_pr_{p,Y}$, and
+Lemma~\ref{lem:CS}(i) reads
+\begin{equation}\label{eq:slicebound}
+\frac{\Tclip_{p,Y}}{\Sg(N)\,Y}\le\frac{\sqrt{b_p\,r_{p,Y}\,\kappa_{p,Y}}}{p}.
+\end{equation}
+
+\begin{lemma}\label{lem:split}
+Let $v>1$ be squarefree, $q$ a prime factor of $v$, $v=qw$, and $0<A<B$. Then
+\[
+\sum_{\substack{d\mid v\\ A\le d<B}}\mu(d)
+=\sum_{\substack{d\mid w\\ B/q\le d<B}}\mu(d)-\sum_{\substack{d\mid w\\ A/q\le d<A}}\mu(d).
+\]
+In particular, if the left side is not zero, then $w$ has a divisor in $[A/q,A)$ or in $[B/q,B)$.
+\end{lemma}
+
+\begin{proof}
+The divisors of $v$ are $d$ and $qd$ with $d\mid w$, and $\mu(qd)=-\mu(d)$. So the left side equals
+$\bigl(\Mst(w,B)-\Mst(w,A)\bigr)-\bigl(\Mst(w,B/q)-\Mst(w,A/q)\bigr)$, which is the right side after
+regrouping.
+\end{proof}
+
+\begin{remark}\label{rem:companion}
+The companion paper~\cite{Lee} writes the weight through the divisors $e$ of $v$ in a band
+$y_u<e\le z_u$ with $y_u=(K_-/p)e^{u}$, $z_u=(K_+/E_p)e^{u}$ and $0\le u\le\ell_p$. For squarefree $v$
+the map $e\mapsto v/e$ turns that band sum into $\mu(v)\Bst_{s_v-u}(v)$, so $S_{p,Y}$ and $W_{p,Y}$ are
+the restrictions to $Y<pv\le2Y$ of the support mass and of the quadratic moment used there, the
+moment being taken over all of $\Vp_{p,Y}$. The quantities $E_p$, $\ell_p$, $t_p$, $b_p$,
+$\bar\rho$, $r$ and $\kappa$ have the same meaning in both papers.
+\end{remark}
+
+%======================================================================
+\section{Auxiliary estimates}\label{sec:aux}
+%======================================================================
+
+\begin{lemma}\label{lem:mertens}
+There is an absolute constant $C_M$ such that $\sum_{x<p\le x^{2}}1/p\le C_M$ for every $x>1$.
+Consequently, for $x\ge2$ and $f:(0,\infty)\to[0,\infty)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $f$ is non-increasing on $[\log x,\infty)$, then
+$\sum_{p>x}f(\log p)/p\le C_M\sum_{j\ge0}f(2^{j}\log x)$;
+\item if $f$ is non-decreasing on $(0,\log x]$, then
+$\sum_{p\le x}f(\log p)/p\le C_M\sum_{j\ge0}f(2^{-j}\log x)$.
+\end{enumerate}
+Moreover, for $x\ge3$,
+\begin{equation}\label{eq:mertens}
+\sum_{p\le x}\frac1p\le\log\log x+C,\qquad\sum_{p\le x}\frac{\log p}{p}\le\log x+C,\qquad
+\prod_{p\le x}\Bigl(1-\frac1p\Bigr)^{-1}\le C\log x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Mertens' estimate $\sum_{p\le x}1/p=\log\log x+c_0+O(1/\log x)$ for $x\ge2$
+\cite[Lemma~2.2]{Ford08}, we have $\sum_{x<p\le x^{2}}1/p=\log2+O(1)$ for $x\ge2$; for $1<x<2$ the sum
+has at most the terms $p=2,3$. The bounds~\eqref{eq:mertens} are Mertens' estimates as
+well~\cite[Theorem~2.7]{MV07}. For (a) split the primes $p>x$ into the ranges
+$x^{2^{j}}<p\le x^{2^{j+1}}$, $j\ge0$; for (b) split the primes $p\le x$ into the ranges
+$x^{2^{-j-1}}<p\le x^{2^{-j}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:harm}
+For every integer $k\ge1$ and real $R\ge1$,
+\[
+\sum_{\substack{r\le R\\ (r,k)=1}}\frac{\mu^2(r)}{r}\ \ge\ \frac{6}{\pi^{2}}\,\log R\,\prod_{q\mid k}\Bigl(1+\frac1q\Bigr)^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $B_k(R)$ be the left side. Every $n\le R$ is $rm^{2}$ with $r$ squarefree, so
+$\log R\le\sum_{n\le R}1/n\le B_1(R)\sum_{m\ge1}m^{-2}$, which is the case $k=1$. Every squarefree
+$r\le R$ is $er'$ with $e=(r,k)$ and $(r',k)=1$, $r'\le R/e$, so
+$B_1(R)=\sum_{e\mid k}\mu^2(e)e^{-1}B_k(R/e)\le B_k(R)\prod_{q\mid k}(1+1/q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:selberg}
+Let $\mathcal P$ be a finite set of primes, $g:\mathcal P\to(0,1)$, and $R\ge1$. Let $\mathcal D$ be the
+set of squarefree integers all of whose prime factors lie in $\mathcal P$, extend $g$ multiplicatively to
+$\mathcal D$, and put
+\[
+h(r)=\prod_{q\mid r}\frac{g(q)}{1-g(q)}\quad(r\in\mathcal D),\qquad G(R)=\sum_{\substack{r\in\mathcal D\\ r\le R}}h(r).
+\]
+Then there are real numbers $\lambda_r$, $r\in\mathcal D$, $r\le R$, with $\lambda_1=1$, $|\lambda_r|\le1$,
+and
+\[
+\sum_{r,r'}\lambda_r\lambda_{r'}\,g([r,r'])=\frac{1}{G(R)} .
+\]
+\end{lemma}
+
+\begin{proof}
+This is Selberg's diagonalisation~\cite[Chapter~3]{HR}; we give the proof, since the bound
+$|\lambda_r|\le1$ is needed. For $r,r'\in\mathcal D$ we have $g([r,r'])=g(r)g(r')/g((r,r'))$ and
+$1/g(m)=\prod_{q\mid m}(1+1/h(q))=\sum_{k\mid m}1/h(k)$. Hence, for any real $\lambda_r$ supported on
+$r\le R$,
+\[
+\sum_{r,r'}\lambda_r\lambda_{r'}g([r,r'])=\sum_{k\in\mathcal D}\frac{y_k^{2}}{h(k)},\qquad
+y_k=\sum_{\substack{r\in\mathcal D\\ k\mid r}}g(r)\lambda_r ,
+\]
+and conversely $g(r)\lambda_r=\sum_{k\in\mathcal D,\ r\mid k}\mu(k/r)y_k$. Choose $y_k=\mu(k)h(k)/G(R)$ for
+$k\le R$ and $y_k=0$ for $k>R$. Then the quadratic form equals $\sum_{k\le R}h(k)/G(R)^{2}=1/G(R)$, and
+$\lambda_1=\sum_k\mu(k)y_k=1$. For $r\le R$, writing $k=rm$,
+\[
+\lambda_r=\frac{\mu(r)h(r)}{g(r)\,G(R)}\sum_{\substack{m\in\mathcal D,\ m\le R/r\\ (m,r)=1}}h(m),
+\qquad\frac{h(r)}{g(r)}=\prod_{q\mid r}\bigl(1+h(q)\bigr)=\sum_{e\mid r}h(e).
+\]
+So $|\lambda_r|G(R)$ is the sum of $h(em)$ over the pairs $(e,m)$ with $e\mid r$, $m\le R/r$, $(m,r)=1$.
+The products $em$ lie in $\mathcal D$, are at most $R$, and are distinct for distinct pairs, since
+$e=(em,r)$. Therefore $|\lambda_r|G(R)\le G(R)$.
+\end{proof}
+
+Let $c_6=3/\pi^{2}$, and for $X\ge1$ let
+\begin{equation}\label{eq:Vstar}
+\Vp^{*}(X)=\{v:\ X<v\le2X,\ \mu^2(v)=1,\ (v,6)=1\}.
+\end{equation}
+
+\begin{lemma}\label{lem:prog}
+Let $p$ be a prime, $N$ an integer with $p\nmid N$, and $X\ge1$. Let $a\le X$ be squarefree with
+$(a,6)=1$ and let $b$ be squarefree with $(b,6Np)=1$. If $(a,b)>1$, no $v\in\Vp^{*}(X)$ satisfies
+$a\mid v$ and $b\mid N-pv$. If $(a,b)=1$, then
+\[
+\#\{v\in\Vp^{*}(X):\ a\mid v,\ b\mid N-pv\}
+=c_6X\prod_{q\mid a}\frac{1}{q+1}\prod_{q\mid b}\frac{q}{q^{2}-1}+O\bigl(\tau(6a)\sqrt{X/a}\bigr),
+\]
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+If a prime $q$ divides $(a,b)$, $v$ and $N-pv$, then $q\mid N$, which contradicts $(b,N)=1$. Let $(a,b)=1$
+and write $v=aw$. The conditions on $v$ become $X/a<w\le2X/a$, $\mu^2(w)=1$, $(w,6a)=1$ and
+$w\equiv w_0\pmod b$, where $w_0$ is the residue with $paw_0\equiv N\pmod b$; it exists and is coprime to
+$b$ because $(pa,b)=(N,b)=1$. Write $\mu^2(w)=\sum_{k^{2}\mid w}\mu(k)$; only $k$ with $(k,6ab)=1$ occur.
+With $w=k^{2}n$, the number of $n\in(X/(ak^{2}),2X/(ak^{2})]$ with $(n,6a)=1$ in a fixed residue class
+modulo $b$ is
+\[
+\frac{X}{ak^{2}b}\prod_{q\mid6a}\Bigl(1-\frac1q\Bigr)+O\bigl(2^{\omega(6a)}\bigr),
+\]
+by inclusion and exclusion over the divisors of $6a$, since $(b,6a)=1$. We sum over $k\le\sqrt{2X/a}$ with
+$(k,6ab)=1$. The error terms add up to $O(2^{\omega(6a)}\sqrt{X/a})$, and completing the sum over $k$
+costs $O(\sqrt{X/a})$. The main term is
+\[
+\frac{X}{ab}\prod_{q\mid6a}\Bigl(1-\frac1q\Bigr)\cdot\frac{6}{\pi^{2}}\prod_{q\mid6ab}\Bigl(1-\frac1{q^{2}}\Bigr)^{-1}
+=X\cdot\frac{6}{\pi^{2}}\prod_{q\mid6}\frac{q}{q+1}\cdot\prod_{q\mid a}\frac1{q+1}\cdot\prod_{q\mid b}\frac{q}{q^{2}-1},
+\]
+and $\frac{6}{\pi^{2}}\cdot\frac23\cdot\frac34=c_6$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $\mathcal Q$ be a finite set of primes $q>3$ and $\mathcal Q_0\subseteq\mathcal Q$. Let $U_q,Z_q$
+$(q\in\mathcal Q)$ be random variables with values in $\{0,1\}$, and consider two laws. Under $\PP$ the
+pairs $(U_q,Z_q)$ are independent, and
+\begin{align*}
+&\PP(U_q=1,Z_q=0)=\frac1{q+1},\quad \PP(U_q=0,Z_q=1)=\frac{q}{q^{2}-1},\quad\PP(U_q=Z_q=1)=0
+&&(q\in\mathcal Q_0),\\
+&\PP(U_q=1)=\frac1{q+1},\quad Z_q=0 &&(q\in\mathcal Q\setminus\mathcal Q_0).
+\end{align*}
+Under $\PP'$ all the variables are independent, $\PP'(U_q=1)=1/q$ for $q\in\mathcal Q$,
+$\PP'(Z_q=1)=1/(q-1)$ for $q\in\mathcal Q_0$, and $Z_q=0$ for $q\in\mathcal Q\setminus\mathcal Q_0$. Then,
+for every function $G\ge0$ of the variables,
+\[
+\EE[G]\le C_0\,\EE'[G],\qquad C_0=\prod_{q>3}\Bigl(1+\frac{2}{(q+1)(q-2)}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to compare the two laws of $(U_q,Z_q)$ for each $q$. Let $q\in\mathcal Q_0$. The values
+$(1,0)$, $(0,1)$, $(0,0)$ have $\PP$-probabilities $\frac1{q+1}$, $\frac{q}{q^{2}-1}$,
+$\frac{q(q-2)}{q^{2}-1}$ and $\PP'$-probabilities $\frac{q-2}{q(q-1)}$, $\frac1q$, $\frac{q-2}{q}$. The
+ratios are $\frac{q(q-1)}{(q+1)(q-2)}=1+\frac{2}{(q+1)(q-2)}$, $\frac{q^{2}}{q^{2}-1}$ and
+$\frac{q^{2}}{q^{2}-1}$, and $\frac{q^{2}}{q^{2}-1}\le\frac{q(q-1)}{(q+1)(q-2)}$ because
+$q(q-2)\le(q-1)^{2}$. For $q\notin\mathcal Q_0$ the ratios for $U_q=1$ and $U_q=0$ are $\frac{q}{q+1}$ and
+$\frac{q^{2}}{q^{2}-1}$. So every value of $(U_q,Z_q)$ has $\PP$-probability at most
+$1+\frac{2}{(q+1)(q-2)}$ times its $\PP'$-probability, and the claim follows by taking the product over
+$q\in\mathcal Q$.
+\end{proof}
+
+%======================================================================
+\section{A quadratic form over integers without small prime factors}\label{sec:RQ}
+%======================================================================
+
+For real $Z\ge1$ let $\mathcal K_Z$ be the set of squarefree integers $k\ge1$ with $\Pmin(k)>Z$; it
+contains $1$, and for $Z<2$ it is the set of all squarefree integers. For $z\ge1$ and $0<A<B$ put
+\[
+A_Z(z)=\sum_{\substack{d,e\in\mathcal K_Z\\ d,e\le z}}\frac{\mu(d)\mu(e)}{[d,e]},\qquad
+Q_Z(A,B)=\sum_{\substack{d,e\in\mathcal K_Z\\ A\le d,e<B}}\frac{\mu(d)\mu(e)}{[d,e]} .
+\]
+
+\begin{proposition}\label{prop:RQ}
+There is an absolute constant $C_Q$ such that $0\le A_Z(z)\le C_Q$ for all real $Z\ge1$ and $z\ge1$.
+\end{proposition}
+
+\begin{corollary}\label{cor:RQ}
+For all real $Z\ge1$ and $0<A<B$ we have $0\le Q_Z(A,B)\le4C_Q$.
+\end{corollary}
+
+For $Z<2$ the sum $A_Z(z)$ is the sum $S(z)$ of~\cite{BDT}, which converges as
+$z\to\infty$~\cite[(1$\cdot$2)]{BDT}. The content of Proposition~\ref{prop:RQ} is the
+uniformity in $Z$: a bound of order $\log3Z$ would cancel the factor $1/\log p$ that the sieve gains in
+Section~\ref{sec:twosieve}.
+
+For a finite set $\mathcal D$ of squarefree integers,
+\begin{equation}\label{eq:DIT}
+\sum_{d,e\in\mathcal D}\frac{\mu(d)\mu(e)}{[d,e]}=\sum_{k\ge1}\varphi(k)\Bigl(\sum_{\substack{d\in\mathcal D\\ k\mid d}}\frac{\mu(d)}{d}\Bigr)^{2},
+\end{equation}
+which follows from $1/[d,e]=(d,e)/(de)$ and $(d,e)=\sum_{k\mid(d,e)}\varphi(k)$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:RQ} from Proposition~\ref{prop:RQ}]
+The form is non-negative by~\eqref{eq:DIT}. In~\eqref{eq:DIT} with
+$\mathcal D=\{d\in\mathcal K_Z:\ A\le d<B\}$ the inner sum is the difference of the sums over $d<B$ and
+over $d<A$, and $(x-y)^{2}\le2x^{2}+2y^{2}$. The two resulting forms are $A_Z(z)$ with $z$ just below $B$
+and just below $A$, or are empty.
+\end{proof}
+
+Let $Z\ge1$ and $k\in\mathcal K_Z$. For $y\ge1$ put
+\[
+m_k(y)=\sum_{\substack{d\le y,\ d\in\mathcal K_Z\\ (d,k)=1}}\frac{\mu(d)}{d}.
+\]
+In~\eqref{eq:DIT} with $\mathcal D=\{d\in\mathcal K_Z:\ d\le z\}$ only $k\in\mathcal K_Z$ with $k\le z$
+occur, and for those $d=kd'$ with $d'\in\mathcal K_Z$, $(d',k)=1$, $d'\le z/k$. Hence
+\begin{equation}\label{eq:AZ}
+A_Z(z)=\sum_{\substack{k\in\mathcal K_Z\\ k\le z}}\frac{\varphi(k)}{k^{2}}\,m_k(z/k)^{2}.
+\end{equation}
+
+\begin{lemma}\label{lem:mk}
+Let $Z\ge1$, $\lambda=\log(3Z)$, $k\in\mathcal K_Z$ and $h(k)=\prod_{q\mid k}(1+3q^{-9/10})$. There are
+absolute constants $C$ and $c\in(0,1/20]$ such that for every $y\ge1$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|m_k(y)|\le1$;
+\item $|m_k(y)|\le C\lambda\,h(k)\bigl(\exp(-c\sqrt{\log y})+y^{-1/(20\lambda)}\bigr)$;
+\item if $Z\ge e^{5}$ and $y\ge Z$, then $|m_k(y)|\le C\,h(k)\,y^{-1/(2\log Z)}+C/\log Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal N$ be the set of integers $n\ge1$ all of whose prime factors are at most $Z$ or divide $k$,
+and let $\Psi_{\mathcal N}(y)$ be the number of $n\le y$ in $\mathcal N$. The condition on $d$ in $m_k(y)$
+is that $d$ is coprime to every element of $\mathcal N$. Since $\sum_{d\mid n}\mu(d)$ over the $d$ coprime
+to $\mathcal N$ is $1$ if $n\in\mathcal N$ and $0$ otherwise, summation over $n\le y$ gives
+\begin{equation}\label{eq:mkid}
+y\,m_k(y)=\Psi_{\mathcal N}(y)+\sum\nolimits^{\flat}\mu(d)\Bigl\{\frac yd\Bigr\},
+\end{equation}
+where $\sum^{\flat}$ runs over the $d\le y$ of $m_k(y)$ and $\{\cdot\}$ is the fractional part.
+
+(a) The term $d=1$ of $\sum^{\flat}$ is $\{y\}$. The other $d$ and the integers counted by
+$\Psi_{\mathcal N}(y)$ are distinct integers in $[1,y]$. Hence $|y\,m_k(y)|\le\lfloor y\rfloor+\{y\}=y$.
+
+(c) The sum $\sum^{\flat}$ has at most as many terms as there are integers up to $y$ without prime factors
+up to $Z$, which is $\ll y/\log Z$ for $y\ge Z$ by~\cite[Lemma~2.3]{Ford08}. An element of $\mathcal N$
+is $nb$ with $\Pmax(n)\le Z$ and $b$ composed of primes dividing $k$. Let $\Psi(x,Z)$ be the number of
+integers up to $x$ with all prime factors at most $Z$. By~\cite[Lemma~2.4]{Ford08},
+$\Psi(x,Z)\ll x^{1-1/(2\log Z)}$ for $x\ge Z$, and the same holds trivially for $1\le x<Z$. Since
+$1/(2\log Z)\le1/10$,
+\[
+\Psi_{\mathcal N}(y)\le\sum_{b\le y}\Psi(y/b,Z)\ll y^{1-1/(2\log Z)}\sum_{b}b^{-9/10}
+=y^{1-1/(2\log Z)}\prod_{q\mid k}\bigl(1-q^{-9/10}\bigr)^{-1},
+\]
+the sums being over the $b$ composed of primes dividing $k$. Finally $(1-x)^{-1}\le1+3x$ for
+$0\le x\le2/3$. Divide~\eqref{eq:mkid} by $y$.
+
+(b) Let $m(t)=\sum_{d\le t}\mu(d)/d$. Then $|m(t)|\le1$ by (a), and
+$m(t)\ll\exp(-2c\sqrt{\log t})$ for $t\ge1$ by the prime number theorem with the classical error
+term~\cite[\S6.2]{MV07}. The function $\mu(n)$ restricted to the $n$ coprime to $\mathcal N$ is the
+Dirichlet convolution of $\mu$ with the indicator of $\mathcal N$, so
+\[
+m_k(y)=\sum_{\substack{j\in\mathcal N\\ j\le y}}\frac1j\,m\Bigl(\frac yj\Bigr).
+\]
+The terms with $j\le\sqrt y$ contribute at most
+$C\exp(-c\sqrt{\log y})\sum_{j\in\mathcal N}1/j$, and
+$\sum_{j\in\mathcal N}1/j=\prod_{q\le Z}(1-1/q)^{-1}\prod_{q\mid k}(1-1/q)^{-1}\le C\lambda\,h(k)$
+by~\eqref{eq:mertens}. For the terms with $j>\sqrt y$ put $\sigma=1/(10\lambda)\le1/10$. Then
+\[
+\sum_{\substack{j\in\mathcal N\\ j>\sqrt y}}\frac1j\le y^{-\sigma/2}\sum_{j\in\mathcal N}j^{\sigma-1}
+=y^{-\sigma/2}\prod_{q\le Z}\bigl(1-q^{\sigma-1}\bigr)^{-1}\prod_{q\mid k}\bigl(1-q^{\sigma-1}\bigr)^{-1}.
+\]
+For $q\le Z$ we have $q^{\sigma}\le e^{1/10}$, hence $q^{\sigma-1}\le3/5$ and
+$q^{\sigma-1}\le q^{-1}+2\sigma q^{-1}\log q$; by~\eqref{eq:mertens} the first product is at most
+$C\exp(\sum_{q\le Z}1/q)\le C\lambda$. For $q\mid k$ we have $q^{\sigma-1}\le q^{-9/10}$, and the second
+product is at most $h(k)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:RQ}]
+Non-negativity is~\eqref{eq:DIT}. Let $f$ be the multiplicative function on squarefree integers with
+$f(q)=(1+3q^{-9/10})^{2}-1\le15q^{-9/10}$, so that $h(k)^{2}=\sum_{e\mid k}f(e)$. Suppose that
+$|m_k(y)|\le C\,h(k)\,F(y)$ for all $k\in\mathcal K_Z$ and $y\ge1$, with a function $F$. Then
+by~\eqref{eq:AZ} and $\varphi(k)\le k$,
+\begin{equation}\label{eq:AZT}
+A_Z(z)\le C\sum_{e\in\mathcal K_Z}\frac{f(e)}{e}\sum_{\substack{k'\in\mathcal K_Z\\ k'\le z/e}}\frac1{k'}F\Bigl(\frac{z/e}{k'}\Bigr)^{2}
+\le C\prod_{q}\Bigl(1+\frac{f(q)}{q}\Bigr)\,\sup_{x\ge1}T(x),\qquad
+T(x)=\sum_{\substack{k\in\mathcal K_Z\\ k\le x}}\frac1kF\Bigl(\frac xk\Bigr)^{2}.
+\end{equation}
+The product converges. It remains to choose $F$ and to bound $T(x)$ by an absolute constant. For $j\ge0$
+the $k$ with $2^{j}\le x/k<2^{j+1}$ lie in $(x2^{-j-1},x2^{-j}]$, and we put
+$F_j=\sup\{F(y)^{2}:2^{j}\le y<2^{j+1}\}$.
+
+\emph{The case $Z<e^{5}$.} Here $\lambda\le7$, and Lemma~\ref{lem:mk}(b) gives the bound with
+$F(y)=\exp(-c\sqrt{\log y})$ after reducing $c$. The sum of $1/k$ over all integers $k$ in
+$(x2^{-j-1},x2^{-j}]$ is at most $2$. Hence $T(x)\le2\sum_{j\ge0}\exp(-2c\sqrt{j\log2})\ll1$.
+
+\emph{The case $Z\ge e^{5}$.} Let $y_0=\exp(\lambda^{3})$. By Lemma~\ref{lem:mk}(a) for $y<Z$, (c) for
+$Z\le y<y_0$ and (b) for $y\ge y_0$, the bound $|m_k(y)|\le C\,h(k)\,F(y)$ holds with
+\[
+F(y)=\begin{cases}
+1 & (y<Z),\\
+y^{-1/(2\log Z)}+1/\log Z & (Z\le y<y_0),\\
+\exp\bigl(-c\sqrt{\log y}\bigr) & (y\ge y_0),
+\end{cases}
+\]
+after reducing $c$: for $\log y\ge\lambda^{3}$ we have $\lambda\le(\log y)^{1/3}$ and
+$y^{-1/(20\lambda)}\le\exp(-(\log y)^{2/3}/20)$. An element of $\mathcal K_Z$ is $1$ or exceeds $Z$. So
+for $K>0$ the sum of $1/k$ over the $k\ne1$ of $\mathcal K_Z$ in $(K,2K]$ is empty if $2K\le Z$, and
+otherwise it is $\ll1/\log Z$ by~\cite[Lemma~2.3]{Ford08}, which bounds the number of integers in
+$(K,2K]$ without prime factors up to $Z$ by $\ll K/\log Z$ when $K\ge Z/2$. Since $F\le2$,
+\[
+T(x)\le4+\frac{C}{\log Z}\sum_{j\ge0}F_j .
+\]
+The $j$ with $2^{j}<Z$ number at most $2\log Z$, and $F_j\le4$ for them. For $Z\le2^{j}<y_0$ we have
+$F_j\le2\cdot2^{-j/\log Z}+C/(\log Z)^{2}$, since $F(y)\ll1/\log Z$ on $[y_0,2y_0)$; the sum of
+$2^{-j/\log Z}$ over $j\ge0$ is $\ll\log Z$, and the number of these $j$ is $\ll\lambda^{3}\ll(\log Z)^{3}$.
+For $2^{j}\ge y_0$ we have $F_j\le\exp(-2c\sqrt{j\log2})$. Altogether $\sum_jF_j\ll\log Z$ and $T(x)\ll1$.
+\end{proof}
+
+%======================================================================
+\section{The two-sieve inequality}\label{sec:twosieve}
+%======================================================================
+
+\begin{proposition}\label{prop:twosieve}
+There is an absolute constant $C_3$ such that the following holds for $N$ large. Let $p$ be a prime with
+$p\le\Delta$ and $p\nmid N$, let $X=Y/p$, let $Z\ge3$ and $0<A<B\le\Delta$ be real numbers. Then
+\begin{equation}\label{eq:twosieve}
+\sum_{\substack{X<v\le2X,\ \mu^2(v)=1\\ \Pmin(v)>Z}}\Lambda(N-pv)\Bigl(\sum_{\substack{d\mid v\\ A\le d<B}}\mu(d)\Bigr)^{2}
+\le C_3\,\Sg(N)\,X\,\frac{Q_Z(A,B)}{\log\min(Z,N^{1/40})}+XN^{-1/50}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $N$ is even, $p$ is odd. Put $R=N^{1/20}$ and $R_1=N^{1/40}$, and let $F(v)$ be the sum of
+$\mu(d)$ over the divisors $d$ of $v$ with $A\le d<B$, so that $F(v)^{2}\le\tau(v)^{2}\le N^{1/100}$ for
+$v\le N$.
+
+\emph{Prime powers.} The integers $N-pv$ with $X<v\le2X$ lie in $[N-2Y,N)$ and determine $v$. By
+Lemma~\ref{lem:exc}(i) the terms of~\eqref{eq:twosieve} in which $N-pv$ is a prime power $\ell^{j}$ with
+$j\ge2$ contribute at most $LN^{1/100}(3YN^{-1/2}+2L)\le\frac12XN^{-1/50}$, because
+$X\ge Y/\Delta\ge N^{1/2-\eta}/2$. In the other terms $N-pv$ is a prime and $\Lambda(N-pv)\le L$.
+
+\emph{Two Selberg squares.} Apply Lemma~\ref{lem:selberg} to the set $\mathcal P$ of the primes $q$ with
+$3<q\le R$, $q\nmid Np$, with $g(q)=1/(q-1)$ and level $R$; this gives weights $\lambda_r$ and
+\[
+G=\sum_{\substack{r\le R\\ (r,6Np)=1}}\mu^2(r)\prod_{q\mid r}\frac{1}{q-2} .
+\]
+Apply it also to the set $\mathcal P'$ of the primes $q$ with $3<q\le\min(Z,R_1)$, with $g(q)=1/q$ and
+level $R_1$; this gives weights $\lambda'_t$ and
+\[
+G'=\sum_{\substack{t\le R_1,\ (t,6)=1\\ \Pmax(t)\le Z}}\frac{\mu^2(t)}{\varphi(t)} .
+\]
+Put $V(v)=\sum_{r\mid N-pv}\lambda_r$ and $V'(v)=\sum_{t\mid v}\lambda'_t$. Let $X<v\le2X$. If $N-pv$ is
+prime, then $N-pv\ge N-2Y>R$, no $r>1$ of the support divides $N-pv$, and $V(v)=1$. If $\Pmin(v)>Z$, then
+no $t>1$ of the support divides $v$, so $V'(v)=1$; moreover $(v,6)=1$ and every divisor of $v$ lies in
+$\mathcal K_Z$, so $F(v)=F_Z(v)$ with
+\[
+F_Z(v)=\sum_{\substack{d\mid v,\ d\in\mathcal K_Z\\ A\le d<B}}\mu(d).
+\]
+Therefore, with $\Vp^{*}(X)$ as in~\eqref{eq:Vstar},
+\begin{equation}\label{eq:enlarge}
+\sum_{\substack{X<v\le2X,\ \mu^2(v)=1\\ \Pmin(v)>Z,\ N-pv\ \mathrm{prime}}}F(v)^{2}
+\le\sum_{v\in\Vp^{*}(X)}F_Z(v)^{2}\,V'(v)^{2}\,V(v)^{2}.
+\end{equation}
+
+\emph{Expansion.} The right side of~\eqref{eq:enlarge} is
+\[
+\sum_{d,d'}\sum_{t,t'}\sum_{r,r'}\mu(d)\mu(d')\lambda'_t\lambda'_{t'}\lambda_r\lambda_{r'}\,
+\#\{v\in\Vp^{*}(X):\ a\mid v,\ b\mid N-pv\},\qquad a=[d,d',t,t'],\ b=[r,r'],
+\]
+where $d,d'\in\mathcal K_Z\cap[A,B)$. Here $a$ is squarefree and coprime to $6$, $a\le\Delta^{2}R_1^{2}\le X$,
+and $b$ is squarefree and coprime to $6Np$, so Lemma~\ref{lem:prog} applies. The coefficients are at most
+$1$ in absolute value and there are at most $\Delta^{2}R_1^{2}R^{2}$ terms, and $\tau(6a)\le N^{1/1000}$, so the error
+terms of Lemma~\ref{lem:prog} add up to
+\[
+\ll\Delta^{2}R_1^{2}R^{2}N^{1/1000}\sqrt X\le X\cdot\Delta^{5/2}N^{3/20+1/1000}Y^{-1/2}\ll XN^{-1/40-1/1000},
+\]
+since $X\ge Y/\Delta$ and
+$\frac52(\frac1{40}+\xi+\eta)+\frac3{20}-\frac12(\frac{21}{40}+\xi)=-\frac1{20}+2\xi+\frac52\eta\le-\frac{11}{400}$.
+
+\emph{The main term.} Let $\mathcal Q$ be the set of primes in $(3,N]$ and $\mathcal Q_0$ the set of
+those not dividing $Np$, and let $U_q,Z_q$ and $\PP$, $\PP'$ be as in Lemma~\ref{lem:local}. For
+squarefree $a$ coprime to $6$ and squarefree $b$ coprime to $6Np$, the main term of Lemma~\ref{lem:prog}
+is $c_6X\,\EE[\prod_{q\mid a}U_q\prod_{q\mid b}Z_q]$, also when $(a,b)>1$. Hence the main terms add up to
+$c_6X\,\EE[\mathbf F^{2}\mathbf V'^{2}\mathbf V^{2}]$, where
+\[
+\mathbf F=\sum_{\substack{d\in\mathcal K_Z\\ A\le d<B}}\mu(d)\prod_{q\mid d}U_q,\qquad
+\mathbf V'=\sum_{t}\lambda'_t\prod_{q\mid t}U_q,\qquad\mathbf V=\sum_{r}\lambda_r\prod_{q\mid r}Z_q .
+\]
+By Lemma~\ref{lem:local}, $\EE[\mathbf F^{2}\mathbf V'^{2}\mathbf V^{2}]\le C_0\,\EE'[\mathbf F^{2}\mathbf V'^{2}\mathbf V^{2}]$.
+Under $\PP'$ the three factors are independent: $\mathbf F$ is a function of the $U_q$ with $q>Z$,
+$\mathbf V'$ of the $U_q$ with $q\le Z$, and $\mathbf V$ of the $Z_q$. Moreover
+$\EE'[\prod_{q\mid d}U_q\prod_{q\mid d'}U_q]=1/[d,d']$, so
+\[
+\EE'[\mathbf F^{2}]=Q_Z(A,B),\qquad\EE'[\mathbf V'^{2}]=\frac1{G'},\qquad\EE'[\mathbf V^{2}]=\frac1G,
+\]
+the last two by Lemma~\ref{lem:selberg}.
+
+\emph{The two denominators.} Since $\prod_{q\mid r}(q-2)\le r$, Lemma~\ref{lem:harm} with $k=6Np$ gives
+\[
+G\ge\frac{6}{\pi^{2}}\log R\prod_{q\mid6Np}\Bigl(1+\frac1q\Bigr)^{-1}\ge c\,\log R\prod_{\substack{q\mid N\\ q>2}}\frac{q-2}{q-1}
+=\frac{2C_2\,c\,\log R}{\Sg(N)},
+\]
+because $(1+1/q)^{-1}\ge(q-2)/(q-1)$ for $q\ge3$. Every squarefree $t\le\min(Z,R_1)$ has
+$\Pmax(t)\le Z$, and $\varphi(t)\le t$, so Lemma~\ref{lem:harm} with $k=6$ gives
+$G'\ge\frac{3}{\pi^{2}}\log\min(Z,R_1)$.
+
+Collecting the terms, the left side of~\eqref{eq:twosieve} is at most
+\[
+L\Bigl(c_6C_0\,X\,\frac{Q_Z(A,B)}{G\,G'}+CXN^{-1/40}\Bigr)+\tfrac12XN^{-1/50},
+\]
+and $L/G\ll\Sg(N)$ because $\log R=L/20$; the term $CLXN^{-1/40}$ is at most $\frac12XN^{-1/50}$.
+\end{proof}
+
+\begin{corollary}\label{cor:rough}
+For $N$ large, every prime $p\le\Delta$ with $p\nmid N$ and every real $Z\ge3$,
+\[
+\sum_{\substack{Y/p<v\le2Y/p,\ \mu^2(v)=1\\ \Pmin(v)>Z}}\Lambda(N-pv)\le C_3\,\frac{\Sg(N)\,Y}{p\,\log\min(Z,N^{1/40})}+\frac YpN^{-1/50}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $A=1/2$ and $B=3/2$ in Proposition~\ref{prop:twosieve}; then the inner sum is $1$ and
+$Q_Z(A,B)=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:kappa}
+There are an absolute constant $C_\kappa$ and a number $N_1(\eta)$ such that
+$\kappa_{p,Y}\le C_\kappa\,b_p$ for every even $N\ge N_1(\eta)$ and every prime $p\le\Delta$ with
+$p\nmid N$.
+\end{proposition}
+
+\begin{proof}
+Let $N^{2\eta}\ge3$, so that $\ell_p\ge\log3$ and $|I_p|\le2\ell_p$. Let $s\in I_p$. Every
+$v\in\Vp_{p,Y}$ is squarefree with $Y/p<v\le2Y/p$ and $\Pmin(v)>p$, and by Lemma~\ref{lem:CS}(iii) the
+band of $\Bst_s(v)$ is $[A,B)$ with $A=e^{s}$ and $B=e^{s}\Lambda_p\le\Delta$. By
+Proposition~\ref{prop:twosieve} with $Z=p$ and Corollary~\ref{cor:RQ},
+\[
+\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\,\Bst_s(v)^{2}\le4C_QC_3\,\frac{\Sg(N)\,Y}{p\,\log\min(p,N^{1/40})}+\frac YpN^{-1/50}.
+\]
+Since $p\le\Delta\le N^{1/20}$ we have $\log\min(p,N^{1/40})\ge\frac12\log p$. Integrating over $I_p$ and
+using Lemma~\ref{lem:CS}(ii),
+\[
+W_{p,Y}\le2\ell_p\Bigl(\frac{8C_QC_3\,\Sg(N)\,Y}{p\,\log p}+\frac YpN^{-1/50}\Bigr)\le C_\kappa\,b_p\,\frac{\Sg(N)\,Y}{p},
+\]
+because $\ell_p/\log p=b_p$ and $\ell_pN^{-1/50}\le b_p$.
+\end{proof}
+
+\begin{proposition}\label{prop:crude}
+There is an absolute constant $C_r$ such that $r_{p,Y}\le C_r$ for every even $N\ge N_1(\eta)$ and every
+prime $p\le\Delta$ with $p\nmid N$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:CS}(ii), dropping the indicator, and by Corollary~\ref{cor:rough} with $Z=p$,
+\[
+S_{p,Y}\le|I_p|\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\le2\ell_p\Bigl(\frac{2C_3\,\Sg(N)\,Y}{p\,\log p}+\frac YpN^{-1/50}\Bigr).
+\]
+Divide by $\Sg(N)Y\ell_p/(p\log p)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uncond}]
+Part (i) is Corollary~\ref{cor:cert}, and part (ii) is Proposition~\ref{prop:kappa}
+with~\eqref{eq:norm}. For (iii) we may assume $\theta\le1$. By (i) only $m$ with $\Pmin(m)\le\Delta$
+contribute. The terms with $(m,N)>1$ contribute at most $N^{-1/3}\Sg(N)Y$ by Lemma~\ref{lem:exc}(iii).
+The other terms are contained in the classes $\Tclip_{p,Y}$ with $N^{\theta}<p\le\Delta$ and
+$p\nmid N$. For these $p$ we have $t_p>\theta\ge2\eta$, so $b_p=2\eta/t_p$, and by~\eqref{eq:slicebound}
+and Propositions~\ref{prop:kappa} and~\ref{prop:crude},
+\[
+\frac{1}{\Sg(N)Y}\sum_{\substack{N^{\theta}<p\le\Delta\\ p\nmid N}}\Tclip_{p,Y}
+\le\sqrt{C_rC_\kappa}\sum_{p>N^{\theta}}\frac{2\eta}{t_p\,p}\le\sqrt{C_rC_\kappa}\,C_M\sum_{j\ge0}\frac{2\eta}{2^{j}\theta}
+=4\sqrt{C_rC_\kappa}\,C_M\,\frac{\eta}{\theta},
+\]
+by Lemma~\ref{lem:mertens}(a) with $x=N^{\theta}$ and $f(u)=2\eta L/u$. Finally
+$N^{-1/3}\le\eta\le\eta/\theta$ for $N\ge N_1(\eta)$.
+\end{proof}
+
+%======================================================================
+\section{Small least prime factor}\label{sec:small}
+%======================================================================
+
+Put
+\[
+P_0=\exp\bigl(L^{1/20}\bigr),\qquad Z_0=\exp\bigl(L^{1/16}\bigr).
+\]
+
+\begin{proposition}\label{prop:small}
+Assume Hypothesis \textup{(DS)}. There are an absolute constant $C_4$ and a number $N_2(\eta)$ such that
+$\bar\rho_{p,Y}\le C_4L^{-1/16}$ for every even $N\ge N_2(\eta)$ and every prime $p\le P_0$ with
+$p\nmid N$.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be so large that $L^{1/20}\le2\eta L$. Then $E_p=p$, $\ell_p=\log p$ and $\Lambda_p=N^{2\eta}$ for
+every $p\le P_0$. Fix $s\in I_p$ and put $A=e^{s}$, $B=AN^{2\eta}$; by Lemma~\ref{lem:CS}(iii),
+$N^{1/40+\xi-\eta}/P_0\le A<B\le\Delta$. We bound
+\[
+\Sigma(s)=\sum_{v\in\Vp_{p,Y}}\Lambda(N-pv)\,\one_{\{\Bst_s(v)\ne0\}} .
+\]
+Every $v\in\Vp_{p,Y}$ exceeds $1$; let $q=\Pmin(v)>p$.
+
+\emph{The terms with $q>Z_0$.} By Corollary~\ref{cor:rough} with $Z=Z_0\le N^{1/40}$ they contribute at
+most $C_3\Sg(N)YL^{-1/16}/p+YN^{-1/50}/p$.
+
+\emph{The terms with $q\le Z_0$.} By Lemma~\ref{lem:exc}(i) the terms in which $N-pv$ is a prime power
+$\ell^{j}$, $j\ge2$, contribute at most $L(3YN^{-1/2}+2L)$. In the other terms $N-pv$ is a prime larger
+than $N/2$, so $q\nmid N$. Write $v=qw$; then $w$ is squarefree, $X_q<w\le2X_q$ with $X_q=Y/(pq)$, and
+by Lemma~\ref{lem:split} the integer $w$ has a divisor in $[t/q,t)\subset(t/(2q),t]$ for $t=A$ or $t=B$.
+We apply Hypothesis~(DS) with $D=pq$, $X=X_q$, $y=t/(2q)$ and $z=t$. Its conditions hold for $N$ large:
+$D$ is odd and coprime to $N$; $DX_q=Y\le N/2$; $D\le P_0Z_0\le X_q^{1/10}$; and
+\[
+100\le N^{1/50}\le\frac{N^{1/40+\xi-\eta}}{2P_0Z_0}\le y\le\Delta\le\sqrt{X_q},\qquad 2y\le z=2qy\le y^{2}.
+\]
+In the notation of~\cite[Theorem~1]{Ford08} we have $z=y^{1+u}$ with
+$u=\log(2q)/\log y\le50\log(2q)/L\le1$, and part (v) of that theorem gives
+\[
+H(2X_q,y,z)\ll X_q\,u^{E}\Bigl(\log\frac2u\Bigr)^{-3/2}\ll X_q\Bigl(\frac{\log2q}{L}\Bigr)^{E}.
+\]
+Next, $\fM(Npq)\le9\fM(N)$ and
+$\fM(N)=\frac{\Sg(N)}{2C_2}\prod_{\ell\mid N,\ \ell>2}\frac{\ell}{\ell-1}\ll\Sg(N)\log L$: the primes
+$\ell\mid N$ with $\ell\le L$ contribute $\ll\log L$ by~\eqref{eq:mertens}, and at most $L$ primes
+$\ell>L$ divide $N$, which contribute a bounded factor. Also $\log X_q\ge L/2$ and $\omega(N)\le2L$. Hence, for each prime $q\nmid N$ with
+$p<q\le Z_0$ and each $t\in\{A,B\}$,
+\[
+\#\{w\le2X_q:\ N-pqw\ \text{prime},\ d\mid w\ \text{for some}\ d\in(y,z]\}
+\ll\Sg(N)\log L\cdot\frac{X_q}{L}\Bigl(\frac{\log2q}{L}\Bigr)^{E}+\frac{X_q}{L^{3}}+L .
+\]
+We multiply by $L$, sum over the two values of $t$ and over $q$, and use
+$\sum_{q\le Z_0}(\log2q)^{E}/q\le(2L^{1/16})^{E}\log L$, which follows from~\eqref{eq:mertens}. The terms
+with $q\le Z_0$ contribute
+\[
+\ll\Sg(N)\frac Yp(\log L)^{2}L^{-15E/16}+\frac Yp\,\frac{\log L}{L^{2}}+L^{2}Z_0+L\bigl(3YN^{-1/2}+2L\bigr).
+\]
+Since $15E/16>0.08>1/16$ and $Y/p\ge N^{1/2}$, we obtain $\Sigma(s)\ll\Sg(N)YL^{-1/16}/p$ for $N$ large,
+uniformly in $s\in I_p$. By Lemma~\ref{lem:CS}(ii) and $|I_p|\le2\ell_p$,
+$S_{p,Y}\ll\ell_p\Sg(N)YL^{-1/16}/p$, which is the claim by~\eqref{eq:norm}.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+Assume Hypothesis \textup{(DS)}. There is an absolute constant $C_5$ such that for every even
+$N\ge\max(N_1(\eta),N_2(\eta))$,
+\[
+\frac{1}{\Sg(N)Y}\sum_{\substack{p\le P_0\\ p\nmid N}}\Tclip_{p,Y}\le C_5\,L^{-1/160}.
+\]
+\end{corollary}
+
+\begin{proof}
+For $p\le P_0$ we have $b_p=1$, $\kappa_{p,Y}\le C_\kappa$ by Proposition~\ref{prop:kappa} and
+$r_{p,Y}\le C_4L^{-1/16}\log p$ by Proposition~\ref{prop:small}. By~\eqref{eq:slicebound} and
+Lemma~\ref{lem:mertens}(b) with $x=P_0$ and $f(u)=\sqrt u$,
+\[
+\sum_{p\le P_0}\frac{\sqrt{b_pr_{p,Y}\kappa_{p,Y}}}{p}\le\sqrt{C_\kappa C_4}\,L^{-1/32}\sum_{p\le P_0}\frac{\sqrt{\log p}}{p}
+\ll L^{-1/32}\sum_{j\ge0}\sqrt{2^{-j}L^{1/20}}\ll L^{1/40-1/32}. \qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{The middle range}\label{sec:middle}
+%======================================================================
+
+\begin{proposition}\label{prop:middle}
+Assume Hypothesis \textup{(RW)}. There is an absolute constant $C_6$ with the following property. Let
+$M\ge2$, $0<\xi\le1/100$ and $0<\eta\le10^{-7}/M$. There is $N_3(\xi,\eta,M)$ such that
+\[
+r_{p,Y}\le C_6\,t_p^{E/2}
+\]
+for every even $N\ge N_3(\xi,\eta,M)$ and every prime $p\nmid N$ with $P_0<p\le N^{M\eta}$.
+\end{proposition}
+
+\begin{proof}
+Let $N\ge N_{\mathrm{RW}}(\xi,\eta,M)$ be large, and write $t_p=\theta$, so
+$L^{-19/20}<\theta\le M\eta\le10^{-7}$. Put $Z=N^{\sqrt\theta}$; then $p<Z\le N^{1/40}$ and $p\le\Delta$.
+Fix $s\in I_p$ and put $A=e^{s}$, $B=e^{s}\Lambda_p$; by Lemma~\ref{lem:CS}(iii),
+$N^{1/40+\xi-\eta}/p\le A<B\le\Delta$. Let $\Sigma(s)$ be as in the proof of
+Proposition~\ref{prop:small}, and for $v\in\Vp_{p,Y}$ let $q=\Pmin(v)>p$.
+
+\emph{The terms with $q>Z$.} By Corollary~\ref{cor:rough} they contribute at most
+$C_3\Sg(N)Y/(p\sqrt\theta L)+YN^{-1/50}/p$.
+
+\emph{The terms with $q\le Z$.} The terms in which $N-pv$ is a prime power $\ell^{j}$, $j\ge2$, contribute
+at most $L(3YN^{-1/2}+2L)$ by Lemma~\ref{lem:exc}(i). In the other terms $N-pv$ is a prime larger than
+$N/2$, so $q\nmid N$. Write $v=qw$; then $w$ is squarefree with $\Pmin(w)>q$ and $X<w\le2X$,
+$X=Y/(pq)$, and by Lemma~\ref{lem:split} it has a divisor in $[A/q,A)$ or in $[B/q,B)$.
+Hypothesis~(RW), applied with $t=A$ and with $t=B$, bounds the contribution of each prime $q\nmid N$ with
+$p<q\le Z$ by
+\[
+2C_{\mathrm{RW}}\,\Sg(N)\,\frac{Y}{pq}\Bigl(\log\frac3\theta\cdot\frac{(\log2q)^{E-1}}{L^{E}}+\frac1L\Bigr).
+\]
+By Lemma~\ref{lem:mertens}(a) with $x=p$ and $f(u)=u^{E-1}$,
+\[
+\sum_{q>p}\frac{(\log2q)^{E-1}}{q}\le\sum_{q>p}\frac{(\log q)^{E-1}}{q}\ll(\log p)^{E-1}=(\theta L)^{E-1}.
+\]
+The primes $q$ with $p<q\le Z$ lie in at most $1+\log(\theta^{-1/2})/\log2$ ranges
+$p^{2^{j}}<q\le p^{2^{j+1}}$, so $\sum_{p<q\le Z}1/q\ll\log(3/\theta)$ by Lemma~\ref{lem:mertens}.
+Hence the terms with $q\le Z$ contribute
+\[
+\ll\Sg(N)\frac{Y}{pL}\log\frac3\theta\,\bigl(\theta^{E-1}+1\bigr)+L\bigl(3YN^{-1/2}+2L\bigr).
+\]
+
+Altogether, uniformly in $s\in I_p$,
+\[
+\Sigma(s)\ll\Sg(N)\frac{Y}{pL}\Bigl(\theta^{-1/2}+\theta^{E-1}\log\frac3\theta\Bigr)+\frac YpN^{-1/50}.
+\]
+By Lemma~\ref{lem:CS}(ii), $|I_p|\le2\ell_p$ and~\eqref{eq:norm}, and since $\log p=\theta L$,
+\[
+r_{p,Y}\ll\theta^{1/2}+\theta^{E}\log\frac3\theta+\theta LN^{-1/50}.
+\]
+Here $\theta^{1/2}\le\theta^{E/2}$; the function $\theta^{E/2}\log(3/\theta)$ is bounded on $(0,1]$; and
+$LN^{-1/50}\le L^{-1}\le\theta^{E/2}$ because $\theta>L^{-19/20}$.
+\end{proof}
+
+\begin{corollary}\label{cor:middle}
+Assume Hypothesis \textup{(RW)}. There is an absolute constant $C_7$ such that, for $M$, $\xi$, $\eta$ as
+in Proposition~\ref{prop:middle} and every even $N\ge\max(N_1(\eta),N_3(\xi,\eta,M))$,
+\[
+\frac{1}{\Sg(N)Y}\sum_{\substack{P_0<p\le N^{M\eta}\\ p\nmid N}}\Tclip_{p,Y}\le C_7\,\eta^{E/4}.
+\]
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:slicebound} and Propositions~\ref{prop:kappa} and~\ref{prop:middle}, the class of $p$
+contributes at most $\sqrt{C_\kappa C_6}\,b_p\,t_p^{E/4}/p$. For $p\le N^{2\eta}$ we use $b_p\le1$ and
+Lemma~\ref{lem:mertens}(b) with $x=N^{2\eta}$ and $f(u)=(u/L)^{E/4}$:
+\[
+\sum_{p\le N^{2\eta}}\frac{t_p^{E/4}}{p}\le C_M\sum_{j\ge0}\bigl(2^{-j}\cdot2\eta\bigr)^{E/4}\ll\eta^{E/4}.
+\]
+For $p>N^{2\eta}$ we have $b_p=2\eta/t_p$, and Lemma~\ref{lem:mertens}(a) with $x=N^{2\eta}$ and
+$f(u)=2\eta(u/L)^{E/4-1}$ gives
+\[
+\sum_{p>N^{2\eta}}\frac{2\eta\,t_p^{E/4-1}}{p}\le C_M\sum_{j\ge0}2\eta\bigl(2^{j}\cdot2\eta\bigr)^{E/4-1}\ll\eta^{E/4}.
+\]
+The implied constants do not depend on $M$.
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+%======================================================================
+
+Assume (DS) and (RW). Let $M\ge2$, $0<\xi\le1/100$, $0<\eta\le10^{-7}/M$, and let $N$ be even with
+$N\ge\max(N_1(\eta),N_2(\eta),N_3(\xi,\eta,M))$ and $L^{1/20}\le M\eta L$, so that $P_0\le N^{M\eta}$.
+All terms of~\eqref{eq:Xi} are non-negative. By Lemma~\ref{lem:exc}(iii) the terms with $(m,N)>1$
+contribute at most $N^{-1/3}$. Every other squarefree $m\in(Y,2Y]$ lies in exactly one class
+$\Tclip_{p,Y}$ with $p=\Pmin(m)\nmid N$, and by Corollary~\ref{cor:cert} the classes with $p>\Delta$
+contribute nothing. Hence
+\[
+\Xi_\eta(N)\le N^{-1/3}+\frac{1}{\Sg(N)Y}\Bigl(\sum_{p\le P_0}+\sum_{P_0<p\le N^{M\eta}}+\sum_{N^{M\eta}<p\le\Delta}\Bigr)\Tclip_{p,Y},
+\]
+the sums being over primes $p\nmid N$. The first sum is bounded by Corollary~\ref{cor:small} and the
+second by Corollary~\ref{cor:middle}. The third is the sum estimated in the proof of
+Theorem~\ref{thm:uncond}(iii) with $\theta=M\eta\ge2\eta$, and is at most $C_8/M$ times $\Sg(N)Y$ with
+$C_8=4\sqrt{C_rC_\kappa}\,C_M$. Therefore
+\begin{equation}\label{eq:final}
+\Xi_\eta(N)\le N^{-1/3}+C_5L^{-1/160}+C_7\,\eta^{E/4}+\frac{C_8}{M}.
+\end{equation}
+The constants $C_5,C_7,C_8$ are absolute. Given $\eps>0$, let $M=\max(2,\lceil4C_8/\eps\rceil)$ and
+\[
+\eta_0(\eps)=\min\Bigl(\frac{10^{-7}}{M},\Bigl(\frac{\eps}{4C_7}\Bigr)^{4/E}\Bigr).
+\]
+For $\eta\in(0,\eta_0(\eps)]$ the last two terms of~\eqref{eq:final} are at most $\eps/4$ each, and the
+first two are at most $\eps/2$ together once $N$ exceeds a number depending on $\eps$. This gives the
+first form of the theorem, with $N_0(\eta,\eps,\xi)$ the maximum of the thresholds used; the
+form~\eqref{eq:main} is equivalent to it. \qed
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\begin{remark}\label{rem:rate}
+In~\eqref{eq:final} the parameter $M$ is free subject to $M\ge2$ and $M\eta\le10^{-7}$. With
+$M=\lfloor10^{-7}/\eta\rfloor$ one obtains, under (DS) and (RW),
+\[
+\limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\Xi_\eta(N)\ll\eta^{E/4}\qquad(0<\eta\le5\cdot10^{-8}),
+\]
+with $E/4=0.0215\ldots$
+\end{remark}
+
+\begin{remark}\label{rem:where}
+Hypothesis~(DS) is used only for the classes with $p\le\exp(L^{1/20})$, and Hypothesis~(RW) only for
+those with $\exp(L^{1/20})<p\le N^{M\eta}$. In both cases the hypothesis bounds the mass of the support of
+the band sum; the quadratic moment is bounded without hypothesis for every $p$
+(Proposition~\ref{prop:kappa}). The arguments of Sections~\ref{sec:window}--\ref{sec:proof} are
+effective, so the threshold $N_0(\eta,\eps,\xi)$ is effective whenever $N_{\mathrm{RW}}(\xi,\eta,M)$ is.
+\end{remark}
+
+\begin{remark}\label{rem:exponent}
+The exponent $21/40$ enters Theorem~\ref{thm:uncond} in two places. The inequality
+$\frac12+\eta<\frac{21}{40}+\xi$ puts every $m\in(Y,2Y]$ above $K_+$, which is used in
+Corollary~\ref{cor:cert}. The exponent count in the proof of Proposition~\ref{prop:twosieve} compares
+the product of the six moduli, at most $\Delta^{2}N^{3/20}$, with the square root of the length $Y/p$ of
+the range of $v$; the resulting exponent is $-\frac1{20}+2\xi+\frac52\eta$.
+\end{remark}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes. II},
+Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+
+\bibitem{BDT} R. de la Bret\`eche, F. Dress and G. Tenenbaum, \emph{Remarques sur une somme li\'ee \`a la
+fonction de M\"obius}, Mathematika \textbf{66} (2020), 416--421.
+
+\bibitem{Ford08} K. Ford, \emph{The distribution of integers with a divisor in a given interval},
+Ann. of Math. (2) \textbf{168} (2008), 367--433.
+
+\bibitem{Ford21} K. Ford, \emph{Rough integers with a divisor in a given interval},
+J. Aust. Math. Soc. \textbf{111} (2021), 17--36.
+
+\bibitem{Gri} L. Grimmelt, \emph{Goldbach numbers in short intervals},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{23} (2022), 1395--1416.
+
+\bibitem{HR} H. Halberstam and H.-E. Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
+
+\bibitem{Lee} Y. Lee, \emph{The negative part of a truncated M\"obius window along shifted primes},
+preprint, 2026; directory \texttt{P16-clipped-certificate} of the repository that contains this paper.
+
+\bibitem{MV07} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical
+Theory}, Cambridge Stud. Adv. Math. 97, Cambridge University Press, Cambridge, 2007.
+
+\end{thebibliography}
+
+\end{document}

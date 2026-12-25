@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "paper_id": "P17-mobius-window-short-intervals",
+  "public_directory": "P17-mobius-window-short-intervals",
+  "public_repository": "https://github.com/soke91/arithmetic-convolution-fields",
+  "source_snapshot": "9bdb44b3",
+  "paper_source": "P17-mobius-window-short-intervals.tex",
+  "paper_pdf": "P17-mobius-window-short-intervals.pdf",
+  "paper_files": [
+    {
+      "path": "P17-mobius-window-short-intervals.tex",
+      "sha256": "4debc303166e704cffc28cf8611d43121db1b45ac1534a7c8502e2d1d1321000",
+      "imported_from": "generations/v3/paper/localized_clipped_certificate.tex",
+      "source_commit": "9bdb44b3"
+    },
+    {
+      "path": "P17-mobius-window-short-intervals.pdf",
+      "sha256": "8c854e51aff11a7cbe382e6a3ee99b635889564fce000adb4bdee7f09721867b",
+      "imported_from": "generations/v3/paper/localized_clipped_certificate.pdf (pdflatex x3 of the .tex in texlive/texlive:latest-small: errors 0, undefined 0, overfull 0, underfull 0, 19 pp.)",
+      "source_commit": "9bdb44b3"
+    },
+    {
+      "path": "history/2026-12-25/localized_clipped_certificate.tex",
+      "sha256": "27f144e3cc366655df489950c27c7e01ace22f864bbf8287fe9cb2e511591030",
+      "imported_from": "generations/v3/paper/localized_clipped_certificate.tex at commit dee60fd9 (2026-12-25), unchanged",
+      "source_commit": "dee60fd9"
+    },
+    {
+      "path": "history/2026-12-25/localized_clipped_certificate.pdf",
+      "sha256": "6ac9db23ecaa0b7b3ab7dc43d9a8c5c662aa13a29eaccc8b56f59969e9e6bc7d",
+      "imported_from": "generations/v3/paper/localized_clipped_certificate.pdf at commit dee60fd9 (2026-12-25), unchanged (17 pp.)",
+      "source_commit": "dee60fd9"
+    }
+  ],
+  "projection_sources": [
+    "generations/v3/paper/localized_clipped_certificate.tex"
+  ],
+  "artifacts": [],
+  "formalization": {
+    "status": "none",
+    "note": "No formalization accompanies this paper.",
+    "files": []
+  },
+  "generated_directories": [],
+  "editing_rule": "Edit the paper source at the path this file names; the copies in this directory are generated from it. The files under history/ are not edited.",
+  "readme_reproduce": "**The paper.** `P17-mobius-window-short-intervals.tex`, *The negative part of a truncated Möbius window along\nshifted primes on short intervals* (19 pp.). **It has not been refereed.**\n\nNotation: `N` is an even integer, `L = log N`, `K₋ = N^{1/2−η}`, `K₊ = N^{1/2+η}`,\n`F_K(m) = Σ_{d | m} μ(d) (log(m/(Kd)))₊`, `D_η(m; N) = F_{K₋}(m) − F_{K₊}(m)`, `x₊ = max(x, 0)`, `x₋ = max(−x, 0)`,\n`P⁻(m)` is the least prime factor of `m`, and `𝔖(N)` is the singular series of the binary Goldbach problem. For\nfixed `0 < ξ ≤ 1/100` put `Y = N^{21/40+ξ}` and\n\n    Ξ_η(N) = (𝔖(N) Y)^{-1} Σ_{Y < m ≤ 2Y, m squarefree} Λ(N − m) (D_η(m; N))₋ .\n\n`E = 1 − (1 + log log 2)/log 2 = 0.08607…` is the exponent in Ford's theorem on integers with a divisor in a dyadic\ninterval. What the paper states (statement numbers as in the PDF):\n\n* **Theorem 1.1.** There is an absolute constant `C_*` such that for every `η ∈ (0, 1/2000]` there is `N₀(η, ξ)`\n  with `Ξ_η(N) ≤ C_* η^{E/2}` for every even `N ≥ N₀(η, ξ)`; here `E/2 = 0.0430…`. Consequently\n  `limsup_{η↓0} limsup_{N→∞, N even} Ξ_η(N) = 0`. The parameter `η` is fixed before `N → ∞`. The theorem is an upper\n  bound; no lower bound for `Ξ_η(N)` is proved.\n* **Theorem 1.2.** The squarefree `m ∈ (Y, 2Y]` are sorted by their least prime factor `p`. Put `t_p = log p / L`,\n  `ℓ_p = min(log p, 2ηL)` and `b_p = ℓ_p / log p`; `S_{p,Y}` and `W_{p,Y}` are the support mass and the quadratic\n  moment of the class of `p`, defined in display (2.5) of the paper. For `0 < η ≤ 10⁻³` and every even\n  `N ≥ N₂(η)`, with an absolute constant `C`:\n  (i) `(D_η(m; N))₋ = 0` for every integer `m ∈ (Y, 2Y]` with `P⁻(m) > 2Y/K₋ = 2N^{1/40+ξ+η}`;\n  (ii) `W_{p,Y} ≤ C b_p 𝔖(N) Y/p` for every prime `p ≤ 2Y/K₋` with `p ∤ N`;\n  (iii) `S_{p,Y} ≤ C t_p^E 𝔖(N) Y ℓ_p/(p log p)` for every prime `p ≤ N^{1/1000}` with `p ∤ N`;\n  (iv) `Σ_{Y < m ≤ 2Y, m squarefree, P⁻(m) > N^θ} Λ(N − m) (D_η(m; N))₋ ≤ C (η/θ) 𝔖(N) Y` for every real `θ ≥ 2η`.\n* **Remark 9.2.** The same proof bounds the absolute value: for `η` and `N` as in Theorem 1.1,\n  `Σ_{Y < m ≤ 2Y, m squarefree} Λ(N − m) |D_η(m; N)| ≤ C η^{E/2} 𝔖(N) Y`.\n\nThe proofs use Selberg's sieve for integers in arithmetic progressions, the estimates of Mertens and Chebyshev, a\nbound for `Σ_{d ≤ t} μ(d)/d`, and two bounds of Ford for integers without small or without large prime factors.\nThey use nothing about primes in short intervals or in arithmetic progressions. The paper contains no statement\nabout Goldbach numbers in short intervals.\n\n**Constants.** The constants `C_*` and `C` are absolute. As the proof is written they are very large. The paper\ncomputes no constant and no threshold, and no effectivity is claimed.\n\n**Neighbouring announcements.** Bounds for related Möbius divisor sums over long ranges have been announced by\nW. Aquila (Hexagon 2611.01098v1, 26 November 2026), by Y. Shmalo (two preprints, Zenodo\ndoi:10.5281/zenodo.25222068 and doi:10.5281/zenodo.25221928, the versions of 15 December 2026 of the records\ndoi:10.5281/zenodo.25154155 and doi:10.5281/zenodo.25156426) and by M. Wakid (Hexagon 2612.04274v2, 24 December\n2026; first version 19 December 2026). In each of them the integers `N − p`, or `m`, range over an interval whose\nlength is of the order of its endpoint, and none of them bounds a sum over a window `(Y, 2Y]` as above. The\nintroduction of the paper says what each of them bounds. The paper uses none of them.\n\n**The companion paper.** The same sum over all squarefree `m < N`, normalised by `𝔖(N) N`, is the subject of the\npaper in `P16-mobius-window-shifted-primes/`. The present paper cites it for comparison; no proof here uses it.\n\n**History.** `history/2026-12-25/` holds the first version of this manuscript, LaTeX source and PDF (17 pp.),\nunchanged; their SHA-256 values are in `PACKET.json` and in `NOTICE-2026-12-25.md` at the root of the repository\n(Section 3 of the notice is this paper). That version states the main claim under two hypotheses, (DS) and (RW),\nwhich are upper bounds for the number of integers with a divisor in a given interval along `N − Dn`; its rate\nunder them is `η^{E/4}`. The present version has no hypothesis, and it neither states nor uses (DS) or (RW): the\nbound for the support that they supplied is now Proposition 7.1, which rests on Proposition 6.4, proved in the\ntext. The source in `history/` names the companion's directory `P16-clipped-certificate`; the directory is\n`P16-mobius-window-shifted-primes/`.\n\n**Not in this directory.** The notice also gives the SHA-256 of proof notes of 14 November 2026 and says that the\nproofs of the two auxiliary estimates are in them. They are working notes and are not part of this directory; the\nproofs of Propositions 6.3, 6.4 and 7.1 in the paper follow a different argument from that of the notes. No\nancillary code exists: the paper is a proof and quotes no computed evidence, so there is no `code/`, `results/` or\n`lean/` directory and nothing to run."
+}

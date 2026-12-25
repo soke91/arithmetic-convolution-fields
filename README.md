@@ -23,10 +23,11 @@ run, or moved on its own.
 | [`P14-liouville-self-correlation/`](P14-liouville-self-correlation/) | A constant saving in the binary additive problem for the Liouville function | not submitted; release tags `P14-v1` and `P14-v2` (current) |
 | [`P15-small-primes-goldbach/`](P15-small-primes-goldbach/) | Small prime summands in the binary and ternary Goldbach problems | not submitted; release tag `P15-v1` |
 | [`P16-mobius-window-shifted-primes/`](P16-mobius-window-shifted-primes/) | The negative part of a truncated Möbius window along shifted primes | not submitted; not refereed; release tag `P16-v1` |
+| [`P17-mobius-window-short-intervals/`](P17-mobius-window-short-intervals/) | The negative part of a truncated Möbius window along shifted primes on short intervals | not submitted; not refereed; release tag `P17-v1` |
 
 [`NOTICE-2026-12-25.md`](NOTICE-2026-12-25.md) records the statements of three manuscripts and the SHA-256 hashes
-of their files as of 25 December 2026. The first two are released as `P12-residue-size-stratification/` and
-`P16-mobius-window-shifted-primes/`; the third is in preparation.
+of their files as of 25 December 2026. They are released as `P12-residue-size-stratification/`,
+`P16-mobius-window-shifted-primes/` and `P17-mobius-window-short-intervals/`.
 
 **Why one paper has an `-r1` directory and the others do not.** The cell-mean
 paper is with a journal, and a paper under review has to stay citable as the
