@@ -1,0 +1,41 @@
+constants_certificate.py: Section 11 (Lemma 11.3, Proposition 11.4, Theorem 11.5); numba threads 4
+B = 2^26, E = 2^16, T_max = 2^22; M = 512 directions, h on 2^17 cells, search grid 2^12; kappa = 0.6 log 2 + 1e-06; M0 = 131072
+primes <= B: 3957809; orders of 2 computed; direct check on the first 2000 odd primes: 0 mismatches (6.7 s)
+
+[Proposition 11.4] head (B-smooth, eps <= E) = 1.9366643248; tail of the head <= 1.8818e-04; l > 1: T <= T_max <= 4.5626e-04, T > T_max <= 1.9536e-05
+   primes p <= B with eps(p) <= E: 40161; P_B <= 24.310998; min W_B = -4.44e-16; beta = 0.1538
+   R0 in [1.9366643238234, 1.9373283003292]  (ends rounded out at 10 digits: 1.9366643238, 1.9373283004)
+   C0 in [0.660161796690292, 0.660161816365967]
+   rounded: R0 in [1.936664, 1.937329]; C0 <= 0.6601618164
+   the printed gap: the computed ends lie 3.24e-07 and 7.00e-07 inside [1.936664, 1.937329]
+   direct sums D(K), K = 10^3..10^7: 1.9205786358, 1.9326970252, 1.9356721141, 1.9364218184, 1.9366118572
+
+[Lemma 11.3] (24.8 s) largest threshold lambda_j = 0.78942331 at j = 0 (c = 0.000000, t = 1.004166); divided by cos(pi/M): 0.78943817; c1 <= 0.789439
+   j=  0 c=0.00000 t=1.0042 rho_est=1.457614392 rho_cert=1.457645819 K=1.974 lambda=0.7894233
+   j=  1 c=0.00195 t=1.0043 rho_est=1.457698428 rho_cert=1.457729875 K=1.974 lambda=0.7893857
+   j=  2 c=0.00391 t=1.0046 rho_est=1.457950603 rho_cert=1.457982081 K=1.975 lambda=0.7892728
+   j=  4 c=0.00781 t=1.0061 rho_est=1.458961974 rho_cert=1.458993549 K=1.977 lambda=0.7888213
+   j=  8 c=0.01562 t=1.0120 rho_est=1.463050697 rho_cert=1.463082607 K=1.988 lambda=0.7870165
+   j= 16 c=0.03125 t=1.0362 rho_est=1.480128932 rho_cert=1.480162132 K=2.035 lambda=0.7798158
+   j= 32 c=0.06250 t=1.1476 rho_est=1.562557475 rho_cert=1.562596787 K=2.266 lambda=0.7513084
+   j= 64 c=0.12500 t=2.1835 rho_est=2.678829180 rho_cert=2.678970158 K=6.713 lambda=0.6417816
+   j=128 c=0.25000 t=4.0000 rho_est=4.319056016 rho_cert=4.319452004 K=16.889 lambda=0.4697545
+   j=256 c=0.50000 t=3.1466 rho_est=2.618850716 rho_cert=2.619013439 K=4.477 lambda=0.4381531
+   sum of K_j over all 512 directions <= 6.3128e+03
+   rho_cert >= rho_est, within 1.063e-04: True
+   threshold at the exact rate 0.6 log 2, c = 0: 0.78940084 at t = 1.004164 (Pintz and Ruzsa: 0.7894009)
+   L = 14, lambda = 0.7, c = 0: measure 1.3916e-03 <= bound 2.0541e-02: True
+
+[Theorem 11.5] odd squarefree m <= 131072: 53123; orbit convolutions 26.3 s
+   exact mass identities: 0 failures; max |eps P(1) - 1| = 3.33e-16; P(k+1) <= P(k): True
+   T(M0) >= 1.9358179786; T(10^5) = 1.9356721140875, direct sum D(10^5) = 1.9356721140875
+   heads at e <= 60000, convolution path against trigonometric path: max difference 5.55e-17
+   k=1: A_H(k) = 0.2781479271;  A(1) in [0.278147, 0.278951]  (second bound: A(1) <= 0.278951)
+   k=2: A_H(k) = 0.0545852265;  A(2) in [0.054585, 0.055388]  (second bound: A(2) <= 0.055573)
+   k=3: A_H(k) = 0.0126976766;  A(3) in [0.012697, 0.013501]  (second bound: A(3) <= 0.013691)
+   k=4: A_H(k) = 0.0030918796;  A(4) in [0.003091, 0.003895]  (second bound: A(4) <= 0.004086)
+   tail C0 R0 - 1 - A_H(1) <= 8.0270e-04
+
+caps used by the paper: c1 <= 0.789439, R0 <= 1.937329, C0 <= 0.6601618164, A(3) <= 0.013501, A(4) <= 0.003895
+elapsed 91.6 s
+certificate VALID

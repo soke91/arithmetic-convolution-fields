@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "paper_id": "P12-residue-size-stratification",
+  "public_directory": "P12-residue-size-stratification",
+  "public_repository": "https://github.com/soke91/arithmetic-convolution-fields",
+  "source_snapshot": "88679b28",
+  "paper_source": "P12-residue-size-stratification.tex",
+  "paper_pdf": "P12-residue-size-stratification.pdf",
+  "paper_files": [
+    {
+      "path": "P12-residue-size-stratification.tex",
+      "sha256": "47bd9675974168b721a35115c70c4b5f71fc409e925dd3500fae93827a757e61",
+      "imported_from": "papers/P12-residue-size-stratification/P12-residue-size-stratification.tex",
+      "source_commit": "88679b28"
+    },
+    {
+      "path": "P12-residue-size-stratification.pdf",
+      "sha256": "228a5656f3aae9effde1205b01c29e9ad3f0a21b42b34699a4855db94623721f",
+      "imported_from": "pdflatex x3 of the .tex in ghcr.io/xu-cheng/texlive-small (errors 0, undefined 0, overfull 0, underfull 14, 59 pp.)",
+      "source_commit": "88679b28"
+    },
+    {
+      "path": "history/2026-11-15/P12-residue-size-stratification.tex",
+      "sha256": "a914279a027821ac86f015223df9130505504bc765649b7ac4c244cc7c2ea0ed",
+      "imported_from": "papers/P12-residue-size-stratification/P12-residue-size-stratification.tex at commit 0d91cd9c (2026-11-15), unchanged",
+      "source_commit": "0d91cd9c"
+    },
+    {
+      "path": "history/2026-11-15/P12-residue-size-stratification.pdf",
+      "sha256": "ba428a718108b6e19b8d72aef79c7172fffbbb65bd7a7e181fb1e7e6e6a83319",
+      "imported_from": "papers/P12-residue-size-stratification/P12-residue-size-stratification.pdf at commit 0d91cd9c (2026-11-15), unchanged (58 pp.)",
+      "source_commit": "0d91cd9c"
+    }
+  ],
+  "projection_sources": [
+    "papers/P12-residue-size-stratification/P12-residue-size-stratification.tex"
+  ],
+  "artifacts": [
+    {
+      "kind": "code",
+      "name": "profile_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/profile_certificate.py",
+      "sha256": "3e4b660fc7836659484fa12ffbcd3ce3df95afe5b9d1bffa1a9ca5bb9fa060c6"
+    },
+    {
+      "kind": "code",
+      "name": "constants_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/constants_certificate.py",
+      "sha256": "8afcd0eb4694e75986817c7034b862e57ae18f20fc22c0802b42c1e88f078f78"
+    },
+    {
+      "kind": "code",
+      "name": "lucas_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/lucas_certificate.py",
+      "sha256": "de6dc3f4cc04c1c793e2466beb802055066ddd824f1dc131485e9fb731b686da"
+    },
+    {
+      "kind": "code",
+      "name": "estep_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/estep_certificate.py",
+      "sha256": "e51c6784d5c9f1c02b727273f129f191aa1affce660234c4f792afb8e5380ea1"
+    },
+    {
+      "kind": "code",
+      "name": "k5_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/k5_certificate.py",
+      "sha256": "de1e6cd377184b389f959a9e83142ababc96541c97a413249f50efcd26d86d4a"
+    },
+    {
+      "kind": "code",
+      "name": "romanov_certificate.py",
+      "source": "papers/P12-residue-size-stratification/code/romanov_certificate.py",
+      "sha256": "30653f11eb65cde6a59b6968dc07f6e33cff87f6bf8051d76793876cc7028557"
+    },
+    {
+      "kind": "results",
+      "name": "profile_parameters.json",
+      "source": "papers/P12-residue-size-stratification/results/profile_parameters.json",
+      "sha256": "7da4fee8dd89045032e9798d901ffd10994609b767a0414b9ee6b63d5f5a6443"
+    },
+    {
+      "kind": "results",
+      "name": "profile_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/profile_certificate.json",
+      "sha256": "3ac90d25af644a46f07d60167cb59bd2af163e73a45e684a442012ec27b41540"
+    },
+    {
+      "kind": "results",
+      "name": "profile_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/profile_certificate.txt",
+      "sha256": "6ae36da46c07b92456eeddf97d545b30e5ba44460fa52038a304503f360699ac"
+    },
+    {
+      "kind": "results",
+      "name": "profile_compare.json",
+      "source": "papers/P12-residue-size-stratification/results/profile_compare.json",
+      "sha256": "92c741ab01a55052bac11eb6f897f1452e7de32999243f2af2d3a52046fbdadd"
+    },
+    {
+      "kind": "results",
+      "name": "profile_compare.txt",
+      "source": "papers/P12-residue-size-stratification/results/profile_compare.txt",
+      "sha256": "9b2ca2dd7048fecda3e8e0f7f57ef58ed136139bafeac4a8e151e8d2b63730fd"
+    },
+    {
+      "kind": "results",
+      "name": "constants_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/constants_certificate.json",
+      "sha256": "a59f706d58b96e93038654e5624e73098514d26446d663ab40234b9c3e14577b"
+    },
+    {
+      "kind": "results",
+      "name": "constants_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/constants_certificate.txt",
+      "sha256": "6e40b6f666111079a0617a635a02905ae67d207fe525dafa454449f600e4d844"
+    },
+    {
+      "kind": "results",
+      "name": "lucas_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/lucas_certificate.json",
+      "sha256": "a1bcebd3e09e835249f299824d442d5c7c31f6dcafb276251820d3ca5a3a2852"
+    },
+    {
+      "kind": "results",
+      "name": "lucas_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/lucas_certificate.txt",
+      "sha256": "d402a15107471e835a10cf200aa26e946d155e1fa5f1631df677863075c3e714"
+    },
+    {
+      "kind": "results",
+      "name": "estep_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/estep_certificate.json",
+      "sha256": "1712a22733fae594e187bd3cc36550e6908c6a10b3254fb4ae3a0e8dee514716"
+    },
+    {
+      "kind": "results",
+      "name": "estep_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/estep_certificate.txt",
+      "sha256": "c09032d2de0f44aefc449b50739743f2c8a6fb317e7b45ce0ddb1e8297cb9d21"
+    },
+    {
+      "kind": "results",
+      "name": "k5_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/k5_certificate.json",
+      "sha256": "323df6b9497a7240cd5f7fa869aba1f9f2a2423632b192e1d69ff373687193aa"
+    },
+    {
+      "kind": "results",
+      "name": "k5_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/k5_certificate.txt",
+      "sha256": "9432a27eddf1d7d35a3b674e86672724a01a390b64e0d50950c889884e33651a"
+    },
+    {
+      "kind": "results",
+      "name": "romanov_certificate.json",
+      "source": "papers/P12-residue-size-stratification/results/romanov_certificate.json",
+      "sha256": "bbcf7fd54c2c698537e292e6d4cbcfb132c8498f854975328a7a4fcc979ac5ed"
+    },
+    {
+      "kind": "results",
+      "name": "romanov_certificate.txt",
+      "source": "papers/P12-residue-size-stratification/results/romanov_certificate.txt",
+      "sha256": "3ed62fc667848b6068108585abafd1641bb9b4158f22eb6b81353b35a98fa2c1"
+    }
+  ],
+  "formalization": {
+    "status": "library-in-packet",
+    "note": "A standalone Lean 4 / mathlib v4.33.1 project (lean/), one file, formalizing exact finite steps of the paper: the weights of the 2-alpha law and the averages of the certified endpoints (6.645022, 6.749476, 6.644881340); the arithmetic of the criterion of Proposition 11.2 in the proofs of Theorems A and D (0.977589; B_3^2 <= 0.999990694787) with its monotonicity in every constant; the margins of the proof of Theorem B; the shell combination of Theorem 9.5; the certificate |p(u)| <= q|u|^2 of Lemma 15.10 on the 64-sided polygon, proved in full from the thresholds c_k; the exact value of the criterion (V-hat <= 0.947458557, < 1 up to 7.070305) in the proof of Theorem E; the arithmetic of Remark 14.2; and the reductions of Theorems A, B, D, E and 9.5 from their analytic inputs, which are fields of hypothesis structures. No sorry; axioms in lean/axioms.txt (propext, Classical.choice, Quot.sound only). No main theorem and no analytic estimate is formalized, the interval computations are not formalized, and lean/README.md states the boundary statement by statement.",
+    "files": [
+      {
+        "path": "lean/ResidueSizeStratification.lean",
+        "source": "papers/P12-residue-size-stratification/lean/ResidueSizeStratification.lean",
+        "sha256": "343f41fa6ad7c6f1a9d9ae5b7c89a148018e6aab6b3fb67cf5c9d9b01441e35a"
+      },
+      {
+        "path": "lean/axioms.txt",
+        "source": "papers/P12-residue-size-stratification/lean/axioms.txt",
+        "sha256": "ccf848fe206b84de0797fa2467975da6f33259c85a4900b989f83e139e8a05eb"
+      },
+      {
+        "path": "lean/lean-toolchain",
+        "source": "papers/P12-residue-size-stratification/lean/lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      {
+        "path": "lean/lakefile.toml",
+        "source": "papers/P12-residue-size-stratification/lean/lakefile.toml",
+        "sha256": "51dab880ac1d408e04a185fa6abe16c120bc10a8713518d4a26b6a4eeeda7949"
+      },
+      {
+        "path": "lean/lake-manifest.json",
+        "source": "papers/P12-residue-size-stratification/lean/lake-manifest.json",
+        "sha256": "da1835a66a044e7f8b145ceada317808ff32242eef68bf27f0e71499f0745066"
+      },
+      {
+        "path": "lean/README.md",
+        "source": "papers/P12-residue-size-stratification/lean/README.md",
+        "sha256": "05c1511fc18677f9b94dc0f68d1395c50f2f50aac33e1e9ea3fa0f4f75e5c48b"
+      }
+    ]
+  },
+  "generated_directories": [
+    "code",
+    "results"
+  ],
+  "editing_rule": "Edit the paper source, the evidence and the Lean development at the sources this file names; the copies in this directory are generated from them.",
+  "readme_reproduce": "**The paper.** `P12-residue-size-stratification.tex`, *Residue-size stratification of upper-bound sieve\nconstants, with applications to Linnik's problem, to Lucas numbers and to Romanov's constant* (59 pp.).\n**It has not been refereed.** What it states (statement numbers as in the PDF):\n\n* **Theorem 1.1, Proposition 1.2 (uniform level).** For `α ∈ (0, 1]` and an admissible parameter set `P`, the\n  bound `#{p ≤ N : p + h prime} ≤ (C₁(α; P) + ε) C₀ N (log N)⁻² ∏_{p | h, p > 2} (p − 1)/(p − 2)` holds for all\n  `0 < |h| < N^α` once `N ≥ N₀(α, P, ε)`; the threshold is ineffective. Under the floating-point model (F) of\n  Section 10.2, `C₁(α_i; P_i)` lies in the intervals of Table 1 for `α_i = i/20`, the mean over differences of\n  powers of two is `C̄₁ ≤ 6.645022`, and `C₁(1; P₁) ≤ 6.784973`.\n* **Theorem C.** For `ℓ` odd and squarefree, the same bound with the constant `C₁(α; P)` for prime pairs\n  `p₁ − p₂ = h`, `p₂ ≡ k (mod ℓ)`, and its average over the differences of powers of two (Theorem 9.5).\n* **Corollary 1.3, Theorem 17.8.** Under (F), the lower density `d` of `{p + 2^a}` satisfies `d ≥ 0.127532`; also\n  `d ≥ 0.129310` (with the bound of Kim and Sarnak at the archimedean place) and `d ≥ 0.119557` (with the classical\n  per-class constant 8 and the paper's bound for the sum over the classes).\n* **Theorem B.** Under Hypothesis (S) of Section 16 and (F): every sufficiently large positive integer is the sum\n  of two primes and six Lucas numbers. Hypothesis (S) is a list of statements of Z.-W. Sun's preprint\n  arXiv:2608.18197v1, used as printed.\n* **Theorem E.** Under (F) and the arithmetic model (F1′): every sufficiently large even integer is the sum of two\n  primes and five powers of two. P. Wu and Q. Peng announced the same statement on 12 December 2026\n  (doi:10.5281/zenodo.25114467) with a different proof; the introduction of the paper states the comparison.\n* **Theorems D and A.** Under (F) and (F1′), six powers of two; under (F) and (F′), seven.\n\nThe models (F), (F′) and (F1′) are assumptions on the arithmetic in which the constants were computed (IEEE\nbinary64 with correctly rounded operations, and stated accuracies for the library functions that occur); Section\n10.2 states them. Section 1.6 of the paper says which steps are proved there and which are cited.\n\n`history/2026-11-15/` holds the LaTeX source and the PDF of this paper as they stood on 15 November 2026,\nunchanged (their SHA-256 values are in `PACKET.json` and in `NOTICE-2026-12-25.md` at the root of the repository);\nthe current text differs from them in its account of the literature (abstract, introduction, one paragraph each in\nSections 11 and 17, one locator in Section 9, bibliography) and in the order of three subsections of the\nintroduction, and in no statement, proof or constant.\n\n**What the code verifies.** Every computed number that a proof of the paper uses is produced by one of six\nprograms in `code/`, which write to `results/`. `results/profile_parameters.json` (the parameter sets of Table 2 as\nexact doubles) is the only input file.\n\n| script | paper | what it computes and checks |\n|---|---|---|\n| `code/profile_certificate.py` | Section 10: Proposition 10.2, Tables 1 and 2; the mean constant of Section 16.1 | the 21 enclosures of `C₁(α; P)` at the parameter doubles; admissibility; `C̄₁ ≤ 6.6450214`, `C̄₁⁽²⁾ ≤ 6.749476`, `C̄₁⁽ϖ⁾ ≤ 6.644881340`, `β̄ ≤ 3.322740670`, exactly from the stored upper ends; Table 1 as printed and Table 2 as the six-decimal rounding of the parameter file; controls against quadrature and against Lichtman's printed tables |\n| `code/profile_certificate.py --compare` | Section 10.3, the comparison with Lichtman's level functions | the same 21 points with Lichtman's three-variable level |\n| `code/constants_certificate.py` | Section 11: Lemma 11.3, Proposition 11.4, Theorem 11.5 | `c₁ ≤ 0.789439`, `R₀ ∈ [1.936664, 1.937329]`, `C₀ ∈ [0.660161796690, 0.660161816366]`, `A(3) ≤ 0.013501`, `A(4) ≤ 0.003895`, the direct partial sums and the controls of Section 11 |\n| `code/lucas_certificate.py` | Section 16: Lemma 16.6 and the proof of Theorem B | `A_LB ≤ 2.258826579`, `M_L(2,4) ≥ 1.993509772739`, `M_L(1,5) ≥ 1.993495331045`; the margins `m_e`, `m_o` and the break-even value `6.653583` in exact rationals; controls against the printed values of Sun and of Shen and Xu |\n| `code/estep_certificate.py` | Section 13: Lemma 13.6 | the rates of the transfer operator at 176 tilts, the constants `A`, `γ`, and the cell checks (R1), (R2) |\n| `code/k5_certificate.py` | Section 15: Lemmas 15.7 and 15.10, the proof of Theorem E | the rates in 33 directions at 96 tilts, the window constants `M_k`, the thresholds `c_k` of Table 3, the cell checks, the certificate on the polygon, and `V̂ ≤ 0.947458557` |\n| `code/romanov_certificate.py` | Section 17: Theorem 17.8 | the three lower bounds in exact integer and rational arithmetic, and the control against Elsholtz and Schlage-Puchta (`0.107888503` against their `0.10788`) |\n\nThe value that `k5_certificate.py` prints as `V(C1 = 6.749476)` is the rounded-root envelope `V̂` of the proof of\nTheorem E, an upper bound for `V`; the same holds for its other `V` lines and for the root `7.070305537`.\n`estep_certificate.py` and `k5_certificate.py` use only `+ − × /`, comparisons and `nextafter` in binary64, exact\nrationals for `π` and `log 2`, and interval arithmetic (60 digits) for `−log₂ r`; the transcendental functions of\n`numpy` and `math` raise an error while the bounds are computed. `romanov_certificate.py` uses no floating-point\nnumber in a bound.\n\nNot computed here: the numbers of Remark 14.2 (the paper states that no theorem depends on that remark); the\nvalues `+1.2·10⁻⁴` and `−1.7·10⁻⁴` at the end of Section 7.3, for which `profile_certificate.py` prints the\nenclosures `[-2.576e-03, +3.044e-03]` and `[-1.272e-03, +9.286e-04]`; and the comparison, after Lemma 13.6, with a\ncomputation that used the library functions.\n\n**Running it.** From this directory (each script locates `results/` relative to itself):\n\n```text\npython -m pip install numpy numba mpmath\npython -X utf8 code/profile_certificate.py\npython -X utf8 code/profile_certificate.py --compare\npython -X utf8 code/constants_certificate.py\npython -X utf8 code/lucas_certificate.py\npython -X utf8 code/estep_certificate.py\npython -X utf8 code/estep_certificate.py --verify\npython -X utf8 code/k5_certificate.py\npython -X utf8 code/k5_certificate.py --verify\npython -X utf8 code/romanov_certificate.py\n```\n\nTested with CPython 3.12.10 on Windows 10 (x86-64), numpy 2.5.3, numba 0.67.0, mpmath 1.3.0; no network access\nis needed. `estep_certificate.py` needs numpy and mpmath only. The numba programs use 4 threads unless\n`NUMBA_NUM_THREADS` is set, and numba writes its compilation cache beside the scripts unless `NUMBA_CACHE_DIR` is\nset. Measured peak memory: `romanov_certificate.py` 4.2 GiB (4.5 GB), `lucas_certificate.py` 1.1 GiB,\n`constants_certificate.py` 1.0 GiB, the others below 0.4 GiB. `constants_certificate.py` prints one numpy\n`RuntimeWarning: overflow encountered in expm1`: one of two upper bounds is infinite for large arguments, and the\nsmaller of the two is used.\n\nOrder matters in three places: `--compare` reads `results/profile_certificate.json`, and the two `--verify` runs\nread `results/estep_certificate.json` and `results/k5_certificate.json`; `k5_certificate.py` imports\n`code/estep_certificate.py`. The two `--verify` runs only read. **Every other run overwrites its own files in\n`results/`.**\n\n| command | runtime, 4 threads | runtime, 2 threads | writes | verdict |\n|---|---|---|---|---|\n| `profile_certificate.py` | 498 s | 472 s and 720 s | `results/profile_certificate.{json,txt}` | last line `certificate VALID`; before it `Cbar = … <= 6.6450214: True; <= 6.645022: True`, `Cbar^(2) = …, <= 6.749476: True`, `Cbar^(w) = …, <= 6.644881340: True; …`, `Table 1 … equals the printed table: True` |\n| `profile_certificate.py --compare` | 230 s | 377 s | `results/profile_compare.{json,txt}` | no verdict line; `largest increase of the upper end over the profile: 1.823e-04 at alpha = 1/20; largest for alpha >= 0.7: 1.534e-11` and `points where both ends are identical: ['17/20', '18/20', '19/20', '20/20', '183/200']` |\n| `constants_certificate.py` | 93 s | 128 s | `results/constants_certificate.{json,txt}` | last line `certificate VALID`; `caps used by the paper: c1 <= 0.789439, R0 <= 1.937329, C0 <= 0.6601618164, A(3) <= 0.013501, A(4) <= 0.003895` |\n| `lucas_certificate.py` | 623 s | 874 s | `results/lucas_certificate.{json,txt}` | last line `certificate VALID`; `printed: A_LB <= 2.258826579, M_L(2,4) >= 1.993509772739, M_L(1,5) >= 1.993495331045, 158063 moduli: True`; `Theorem B: … m_e = 0.0034385747 > 0.0034385, m_o = 0.0083849901 > 0.0083849; …: True`; seven lines `control …: PASS` |\n| `estep_certificate.py` | 202 s (one thread) | 254 s (one thread) | `results/estep_certificate.{json,txt}` | last line `certificate VALID`; `Lemma 13.6 numbers: H <= 18.72, gamma >= 0.5356559216, v0' >= 0.3689139794, margins >= 0.048043: True` |\n| `estep_certificate.py --verify` | 1 s | 2 s | nothing | last line `certificate VALID` |\n| `k5_certificate.py` | 219 s | 404 s | `results/k5_certificate.{json,txt}` | `certificate VALID` (the line before the last); `V(C1 = 6.749476) <= 0.947458557 ; 1 - V >= 0.052541443`; `largest C1 with V < 1: 7.070305537` |\n| `k5_certificate.py --verify` | 28 s | 31 s | nothing | last line `verify VALID` |\n| `romanov_certificate.py` | 226 s | 255 s | `results/romanov_certificate.{json,txt}` | last line `certificate VALID`; `modulus l0*61, per-class constant 6.749476: d >= 0.127532653`; `modulus l0*151, per-class constant 6.645022: d >= 0.129310788`; `modulus l0*61, per-class constant 8 and budget 6.645022: mu = 1/240 (J = 34): d >= 0.119557984` |\n\nThe runtimes include numba's compilation and were measured on a 12-thread machine that other programs were using\nat the same time. A valid run exits with status 0. A failed run prints `CHECK FAILED: …`, `certificate NOT VALID`,\n`certificate FAILED` or `verify FAILED` and exits with status 1 or 2.\n\n**What a rerun reproduces.** The JSON files of `constants_certificate.py`, `lucas_certificate.py`,\n`estep_certificate.py`, `k5_certificate.py` and `romanov_certificate.py` do not depend on the number of threads: a\nrerun with 2 threads gave the shipped files byte for byte, and their `.txt` files except for the lines that report\nelapsed times and the thread count. `profile_certificate.py` adds the row sums of each box sum in parallel, so the\nlast bits of its double-precision endpoints depend on the number of numba threads; at a fixed number of threads\ntwo runs gave the same bytes. The shipped `profile_certificate.*` and `profile_compare.*` were produced with 4\nthreads, the default. With 2 threads, 3 of the 42 endpoints differ from the shipped ones, by at most `1.8e-15`;\nthe endpoints at `α = 183/200` and `α = 1` are the same doubles, the three averages agree to the 16 digits\nprinted, every line of `profile_certificate.txt` other than timings and the thread count is the same, and every\ncheck passes. In `profile_compare.txt` one printed difference changes (`dn +2.398e-14` becomes `dn +2.309e-14` at\n`α = 15/20`); its summary lines are the same. Each run is checked in the same way: every box sum carries the pad\nof item (e) of the docstring of `profile_certificate.py`, and the program checks in every kernel call that row\nlength plus number of rows is below `10⁶`.\n\n**Lean.** `lean/` is a Lean 4 development of exact finite steps of the paper. From that directory, with the\ntoolchain `lean/lean-toolchain` names:\n\n```text\nlake exe cache get\nlake env lean ResidueSizeStratification.lean\n```\n\nThe first command fetches mathlib's prebuilt library; the second elaborates the file and prints the\n`#print axioms` block that `lean/axioms.txt` stores. A clean run reports no errors and no warnings, and every\ntheorem's axiom set is contained in mathlib's standard `[propext, Classical.choice, Quot.sound]`; a `sorryAx`\nin any entry would mean that statement is not proved. `lean/README.md` lists exactly which of the paper's\nstatements are formalized, and which letters of the Lean file correspond to which theorems of the paper."
+}

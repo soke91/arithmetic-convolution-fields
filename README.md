@@ -19,11 +19,13 @@ run, or moved on its own.
 | [`P2-no-go-divisor-switch/`](P2-no-go-divisor-switch/) | No weight that Bombieri–Vinogradov reaches extracts the Möbius-twisted von Mangoldt correlation: a no-go for the divisor-switch route | not submitted |
 | [`P7-parity-separation-tends-to-zero/`](P7-parity-separation-tends-to-zero/) | The parity-separation constant of level-$Q$ divisor weights tends to zero | not submitted; release tag `P7-v1` |
 | [`P10-short-variable-mobius/`](P10-short-variable-mobius/) | A ternary Möbius sum with one short variable | not submitted; release tag `P10-v1` |
+| [`P12-residue-size-stratification/`](P12-residue-size-stratification/) | Residue-size stratification of upper-bound sieve constants, with applications to Linnik's problem, to Lucas numbers and to Romanov's constant | not submitted; not refereed; release tag `P12-v1` |
 | [`P14-liouville-self-correlation/`](P14-liouville-self-correlation/) | A constant saving in the binary additive problem for the Liouville function | not submitted; release tags `P14-v1` and `P14-v2` (current) |
 | [`P15-small-primes-goldbach/`](P15-small-primes-goldbach/) | Small prime summands in the binary and ternary Goldbach problems | not submitted; release tag `P15-v1` |
 
-Three further manuscripts are in preparation; [`NOTICE-2026-12-25.md`](NOTICE-2026-12-25.md) records their
-statements and the SHA-256 hashes of the files as of 25 December 2026.
+[`NOTICE-2026-12-25.md`](NOTICE-2026-12-25.md) records the statements of three manuscripts and the SHA-256 hashes
+of their files as of 25 December 2026. The first is released as `P12-residue-size-stratification/`; two are in
+preparation.
 
 **Why one paper has an `-r1` directory and the others do not.** The cell-mean
 paper is with a journal, and a paper under review has to stay citable as the

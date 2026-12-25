@@ -1,0 +1,67 @@
+profile_certificate.py: Section 10 (Proposition 10.2, Tables 1 and 2); numba threads 4
+tables of F, f and omega built (3.9 s)
+F(4) = 1.021641552540 (quadrature) in [1.021641503484, 1.021641601597]: True
+f(5) = 0.998241724547 (quadrature) in [0.998241709710, 0.998241739383]: True
+F_hi(32) - 1 = 3.15e-08, 1 - f_lo(32) = 3.10e-08: True
+omega(3.5) = 0.560828864452 (quadrature) in [0.560824915582, 0.560832813349]: True; max of omega on [2, 8] <= 0.567145 <= 0.5676: True
+alpha=1/20     C1 in [6.444314972025, 6.466518486341]  sumG [27.911450, 27.986549]  G(mu) [5.862413, 5.886306]  sum(I+J) [0.1335678, 0.1370631]  min arg F 1.350  T_alpha - rho 0.0141  admissible True  [85s]
+alpha=2/20     C1 in [6.444396384245, 6.466494382010]  sumG [27.914806, 27.989588]  G(mu) [5.862473, 5.886171]  sum(I+J) [0.1330557, 0.1365316]  min arg F 1.350  T_alpha - rho 0.0128  admissible True  [103s]
+alpha=3/20     C1 in [6.445659056430, 6.467270455301]  sumG [27.942840, 28.016955]  G(mu) [5.862909, 5.886268]  sum(I+J) [0.1292233, 0.1324672]  min arg F 1.350  T_alpha - rho 0.0129  admissible True  [123s]
+alpha=4/20     C1 in [6.448602355411, 6.469869620336]  sumG [27.978155, 28.052013]  G(mu) [5.863791, 5.887024]  sum(I+J) [0.1254162, 0.1284610]  min arg F 1.352  T_alpha - rho 0.0133  admissible True  [142s]
+alpha=5/20     C1 in [6.454841328737, 6.475672540546]  sumG [28.036188, 28.110222]  G(mu) [5.866878, 5.890127]  sum(I+J) [0.1201937, 0.1228977]  min arg F 1.351  T_alpha - rho 0.0133  admissible True  [161s]
+alpha=6/20     C1 in [6.467116956949, 6.487627045076]  sumG [28.118930, 28.193238]  G(mu) [5.875090, 5.898386]  sum(I+J) [0.1152457, 0.1176756]  min arg F 1.352  T_alpha - rho 0.0136  admissible True  [180s]
+alpha=7/20     C1 in [6.483200856261, 6.503790899102]  sumG [28.241661, 28.318031]  G(mu) [5.886135, 5.909991]  sum(I+J) [0.1063456, 0.1085070]  min arg F 1.307  T_alpha - rho 0.0141  admissible True  [200s]
+alpha=8/20     C1 in [6.500097201311, 6.520491018638]  sumG [28.322378, 28.398251]  G(mu) [5.898086, 5.922060]  sum(I+J) [0.1052004, 0.1072965]  min arg F 1.329  T_alpha - rho 0.0147  admissible True  [219s]
+alpha=9/20     C1 in [6.518068792101, 6.538353802533]  sumG [28.474232, 28.551100]  G(mu) [5.910900, 5.934358]  sum(I+J) [0.0928199, 0.0947202]  min arg F 1.285  T_alpha - rho 0.0156  admissible True  [237s]
+alpha=10/20    C1 in [6.536355666173, 6.556767359067]  sumG [28.548454, 28.625836]  G(mu) [5.923127, 5.947127]  sum(I+J) [0.0938445, 0.0957365]  min arg F 1.290  T_alpha - rho 0.0149  admissible True  [257s]
+alpha=11/20    C1 in [6.555800535986, 6.576011674789]  sumG [28.657178, 28.734336]  G(mu) [5.936442, 5.960222]  sum(I+J) [0.0899041, 0.0916990]  min arg F 1.304  T_alpha - rho 0.0151  admissible True  [276s]
+alpha=12/20    C1 in [6.576051393188, 6.596143559373]  sumG [28.743805, 28.820471]  G(mu) [5.949700, 5.973579]  sum(I+J) [0.0902995, 0.0920808]  min arg F 1.322  T_alpha - rho 0.0147  admissible True  [296s]
+alpha=13/20    C1 in [6.597254005988, 6.617121436398]  sumG [28.876077, 28.952479]  G(mu) [5.964063, 5.987493]  sum(I+J) [0.0837334, 0.0854202]  min arg F 1.302  T_alpha - rho 0.0153  admissible True  [315s]
+alpha=14/20    C1 in [6.618792940345, 6.639075521893]  sumG [28.994565, 29.073330]  G(mu) [5.976388, 6.000839]  sum(I+J) [0.0797820, 0.0813812]  min arg F 1.298  T_alpha - rho 0.0153  admissible True  [335s]
+alpha=15/20    C1 in [6.641473718542, 6.661545468591]  sumG [29.098166, 29.176209]  G(mu) [5.989936, 6.013970]  sum(I+J) [0.0791658, 0.0807334]  min arg F 1.296  T_alpha - rho 0.0150  admissible True  [353s]
+alpha=16/20    C1 in [6.665067874125, 6.685252647565]  sumG [29.200053, 29.278746]  G(mu) [6.002747, 6.027181]  sum(I+J) [0.0795250, 0.0810582]  min arg F 1.307  T_alpha - rho 0.0146  admissible True  [372s]
+alpha=17/20    C1 in [6.689263310075, 6.709834141662]  sumG [29.366598, 29.448175]  G(mu) [6.015430, 6.040311]  sum(I+J) [0.0695808, 0.0709527]  min arg F 1.273  T_alpha - rho 0.0157  admissible True  [391s]
+alpha=18/20    C1 in [6.714348727086, 6.734711742488]  sumG [29.476218, 29.557138]  G(mu) [6.027148, 6.051566]  sum(I+J) [0.0697901, 0.0711197]  min arg F 1.284  T_alpha - rho 0.0151  admissible True  [411s]
+alpha=19/20    C1 in [6.739647138360, 6.759818647440]  sumG [29.649726, 29.731037]  G(mu) [6.039548, 6.063158]  sum(I+J) [0.0595695, 0.0607405]  min arg F 1.243  T_alpha - rho 0.0166  admissible True  [430s]
+alpha=20/20    C1 in [6.765173393280, 6.784972436585]  sumG [29.799280, 29.879746]  G(mu) [6.055092, 6.077534]  sum(I+J) [0.0534888, 0.0545571]  min arg F 1.228  T_alpha - rho 0.0174  admissible True  [450s]
+alpha=183/200  C1 in [6.722561246515, 6.742574144006]  sumG [29.574097, 29.654712]  G(mu) [6.032017, 6.055594]  sum(I+J) [0.0595695, 0.0607405]  min arg F 1.272  T_alpha - rho 0.0177  admissible True  [468s]
+grids: 315 checked; G-grids (b-a)/a >= 4.917534e-04, I-grids (b-a)/a >= 1.948584e-03, max (b-a)/a 5.021108e-02 <= 1/16; diagonal-weight enclosures of relative width <= 2.048e-14; max row length + rows 392502 < 1000000
+alpha_i = i/20 evaluated at the nearest doubles: largest |double - i/20| = 4.441e-17 < 1e-16
+
+Cbar     = 6.645021395975293  (exact average of the stored upper ends), <= 6.6450214: True; <= 6.645022: True
+Cbar^(2) = 6.749475526080817, <= 6.749476: True
+Cbar^(w) = 6.644881339901383, <= 6.644881340: True;  beta_bar <= 6.644881340/2 + 0.0003 = 3.322740670 <= 3.322740670: True
+Table 1 (lower ends rounded down, upper ends rounded up) equals the printed table: True
+alpha_1 = 183/200: [6.722561, 6.742575] equals the printed [6.722561, 6.742575]: True
+Table 2, the parameter sets rounded to six decimals (alpha, rho', tau_1, mu, tau_2, tau_3, rho):
+   1/20  0.131315  0.169273  0.200450  0.204258  0.247987  0.270043
+   2/20  0.131297  0.169287  0.199922  0.204464  0.248304  0.269767
+   3/20  0.131403  0.169080  0.199152  0.205229  0.248617  0.268106
+   4/20  0.131417  0.168840  0.199015  0.205689  0.249205  0.266200
+   5/20  0.131531  0.168877  0.199016  0.205868  0.247448  0.264575
+   6/20  0.131898  0.168383  0.198933  0.206211  0.245809  0.262784
+   7/20  0.134360  0.167174  0.199955  0.207302  0.243964  0.260722
+   8/20  0.133161  0.165958  0.200329  0.208145  0.243092  0.258471
+   9/20  0.135938  0.166750  0.199072  0.207152  0.240528  0.256066
+   10/20  0.134218  0.165934  0.200006  0.208468  0.239266  0.255187
+   11/20  0.132921  0.166531  0.199322  0.209253  0.237445  0.253442
+   12/20  0.130827  0.165896  0.199402  0.210564  0.236305  0.252251
+   13/20  0.131929  0.165084  0.198384  0.211007  0.234361  0.250071
+   14/20  0.131463  0.165354  0.200564  0.211238  0.232607  0.248523
+   15/20  0.130585  0.165175  0.199503  0.210223  0.231036  0.247269
+   16/20  0.128810  0.165765  0.200315  0.208950  0.229426  0.246135
+   17/20  0.131282  0.167008  0.201163  0.206982  0.226703  0.243476
+   18/20  0.129357  0.168343  0.199833  0.205606  0.224747  0.242452
+   19/20  0.132718  0.168852  0.198043  0.203491  0.221823  0.239380
+   20/20  0.133786  0.170352  0.195312  0.201803  0.219364  0.237037
+smallest T_alpha - rho = 0.012822 >= 0.0128: True
+
+(7.12) Lichtman's convention: sum I_n in [0.1790248, 0.1824526], printed 0.180677; entries agree, sum agrees;  sum (I_n + J_n) in [0.1785551, 0.1836306]
+(7.14) Lichtman's convention: sum I_n in [0.0835918, 0.0852909], printed 0.084421; entries agree, sum agrees;  sum (I_n + J_n) in [0.0834268, 0.0849525]
+(6.21) Lichtman's convention: sum I_n in [0.1727967, 0.1761081], printed 0.174404; entries agree, sum agrees;  sum (I_n + J_n) in [0.1722497, 0.1764383]
+(7.12) (alpha = 0, mu = 0.1995): G(mu) in [5.861986, 5.885449]; replacing I_n by I_n + J_n changes his total 3.22899 by an amount in [-2.576e-03, +3.044e-03]
+(7.14) (alpha = 1, mu = 0.195312): G(mu) in [6.055090, 6.077535]; replacing I_n by I_n + J_n changes his total 3.39064 by an amount in [-1.272e-03, +9.286e-04]
+
+Lichtman's printed tables reproduced: True
+elapsed 495.1 s
+certificate VALID

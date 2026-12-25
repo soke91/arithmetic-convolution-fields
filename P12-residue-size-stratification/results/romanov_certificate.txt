@@ -1,0 +1,18 @@
+romanov_certificate.py: Section 17, exact rationals; 2 threads
+log 2 in [0.6931471805599453, 0.6931471805599453] (difference 8.9e-30); C0 <= 132032469093347309/200000000000000000
+orders and f(m) for m <= 2^24: 5.0 s
+partial sums sum_{m <= 10^k} f(m)/o_m, k = 3..7: ['1.9205786358', '1.9326970252', '1.9356721141', '1.9364218184', '1.9366118571']; agree with Section 11 to the printed digits: True
+S_K (K = 2^24, rounded down) = 1.9366292126; R0 - S_K = 6.997874e-04
+modulus ESP: l = 5592405, P = 24, orders [2, 4, 3, 12, 8, 24]; 2162 pattern rows, 184 keys, multiplicity 5592405 (= l: True), 48 classes with U_b empty; 7.4 s
+modulus l0*61: l = 4769432272605, P = 120, orders [2, 4, 3, 10, 12, 8, 5, 20, 24, 60]; 15444074 pattern rows, 49505 keys, multiplicity 4769432272605 (= l: True), 40936368 classes with U_b empty; 112.5 s
+modulus l0*151: l = 11806299560055, P = 120, orders [2, 4, 3, 10, 12, 8, 5, 20, 24, 15]; 13613262 pattern rows, 24969 keys, multiplicity 11806299560055 (= l: True), 101334288 classes with U_b empty; 124.6 s
+control (ESP inputs, modulus 2^24 - 1), per-class constant 8: d >= 0.107888503
+control (ESP inputs, modulus 2^24 - 1), per-class constant 7.8209: d >= 0.110115769
+control (ESP inputs, modulus 2^24 - 1), per-class constant 2: d >= 0.345838897
+control agrees with the value 0.10788 of ESP, Section 3: True
+modulus l0*61, per-class constant 6.749476: d >= 0.127532653
+modulus l0*151, per-class constant 6.645022: d >= 0.129310788
+modulus l0*61, per-class constant 8 and budget 6.645022: mu = 1/240 (J = 34): d >= 0.119557984
+modulus l0*61, per-class constant 8 and budget 6.749476: mu = 1/272 (J = 34): d >= 0.118416183
+total 253.4 s
+certificate VALID

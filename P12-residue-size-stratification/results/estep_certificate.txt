@@ -1,0 +1,7 @@
+estep_certificate.py: Lemma 13.6 under (F1')
+pi_lo = 3.141592653589793 < pi: True; ln2 in [0.6931471805599453, 0.6931471805599454]: True; 176 tilts, 2t exact: True
+rates computed in 199.2 s; max H(t) = 18.714245 (<= 18.72: True)
+A = 0.37019699018714897 (hex 0x1.7b14eb77b9cadp-2); gamma = 0.5356559216121025; v0' = 0.36891397940302556
+(R1): 53 cells, smallest margin 0.048043934832622794; (R2): 14150 cells, smallest margin 0.07447159526331829
+Lemma 13.6 numbers: H <= 18.72, gamma >= 0.5356559216, v0' >= 0.3689139794, margins >= 0.048043: True
+certificate VALID

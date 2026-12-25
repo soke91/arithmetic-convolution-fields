@@ -1,0 +1,26 @@
+profile_certificate.py --compare: Lichtman's level against the level functions (4)-(6), theta = 7/32; numba threads 4
+alpha=1/20     Lichtman's level: C1 in [6.444137306729, 6.466336141791]; ours minus his: up +1.823e-04, dn +1.777e-04  [14s]
+alpha=2/20     Lichtman's level: C1 in [6.444221052395, 6.466313978215]; ours minus his: up +1.804e-04, dn +1.753e-04  [26s]
+alpha=3/20     Lichtman's level: C1 in [6.445493047037, 6.467099138203]; ours minus his: up +1.713e-04, dn +1.660e-04  [37s]
+alpha=4/20     Lichtman's level: C1 in [6.448491748234, 6.469754733735]; ours minus his: up +1.149e-04, dn +1.106e-04  [48s]
+alpha=5/20     Lichtman's level: C1 in [6.454784108157, 6.475613216668]; ours minus his: up +5.932e-05, dn +5.722e-05  [58s]
+alpha=6/20     Lichtman's level: C1 in [6.467087351980, 6.487596489730]; ours minus his: up +3.056e-05, dn +2.960e-05  [69s]
+alpha=7/20     Lichtman's level: C1 in [6.483185837159, 6.503775596248]; ours minus his: up +1.530e-05, dn +1.502e-05  [80s]
+alpha=8/20     Lichtman's level: C1 in [6.500090671662, 6.520484408769]; ours minus his: up +6.610e-06, dn +6.530e-06  [90s]
+alpha=9/20     Lichtman's level: C1 in [6.518066455685, 6.538351438090]; ours minus his: up +2.364e-06, dn +2.336e-06  [101s]
+alpha=10/20    Lichtman's level: C1 in [6.536354977822, 6.556766665836]; ours minus his: up +6.932e-07, dn +6.884e-07  [112s]
+alpha=11/20    Lichtman's level: C1 in [6.555800393437, 6.576011531328]; ours minus his: up +1.435e-07, dn +1.425e-07  [122s]
+alpha=12/20    Lichtman's level: C1 in [6.576051375359, 6.596143541438]; ours minus his: up +1.793e-08, dn +1.783e-08  [132s]
+alpha=13/20    Lichtman's level: C1 in [6.597254004965, 6.617121435369]; ours minus his: up +1.029e-09, dn +1.023e-09  [143s]
+alpha=14/20    Lichtman's level: C1 in [6.618792940330, 6.639075521877]; ours minus his: up +1.534e-11, dn +1.491e-11  [153s]
+alpha=15/20    Lichtman's level: C1 in [6.641473718542, 6.661545468591]; ours minus his: up +8.882e-16, dn +2.398e-14  [164s]
+alpha=16/20    Lichtman's level: C1 in [6.665067874125, 6.685252647565]; ours minus his: up -2.665e-15, dn +2.665e-15  [174s]
+alpha=17/20    Lichtman's level: C1 in [6.689263310075, 6.709834141662]; ours minus his: up +0.000e+00, dn +0.000e+00  (identical)  [184s]
+alpha=18/20    Lichtman's level: C1 in [6.714348727086, 6.734711742488]; ours minus his: up +0.000e+00, dn +0.000e+00  (identical)  [196s]
+alpha=19/20    Lichtman's level: C1 in [6.739647138360, 6.759818647440]; ours minus his: up +0.000e+00, dn +0.000e+00  (identical)  [207s]
+alpha=20/20    Lichtman's level: C1 in [6.765173393280, 6.784972436585]; ours minus his: up +0.000e+00, dn +0.000e+00  (identical)  [218s]
+alpha=183/200  Lichtman's level: C1 in [6.722561246515, 6.742574144006]; ours minus his: up +0.000e+00, dn +0.000e+00  (identical)  [228s]
+largest increase of the upper end over the profile: 1.823e-04 at alpha = 1/20; largest for alpha >= 0.7: 1.534e-11
+points where both ends are identical: ['17/20', '18/20', '19/20', '20/20', '183/200']
+smallest difference of the upper ends: -2.665e-15 (floating-point noise of the box sums if negative; allowed down to -1e-12)
+elapsed 228.4 s
