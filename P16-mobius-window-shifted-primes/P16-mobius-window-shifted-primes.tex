@@ -204,6 +204,40 @@ states a conditional bound for signed sums of $\mu(N-p)\log p$ in the classes $p
 saving $(\log N)^{c}$, $c<\frac12$. For a fixed shift $h$, bounds for $\sum_{p\le x}\mu(p+h)$ are
 in the preprints \cite{LWW,Lic,Hug}. None of these gives \eqref{eq:FE}.
 
+A statement of the form of Theorem~\ref{thm:goldbach} is in Aquila \cite[Section~9.2]{Aq2}. Let
+$h=10^{-4}$ and let $f_0$ be a piecewise quadratic $C^1$ function on $[0,\infty)$, equal to
+$\frac12-t$ near $0$ and to $0$ for $t\ge\frac12-h$; for the weights $\Lambda(N-n)$ and in the
+notation of \eqref{eq:Delta}, his display~(21) is
+\[
+\limsup_{\substack{N\to\infty\\ N\ \mathrm{even}}}\ \frac{1}{\fS(N)N}\,
+\Bigl|R(N)-\fS(N)\bigl(N-C(N)\bigr)+L\sum_{\substack{d\le N^{1/2-h}\\ (d,N)=1}}\mu(d)\,
+f_0\Bigl(\frac{\log d}{L}\Bigr)\Delta(N;d)\Bigr|\ \le\ c
+\]
+with a constant $c$ depending on $f_0$. It is derived under his Hypothesis~1, which includes the
+bound $c<0.999414938$ for some $f_0$ and the estimate that the $n$ with a prime factor at most
+$N^{\rho}$ contribute $o(\fS(N)N)$ to $\sum_{n<N}\Lambda(N-n)|\Lambda_{N^z}(n)|$ as $N\to\infty$
+and then $\rho\to0$, uniformly for $z$ in a compact set. On p.~31 he reports that the parts of
+the hypothesis have since been shown for these weights, the numerical bound by a formal proof and
+the others in communications to him from C.~Karalis and from L.~Cervis (with $c<0.9805$ for
+another $f_0$), and that Karalis also showed, for a fixed $\gamma'<\frac12$ sufficiently close to
+$\frac12$, that $C(N)=o(N)$ and
+\[
+\sum_{\substack{Q<k\le2Q\\ (k,N)=1}}\mu^2(k)\,\bigl|\Delta(N;k)\bigr|=o\Bigl(\frac{\fS(N)N}{L^2}\Bigr)
+\qquad\text{uniformly in } Q\le N^{\gamma'}
+\]
+imply $\liminf R(N)/(\fS(N)N)>0$, and the same with the Liouville function in place of $\mu$ in
+$C(N)$ and $\Delta(N;k)$; no proofs of the communicated statements are given there.
+Theorem~\ref{thm:goldbach} has the weight $\log(K/k)$, no hypothesis, and the bound
+$C_1\eta^{1/40}$, which tends to $0$ with $\eta$, in place of $c$; with
+$|Z(N;K)|\le\log K\cdot E_K(N)$ it gives the implication of Karalis for $\mu$ with
+$\gamma'=\frac12-\eta$, for every $\eta\le\eta_0$ with $C_1\eta^{1/40}<1$, and
+Corollary~\ref{cor:goldbach} is the form in which the sum over all $k<K$ is at most
+$\delta\,\fS(N)N/L$ and nothing is assumed on $C(N)$. In the other direction, his constant is
+numerical and his cutoff is lower than those of Theorem~\ref{thm:goldbach}, where
+$\eta\le\eta_0=10^{-7}$ and $C_1$ is not computed. An earlier note of his \cite[p.~25]{Aq3}
+reports, from notes in its supplement, that a hypothesis on the M\"obius twist of $\Lambda(N-n)$
+at the level $N^{1/2-2^{-16}}$ ``gives a limiting Goldbach proportion greater than $1/31$''.
+
 Several recent preprints treat sums of M\"obius divisor sums along shifted primes; we describe
 their statements, which this paper does not use. Aquila \cite[Theorem~1]{Aq1} states, for every
 even $N$, $2\le R\le N$ and $0<s\le2$, a bound
@@ -1360,6 +1394,10 @@ primes}, preprint, Hexagon 2611.01098, 26 November 2026.
 \bibitem{Aq2}
 W.~Aquila, \emph{M\"obius and Liouville on prime complements in arithmetic progressions},
 preprint, Hexagon 2612.00985v2, 19 December 2026.
+
+\bibitem{Aq3}
+W.~Aquila, \emph{The least cap for removing primes below the square-root twisted level},
+preprint, Hexagon 2611.01251v1, 28 November 2026.
 
 \bibitem{BDT}
 R.~de la Bret\`eche, F.~Dress and G.~Tenenbaum, \emph{Remarques sur une somme li\'ee \`a la

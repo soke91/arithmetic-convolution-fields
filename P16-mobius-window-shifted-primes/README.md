@@ -4,8 +4,9 @@ Purpose: canonical working and public packet for `P16-mobius-window-shifted-prim
 
 Not in this file: ownership judgement or hashes; `PACKET.json` is authoritative for both.
 
-This directory is self-contained for paper reading. It contains the LaTeX source, the PDF compiled from it, and
-under `history/` the source of an earlier draft.
+This directory is self-contained for paper reading. It contains the LaTeX source, the PDF compiled from it,
+`CORRECTIONS.md`, which lists what changed after the release `P16-v1`, and under `history/` the source of an
+earlier draft.
 
 ## Reproduce
 
@@ -62,8 +63,19 @@ doi:10.5281/zenodo.25432384) treats `N − p` with `p` weighted by a smooth func
 Mangoldt function at levels `√N e^h`, and a formula for the weighted Goldbach count whose error term is smaller
 than that of Theorem 1.3 and whose range of `K` reaches `√N`. His second note (Hexagon 2612.07344, 24 December
 2026; doi:10.5281/zenodo.25613509) bounds absolute moments of the value at the level `√j` and of second
-differences in the level. The paper uses none of these results; its Section 1.3 describes each of them and states
-the comparison.
+differences in the level. A statement of the form of Theorem 1.3 is in Section 9.2 of W. Aquila's Hexagon
+2612.00985 (10 December 2026, version 2 of 19 December): display (21) there has a fixed smooth weight on the
+moduli `d ≤ N^{1/2−1/10000}` in place of `log(K/k)` and, in the limit `N → ∞`, a constant below `0.999414938` in
+place of `C₁ η^{1/40}`, and it is derived under a hypothesis stated there. Page 31 of version 2 reports that the
+parts of that hypothesis have since been shown for the weights `Λ(N − n)`, and that C. Karalis showed, in a
+communication to its author, that `C(N) = o(N)` and the bound `o(𝔖(N) N / L²)` for `Σ μ²(k) |Δ(N; k)|` over each
+dyad of moduli `k` up to `N^{γ′}`, for a fixed `γ′ < 1/2` sufficiently close to `1/2`, imply
+`liminf R(N)/(𝔖(N) N) > 0`; no proofs of the communicated statements are given there. Theorem 1.3 has no
+hypothesis and an error that tends to zero with `η`, and it gives that implication for `μ`; his constant is
+numerical and his cutoff is lower than those of Theorem 1.3, and `C₁` is not computed. An earlier note of his
+(Hexagon 2611.01251, 28 November 2026, p. 25) reports a lower bound of this kind under a hypothesis at a level
+`N^{1/2−h}`. The paper uses none of these results; its Section 1.3 describes each of them and states the
+comparison.
 
 **History.** `history/2026-12-07/clipped_certificate_property_b.tex` is the LaTeX source of an earlier,
 incomplete draft of this paper as it stood on 7 December 2026, unchanged and under the file name it had then; its
