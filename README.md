@@ -22,6 +22,9 @@ run, or moved on its own.
 | [`P14-liouville-self-correlation/`](P14-liouville-self-correlation/) | A constant saving in the binary additive problem for the Liouville function | not submitted; release tags `P14-v1` and `P14-v2` (current) |
 | [`P15-small-primes-goldbach/`](P15-small-primes-goldbach/) | Small prime summands in the binary and ternary Goldbach problems | not submitted; release tag `P15-v1` |
 
+Three further manuscripts are in preparation; [`NOTICE-2026-12-25.md`](NOTICE-2026-12-25.md) records their
+statements and the SHA-256 hashes of the files as of 25 December 2026.
+
 **Why one paper has an `-r1` directory and the others do not.** The cell-mean
 paper is with a journal, and a paper under review has to stay citable as the
 thing that was reviewed, so its corrections go in a new directory and the
